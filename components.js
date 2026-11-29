@@ -902,7 +902,7 @@ class FF9Mods extends HTMLElement {
             <span>${ICONS.calendar} ${mod.date}</span>
           </div>
           <div class="mod-tile-game">${mod.game}</div>
-          <h4 class="mod-tile-title"><a href="${mod.url}" target="_blank" rel="noopener noreferrer" itemprop="url"><span itemprop="name">${mod.title}</span></a></h4>
+          <h3 class="mod-tile-title"><a href="${mod.url}" target="_blank" rel="noopener noreferrer" itemprop="url"><span itemprop="name">${mod.title}</span></a></h3>
           <p class="mod-tile-desc" itemprop="description">${mod.desc}</p>
           <div class="mod-tile-footer">
             <a href="${mod.url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
@@ -1107,7 +1107,7 @@ class ApocalypseMods extends HTMLElement {
             <span>${ICONS.calendar} ${mod.date}</span>
           </div>
           <div class="mod-tile-game">${mod.game}</div>
-          <h4 class="mod-tile-title"><a href="${mod.url}" target="_blank" rel="noopener noreferrer" itemprop="url"><span itemprop="name">${mod.title}</span></a></h4>
+          <h3 class="mod-tile-title"><a href="${mod.url}" target="_blank" rel="noopener noreferrer" itemprop="url"><span itemprop="name">${mod.title}</span></a></h3>
           <p class="mod-tile-desc" itemprop="description">${mod.desc}</p>
           <div class="mod-tile-footer">
             <a href="${mod.url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
@@ -2020,7 +2020,7 @@ class ModsCatalog extends HTMLElement {
             <span>${ICONS.calendar} ${mod.date}</span>
           </div>
           <div class="mod-tile-game">${mod.game}</div>
-          <h4 class="mod-tile-title"><a href="${mod.url}" target="_blank" rel="noopener noreferrer" itemprop="url"><span itemprop="name">${mod.title}</span></a></h4>
+          <h3 class="mod-tile-title"><a href="${mod.url}" target="_blank" rel="noopener noreferrer" itemprop="url"><span itemprop="name">${mod.title}</span></a></h3>
           <p class="mod-tile-desc" itemprop="description">${mod.desc}</p>
           <div class="mod-tile-footer">
             <a href="${mod.url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
@@ -2061,7 +2061,7 @@ class ModsCatalog extends HTMLElement {
       : 'Search by mod name, game, category, or year (e.g. Kyaro, Kupo, Chrono, 2026)...';
 
     this.innerHTML = `
-      ${headerHtml}
+      ${headerHtml || '<h2 class="sr-only">Mod Catalog</h2>'}
 
       <div class="search-bar-wrap">
         <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>

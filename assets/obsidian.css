@@ -3566,6 +3566,18 @@ body:has(.blog-reader-modal.active) .obsidian-topbar {
   contain-intrinsic-size: auto 380px;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .blog-reader-body h1, 
 .blog-reader-body h2, 
 .blog-reader-body h3, 
