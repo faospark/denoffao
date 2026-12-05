@@ -30,7 +30,7 @@
   </script>
 
   <!-- Pure Web-Safe Stylesheet (Classic Retro RPG Design System) -->
-  <link rel="stylesheet" href="assets/obsidian.min.css?v=20261128-6">
+  <link rel="stylesheet" href="assets/obsidian.min.css?v=20261205-4">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-BMED35LCVS"></script>
   <script>
@@ -52,7 +52,7 @@
     }
   </script>
   <!-- Native Web Components -->
-  <script src="components.min.js?v=20261128-6"></script>
+  <script src="components.min.js?v=20261205-4"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -235,6 +235,7 @@
 
   <!-- Blog Logic Script -->
   <script>
+    (function () {
     // State
     const DEFAULT_PAGE_TITLE = "Faospark's Chronicles — Blog & Modding Archives";
     let posts = window.BLOG_POSTS || [];
@@ -550,16 +551,36 @@
       }
     }
 
+    // Expose inline button handlers for PJAX-safe IIFE scope
+    window.clearBlogSearch = clearBlogSearch;
+    window.resetBlogFilters = resetBlogFilters;
+    window.changePage = changePage;
+    window.closeBlogReader = closeBlogReader;
+    window.navigateReader = navigateReader;
+
+    function guardedSyncView() {
+      if (!document.getElementById('blogGrid')) return;
+      syncViewFromUrl();
+    }
+
     // Initialization
     function init() {
+      if (typeof window.__denBlogCleanup === 'function') {
+        window.__denBlogCleanup();
+      }
       filterPosts();
-      syncViewFromUrl();
-      window.addEventListener('popstate', syncViewFromUrl);
-      window.addEventListener('hashchange', syncViewFromUrl);
+      guardedSyncView();
+      window.addEventListener('popstate', guardedSyncView);
+      window.addEventListener('hashchange', guardedSyncView);
+      window.__denBlogCleanup = () => {
+        window.removeEventListener('popstate', guardedSyncView);
+        window.removeEventListener('hashchange', guardedSyncView);
+      };
     }
 
     // Run
     init();
+    })();
   </script>
 </body>
 </html>

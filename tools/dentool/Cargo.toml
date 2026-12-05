@@ -1,0 +1,19 @@
+[package]
+name = "dentool"
+version = "1.0.0"
+edition = "2021"
+description = "Unified native Rust CLI toolkit for Den of Fao (build, audit, asset, modsync)"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+chrono = "0.4"
+regex = "1"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
+webp = "0.3"
+html-escape = "0.2"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true

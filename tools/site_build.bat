@@ -1,2 +1,2 @@
 @echo off
-python "%~dp0site_build.py" %*
+"%~dp0dentool.exe" build %*

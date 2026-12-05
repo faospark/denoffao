@@ -30,7 +30,7 @@
   </script>
 
   <!-- Pure Web-Safe Stylesheet -->
-  <link rel="stylesheet" href="assets/obsidian.min.css?v=20261128-6">
+  <link rel="stylesheet" href="assets/obsidian.min.css?v=20261205-4">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-BMED35LCVS"></script>
   <script>
@@ -52,7 +52,7 @@
     }
   </script>
   <!-- Native Web Components -->
-  <script src="components.min.js?v=20261128-6"></script>
+  <script src="components.min.js?v=20261205-4"></script>
 
   <style>
     .guestbook-hero-banner {
@@ -499,6 +499,7 @@
   <vault-footer></vault-footer>
 
   <script>
+    (function () {
     // =========================================================================
     // GUESTBOOK CONFIGURATION
     // =========================================================================
@@ -744,7 +745,7 @@
       }
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
+    function initGuestbookPage() {
       loadGuestbookFromGoogleSheet();
 
       const searchInput = document.getElementById('guestbookSearchInput');
@@ -837,7 +838,14 @@
           }
         });
       }
-    });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initGuestbookPage, { once: true });
+    } else {
+      initGuestbookPage();
+    }
+    })();
   </script>
 </body>
 </html>

@@ -9,4 +9,6 @@ dist/
 .idea/webServers.xml
 
 googletakeout/
+tools/dentool/target/
+
 
