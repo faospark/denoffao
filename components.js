@@ -683,6 +683,25 @@ function loadGoogleTranslateScript() {
     ];
 
     const STORAGE_KEY = 'denoffao_holiday_music';
+    const MUTE_KEY = 'denoffao_holiday_music_muted';
+
+    function isMutedByUser() {
+      try {
+        return localStorage.getItem(MUTE_KEY) === '1';
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function setMutedByUser(muted) {
+      try {
+        if (muted) {
+          localStorage.setItem(MUTE_KEY, '1');
+        } else {
+          localStorage.removeItem(MUTE_KEY);
+        }
+      } catch (e) {}
+    }
 
     let ctx = null;
     let masterGain = null;
@@ -805,13 +824,23 @@ function loadGoogleTranslateScript() {
 
     function clearPendingGestureListeners() {
       document.removeEventListener('pointerdown', onFirstGesture, true);
+      document.removeEventListener('click', onFirstGesture, true);
+      document.removeEventListener('touchend', onFirstGesture, true);
       document.removeEventListener('keydown', onFirstGesture, true);
+    }
+
+    function attachPendingGestureListeners() {
+      document.addEventListener('pointerdown', onFirstGesture, true);
+      document.addEventListener('click', onFirstGesture, true);
+      document.addEventListener('touchend', onFirstGesture, true);
+      document.addEventListener('keydown', onFirstGesture, true);
     }
 
     function beginPlayback() {
       if (!ctx || !masterGain) return;
       playing = true;
       pendingResume = false;
+      setMutedByUser(false);
       clearPendingGestureListeners();
       const now = ctx.currentTime;
       masterGain.gain.cancelScheduledValues(now);
@@ -834,7 +863,6 @@ function loadGoogleTranslateScript() {
       if (ev && ev.target && typeof ev.target.closest === 'function' && ev.target.closest('.winter-music-toggle')) {
         return;
       }
-      clearPendingGestureListeners();
       ensureContext().then(() => {
         if (pendingResume && ctx && ctx.state === 'running') {
           beginPlayback();
@@ -857,17 +885,22 @@ function loadGoogleTranslateScript() {
           if (pendingResume && ctx && ctx.state === 'running') {
             beginPlayback();
           } else if (pendingResume) {
-            document.addEventListener('pointerdown', onFirstGesture, true);
-            document.addEventListener('keydown', onFirstGesture, true);
+            attachPendingGestureListeners();
           }
         });
       } else {
-        beginPlayback();
+        setMutedByUser(false);
+        resumePromise.then(() => {
+          if (ctx && ctx.state === 'running') {
+            beginPlayback();
+          }
+        });
       }
     }
 
     function stop() {
       pendingResume = false;
+      setMutedByUser(true);
       clearPendingGestureListeners();
       if (playing) {
         playing = false;
@@ -900,16 +933,16 @@ function loadGoogleTranslateScript() {
       }
     });
 
-    const saved = loadSavedState();
+    loadSavedState();
 
     return {
       isPlaying: () => playing,
       isPendingResume: () => pendingResume,
-      shouldAutoResume: () => Boolean(saved && saved.playing),
+      isMuted: isMutedByUser,
       start,
       stop,
       toggle: () => {
-        if (playing || pendingResume) {
+        if (playing) {
           stop();
         } else {
           start(false);
@@ -925,16 +958,12 @@ function loadGoogleTranslateScript() {
   function updateMusicToggleUi() {
     if (!musicToggleBtn) return;
     const isPlaying = Boolean(holidayMusicBox && holidayMusicBox.isPlaying());
-    const isPending = Boolean(holidayMusicBox && holidayMusicBox.isPendingResume());
-    const isActiveState = isPlaying || isPending;
-    musicToggleBtn.setAttribute('aria-pressed', isActiveState ? 'true' : 'false');
+    musicToggleBtn.setAttribute('aria-pressed', isPlaying ? 'true' : 'false');
     musicToggleBtn.setAttribute(
       'aria-label',
-      isActiveState ? 'Stop holiday music box' : 'Play holiday music box'
+      isPlaying ? 'Mute holiday music box' : 'Play holiday music box'
     );
-    musicToggleBtn.textContent = isPlaying
-      ? '♫ Mute music'
-      : (isPending ? '♫ Music ready (mute)' : '♪ Holiday music');
+    musicToggleBtn.textContent = isPlaying ? '♫ Mute music' : '♪ Holiday music';
   }
 
   function toggleHolidayMusic() {
@@ -959,18 +988,15 @@ function loadGoogleTranslateScript() {
     musicToggleBtn.addEventListener('click', toggleHolidayMusic);
     getWinterControlsDock().appendChild(musicToggleBtn);
 
-    let wantsResume = false;
+    // Best-effort auto-start unless the visitor explicitly muted it
+    let isMuted = false;
     try {
-      const raw = sessionStorage.getItem('denoffao_holiday_music');
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        wantsResume = Boolean(parsed && parsed.playing);
-      }
+      isMuted = localStorage.getItem('denoffao_holiday_music_muted') === '1';
     } catch (e) {}
 
-    if (wantsResume) {
+    if (!isMuted) {
       holidayMusicBox = createHolidayMusicBox();
-      if (holidayMusicBox && holidayMusicBox.shouldAutoResume()) {
+      if (holidayMusicBox) {
         holidayMusicBox.start(true);
       }
     }
