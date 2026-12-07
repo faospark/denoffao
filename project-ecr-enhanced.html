@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ECR Enhanced — Eiyuden Chronicle: Rising Mod &amp; Performance Suite | Faospark</title>
+
+  <meta name="description" content="ECR Enhanced by Faospark: a BepInEx 6 (Unity.Mono) plugin for Eiyuden Chronicle: Rising adding an in-game F1/L3+R3 overlay, 100 save slots, 999M Baqua limit, custom button prompts, textures, URP performance tuning, and hidden developer debug menus.">
+  <meta name="robots" content="index, follow, noai, noimageai">
+  <link rel="canonical" href="https://denoffao.me/project-ecr-enhanced.html">
+  <meta property="og:url" content="https://denoffao.me/project-ecr-enhanced.html"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:title" content="ECR Enhanced — Eiyuden Chronicle: Rising Mod &amp; Performance Suite — Faospark"/>
+  <meta property="og:description" content="BepInEx 6 plugin for Eiyuden Chronicle: Rising with an 11-language live overlay, 100 save slots, 999M Baqua cap, custom button prompts, URP performance tweaks, and restored dev debug menus."/>
+  <meta property="og:image" content="https://denoffao.me/assets/ecr/ecr-enhanced-cover.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ECR Enhanced — Eiyuden Chronicle: Rising Mod &amp; Performance Suite | Faospark" />
+  <meta name="twitter:description" content="BepInEx 6 plugin for Eiyuden Chronicle: Rising with live F1/L3+R3 overlay, 100 save slots, custom button prompts, URP performance options, and gameplay QoL." />
+  <meta name="twitter:image" content="https://denoffao.me/assets/ecr/ecr-enhanced-cover.webp" />
+
+  <link rel="icon" type="image/png" href="favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="shortcut icon" href="favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="Den of Fao" />
+  <link rel="manifest" href="site.webmanifest" />
+
+  <script>
+    (function(){try{var t=localStorage.getItem('denoffao_theme')||'blue';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+  </script>
+
+  <!-- Pure Web-Safe Stylesheet -->
+  <link rel="stylesheet" href="assets/obsidian.min.css?v=20261207-6">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BMED35LCVS"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function(){
+      var s=null;try{s=localStorage.getItem('den_cookie_consent');}catch(e){}
+      gtag('consent','default',{
+        'analytics_storage':s==='granted'?'granted':'denied',
+        'ad_storage':'denied',
+        'ad_user_data':'denied',
+        'ad_personalization':'denied',
+        'wait_for_update':500
+      });
+    })();
+    gtag('js', new Date());
+    if (!['localhost', '127.0.0.1', ''].includes(window.location.hostname) && window.location.protocol !== 'file:') {
+      gtag('config', 'G-BMED35LCVS', { anonymize_ip: true });
+    }
+  </script>
+  <!-- Native Web Components -->
+  <script src="components.min.js?v=20261207-6"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ECR Enhanced — Eiyuden Chronicle: Rising Enhancement Plugin",
+    "description": "A BepInEx 6 (Unity.Mono) plugin for Eiyuden Chronicle: Rising adding an 11-language in-game overlay, up to 100 save slots, expanded 999M Baqua cap, quality-of-life improvements, optional gameplay multipliers, custom textures and button prompts, URP performance tuning, and hidden developer debug menus.",
+    "url": "https://denoffao.me/project-ecr-enhanced.html",
+    "image": "https://denoffao.me/assets/ecr/ecr-enhanced-cover.webp",
+    "downloadUrl": "https://www.nexusmods.com/eiyudenchroniclerising/mods/2",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Windows, Linux (Steam Deck / Proton)",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Faospark",
+      "url": "https://denoffao.me/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- Obsidian Vault Topbar Component -->
+  <vault-navbar subpath="special-projects" subpath-url="projects.html" breadcrumb="project-ecr-enhanced.md" active="projects"></vault-navbar>
+
+  <!-- Main Container: Single Unified Card Body -->
+  <main class="container vault-single-card" itemscope itemtype="https://schema.org/SoftwareApplication">
+    <meta itemprop="applicationCategory" content="GameApplication">
+    <meta itemprop="operatingSystem" content="Windows">
+    <span itemprop="offers" itemscope itemtype="https://schema.org/Offer"><meta itemprop="price" content="0"><meta itemprop="priceCurrency" content="USD"></span>
+
+      <!-- Top Bar inside Card -->
+      <div class="card-top-bar">
+        <a href="projects.html" class="back-home-link" style="margin-bottom: 0;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>Back to Special Projects</span>
+        </a>
+
+        <div class="card-top-tags"></div>
+      </div>
+
+      <!-- Header Presentation with Dedicated Off-Canvas Jump Box -->
+      <div class="projects-hero-wrap">
+        <div class="projects-hero-info">
+          <nav aria-label="Breadcrumb" class="hero-meta-badge hero-breadcrumb" itemscope itemtype="https://schema.org/BreadcrumbList" style="margin-bottom: 0.85rem;">
+            <span class="pulse-dot"></span>
+            <span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" style="display: contents;"><a href="index.html" class="bc-link" itemprop="item"><span itemprop="name">Home</span></a><meta itemprop="position" content="1"></span>
+            <span class="bc-sep">/</span>
+            <span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" style="display: contents;"><a href="projects.html" class="bc-link" itemprop="item"><span itemprop="name">Projects</span></a><meta itemprop="position" content="2"></span>
+            <span class="bc-sep">/</span>
+            <span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" style="display: contents;"><span class="bc-current" itemprop="name">ECR Enhanced</span><meta itemprop="position" content="3"></span>
+          </nav>
+
+          <h1 class="hero-title" itemprop="name" style="text-align: left; margin: 0 0 0.85rem 0; font-size: 2.35rem;">
+            ECR Enhanced: <span class="text-gradient">Eiyuden Chronicle: Rising Suite.</span>
+          </h1>
+
+          <p style="font-size: 1.05rem; color: var(--text-secondary); line-height: 1.65; margin: 0 0 1.5rem 0; max-width: 960px;" itemprop="description">
+            <strong>ECR Enhanced</strong> is a <strong>BepInEx 6 (<code>Unity.Mono</code>)</strong> plugin for <em>Eiyuden Chronicle: Rising</em> available on <a href="https://www.nexusmods.com/eiyudenchroniclerising/mods/2" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan); text-decoration: underline;">Nexus Mods (#2)</a>. What began as a simple button-prompt texture replacement grew into a full enhancement suite &mdash; pairing an <strong>11-language in-game overlay</strong> (<code>F1</code> / <code>L3 + R3</code>) with <strong>100 save slots</strong>, quality-of-life upgrades, optional gameplay tweaks, custom textures, and deep <strong>Unity URP performance controls</strong> so the game runs smoothly on both desktops and Steam Deck.
+          </p>
+
+          <!-- Hero Banner Showcase -->
+          <div class="hero-banner-container ecr-lightbox-trigger" style="margin-bottom: 0;" role="button" tabindex="0" data-lightbox-src="assets/ecr/ecr-enhanced-cover.webp" data-lightbox-caption="ECR Enhanced — Eiyuden Chronicle: Rising Quality-of-Life, Gameplay, Custom Textures &amp; Performance Suite" aria-label="View full resolution cover art for ECR Enhanced">
+            <img src="assets/ecr/ecr-enhanced-cover.webp" alt="ECR Enhanced key art featuring Isha, CJ, and Garoo from Eiyuden Chronicle: Rising" class="hero-banner-img" itemprop="image" fetchpriority="high" width="1280" height="720" decoding="async">
+            <div class="banner-overlay-badge">
+              <span class="tag tag-emerald">BepInEx 6 &bull; Unity.Mono</span>
+              <span class="tag tag-amber">Steam Deck Ready</span>
+              <span class="tag tag-cyan">Click to Zoom <svg width="12" height="12" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg></span>
+            </div>
+            <div class="banner-caption-bar">
+              <span><strong>ECR Enhanced:</strong> Live <code>F1</code> / <code>L3 + R3</code> overlay, 100 save slots, URP performance tuning &amp; custom prompts</span>
+              <span style="color: var(--accent-cyan); font-weight: 600;">Full Resolution Preview &rarr;</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Off-Canvas Jump Box (Moves back in line on smaller viewports) -->
+        <aside class="projects-jump-box" aria-label="Quick Jump Menu">
+          <div class="jump-box-header">
+            <div class="jump-box-title-group">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="jump-box-icon" aria-hidden="true">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+              <span class="jump-box-title">Quick Jump Box</span>
+            </div>
+            <span class="tag tag-cyan" style="font-size: 0.7rem; padding: 0.2rem 0.5rem; text-shadow: none;">8 Links</span>
+          </div>
+
+          <div class="jump-box-links">
+            <a href="#showcase" class="jump-box-link" style="border-color: rgba(52, 211, 153, 0.45);">
+              <span class="jump-box-dot" style="background: #34d399; box-shadow: 0 0 6px #34d399;"></span>
+              <span class="jump-box-label">In-Game Showcase <span class="jump-box-sub">Overlay, 100 Slots &amp; Features</span></span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="jump-box-arrow" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </a>
+            <a href="#qol" class="jump-box-link">
+              <span class="jump-box-dot"></span>
+              <span class="jump-box-label">Quality of Life <span class="jump-box-sub">100 Slots, 999M Baqua &amp; Pause</span></span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="jump-box-arrow" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </a>
+            <a href="#gameplay-tweaks" class="jump-box-link">
+              <span class="jump-box-dot"></span>
+              <span class="jump-box-label">Gameplay Tweaks <span class="jump-box-sub">Multipliers, Drops &amp; F2&ndash;F12</span></span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="jump-box-arrow" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </a>
+            <a href="#ui-textures" class="jump-box-link">
+              <span class="jump-box-dot"></span>
+              <span class="jump-box-label">UI &amp; Custom Textures <span class="jump-box-sub">11 Languages &amp; Prompts</span></span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="jump-box-arrow" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </a>
+            <a href="#performance" class="jump-box-link">
+              <span class="jump-box-dot"></span>
+              <span class="jump-box-label">URP Performance <span class="jump-box-sub">3D Scale, Shadows &amp; Switch LODs</span></span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="jump-box-arrow" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </a>
+            <a href="#debug-menus" class="jump-box-link">
+              <span class="jump-box-dot"></span>
+              <span class="jump-box-label">Hidden Dev Menus <span class="jump-box-sub">Title &amp; In-Game Debug Restored</span></span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="jump-box-arrow" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </a>
+            <a href="#installation" class="jump-box-link">
+              <span class="jump-box-dot"></span>
+              <span class="jump-box-label">Install &amp; Steam Deck <span class="jump-box-sub">BepInEx 6, Proton &amp; Sheets</span></span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="jump-box-arrow" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </a>
+            <a href="https://www.nexusmods.com/eiyudenchroniclerising/mods/2" target="_blank" rel="noopener noreferrer" class="jump-box-link" style="border-color: rgba(192, 132, 252, 0.45);">
+              <span class="jump-box-dot" style="background: #c084fc; box-shadow: 0 0 6px #c084fc;"></span>
+              <span class="jump-box-label">Nexus Mods (#2) <span class="jump-box-sub">Download &amp; Changelog &rarr;</span></span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="jump-box-arrow" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </a>
+          </div>
+        </aside>
+      </div>
+
+      <hr class="rpg-divider">
+
+      <!-- SECTION 0: VISUAL SHOWCASE -->
+      <section id="showcase" style="margin-bottom: 2.5rem;">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.75rem;">
+          <h2 style="color: var(--text-pure-white); font-size: 1.6rem; margin: 0;">In-Game Showcase</h2>
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <span class="tag tag-cyan">11 Languages</span>
+            <span class="tag tag-emerald">Zero-Restart Live Config</span>
+          </div>
+        </div>
+        <p style="color: var(--text-secondary); line-height: 1.7; margin-bottom: 1.25rem; font-size: 0.95rem;">
+          Press <code>F1</code> (or <code>L3 + R3</code> on a controller) at any time to adjust Quality of Life, URP Performance, and Display &amp; UI settings on the fly. Click any screenshot below to inspect it at full resolution.
+        </p>
+
+        <div class="feature-grid">
+          <figure class="feature-card ecr-lightbox-trigger" role="button" tabindex="0" style="margin: 0; padding: 0.75rem; cursor: pointer;" data-lightbox-src="assets/ecr/ecr-enhanced-overlay.webp" data-lightbox-caption="Master Overlay Config (F1 / L3+R3) — Gameplay &amp; QoL, Performance (3D URP), and Display &amp; UI tabs" aria-label="View Master Overlay Config screenshot">
+            <img src="assets/ecr/ecr-enhanced-overlay.webp" alt="ECR Enhanced Master Overlay Config showing Gameplay and QoL, Performance, and Display and UI tabs" style="width: 100%; height: auto; border-radius: 6px; display: block; margin-bottom: 0.7rem;" loading="lazy" width="1280" height="720" decoding="async">
+            <figcaption style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.5;">
+              <strong style="color: #fff;">Master Overlay Config (<code>F1</code> / <code>L3+R3</code>):</strong> Full mouse, keyboard, and D-Pad navigation across all three live-saved configuration tabs.
+            </figcaption>
+          </figure>
+
+          <figure class="feature-card ecr-lightbox-trigger" role="button" tabindex="0" style="margin: 0; padding: 0.75rem; cursor: pointer;" data-lightbox-src="assets/ecr/ecr-enhanced-saveslots.webp" data-lightbox-caption="Expanded Manual Save Slots — Up to 100 scrollable slots with native scrollbar and PlayStation button prompts" aria-label="View Expanded Save Slots screenshot">
+            <img src="assets/ecr/ecr-enhanced-saveslots.webp" alt="Eiyuden Chronicle: Rising save menu expanded to 100 scrollable slots showing slots 89 to 92 with custom PlayStation prompts" style="width: 100%; height: auto; border-radius: 6px; display: block; margin-bottom: 0.7rem;" loading="lazy" width="1280" height="720" decoding="async">
+            <figcaption style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.5;">
+              <strong style="color: #fff;">Up to 100 Save Slots:</strong> Expands the vanilla 3-slot limit with native scrollbar support, cleared-save highlights, and auto-scroll to your latest save.
+            </figcaption>
+          </figure>
+
+          <figure class="feature-card ecr-lightbox-trigger" role="button" tabindex="0" style="margin: 0; padding: 0.75rem; cursor: pointer;" data-lightbox-src="assets/ecr/ecr-enhanced-features.webp" data-lightbox-caption="ECR Enhanced Complete Feature Overview — Quality of Life, Gameplay Tweaks, UI &amp; Textures, Performance, and Hidden Dev Menus" aria-label="View ECR Enhanced Features Overview graphic">
+            <img src="assets/ecr/ecr-enhanced-features.webp" alt="ECR Enhanced feature overview covering Quality of Life, Gameplay Tweaks, UI Display and Textures, Performance and Fixes, and Hidden Dev Menus" style="width: 100%; height: auto; border-radius: 6px; display: block; margin-bottom: 0.7rem;" loading="lazy" width="1280" height="720" decoding="async">
+            <figcaption style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.5;">
+              <strong style="color: #fff;">Complete Feature Map:</strong> Every subsystem at a glance, from URP resolution scaling and Switch LODs to restored developer debug menus.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <hr class="rpg-divider">
+
+      <!-- SECTION 1: QUALITY OF LIFE -->
+      <section id="qol" style="margin-bottom: 2.5rem;">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.75rem;">
+          <h2 style="color: var(--text-pure-white); font-size: 1.6rem; margin: 0;">Quality of Life Improvements</h2>
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <span class="tag tag-emerald">Save &amp; Inventory</span>
+            <span class="tag tag-cyan">Cutscenes &amp; Controls</span>
+          </div>
+        </div>
+        <p style="color: var(--text-secondary); line-height: 1.7; margin-bottom: 1.25rem; font-size: 0.95rem;">
+          Thoughtful fixes for New Nevaeh exploration, dungeon resource runs, dialogue pacing, and save management &mdash; engineered to preserve story progression flags and sub-quest behavior:
+        </p>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-card-header">
+              <span class="tag tag-emerald">Save System</span>
+              <h3 class="feature-card-title">Up to 100 Save Slots</h3>
+            </div>
+            <p class="feature-card-desc">
+              Expands the 3 manual save slots up to <strong>100 scrollable slots</strong> alongside Auto-Save (default <code>30</code>). Auto-detects existing saves (rounding up to the nearest 10), highlights cleared post-game saves in emerald green, displays scan progress, and jumps straight to your latest save.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card-header">
+              <span class="tag tag-amber">Economy &amp; Bag</span>
+              <h3 class="feature-card-title">999M Baqua &amp; Unlimited Bag</h3>
+            </div>
+            <p class="feature-card-desc">
+              Raises the vanilla <code>999,999</code> Baqua cap (and lifetime total) to <strong>999,999,999</strong> with automatic text sizing on HUD, shop, and storage labels. <strong>Unlimited Resource Bag</strong> removes dungeon bag limits while keeping bag upgrades and bag-full sub-quests intact.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card-header">
+              <span class="tag tag-cyan">Title Screen</span>
+              <h3 class="feature-card-title">3 Title Screen Backgrounds</h3>
+            </div>
+            <p class="feature-card-desc">
+              Automatically replaces the Title Screen 3D backdrop with <strong>New Nevaeh Plaza</strong> in its final rebuilt state once a cleared save exists, or cycle live via the overlay or <code>Shift+F11</code> between <code>Vanilla</code>, <code>New Nevaeh</code>, and a clean solid white <code>Plain</code> background.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card-header">
+              <span class="tag tag-purple">Controls</span>
+              <h3 class="feature-card-title">True Pause, Party Swap &amp; Soft Reset</h3>
+            </div>
+            <p class="feature-card-desc">
+              <strong>True Pause</strong> remaps Town Fast Travel &amp; Dungeon Bag from <code>Select</code> to <code>L2</code>, turning <code>Select</code> / <code>P</code> into a full freeze for gameplay, cutscenes, dialogue, and audio. Swap between CJ, Garoo, and Isha in town with <code>L1</code> / <code>LB</code>, or hold <code>L1 + R1 + Start + Select</code> to Soft Reset.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card-header">
+              <span class="tag tag-emerald">Gathering &amp; Speed</span>
+              <h3 class="feature-card-title">Run Speed, Loot Magnet &amp; Easy Fishing</h3>
+            </div>
+            <p class="feature-card-desc">
+              Scale active running &amp; air speed (<code>1.5x</code> / <code>2x</code> / <code>3x</code>) without speeding up cutscenes or attack lunges. Optional <strong>Loot Magnet</strong> pulls room drops to you automatically, and <strong>Easy Fishing</strong> turns fishing into a single button press with no timer or miss stun.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card-header">
+              <span class="tag tag-cyan">Pacing</span>
+              <h3 class="feature-card-title">Auto-Dialogue, Fullscreen &amp; Skip Logos</h3>
+            </div>
+            <p class="feature-card-desc">
+              <strong>Skip Startup Logos</strong> bypasses all 4 unskippable intro logos straight to the Title Screen. <strong>Auto-Advance Dialogue</strong> (<code>Fast</code> / <code>Normal</code> / <code>Slow</code>) pauses cleanly on choices and menus, and <strong>Fullscreen Cutscenes</strong> removes top and bottom black bars.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <hr class="rpg-divider">
+
+      <!-- SECTION 2: GAMEPLAY TWEAKS -->
+      <section id="gameplay-tweaks" style="margin-bottom: 2.5rem;">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.75rem;">
+          <h2 style="color: var(--text-pure-white); font-size: 1.6rem; margin: 0;">Optional Gameplay Tweaks &amp; Hotkeys</h2>
+          <span class="tag tag-amber">All Off by Default</span>
+        </div>
+        <p style="color: var(--text-secondary); line-height: 1.7; margin-bottom: 1.25rem; font-size: 0.95rem;">
+          Customize difficulty or cut down late-game farming with toggleable modifiers and native sliding HUD notifications:
+        </p>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-card-header">
+              <span class="tag tag-amber">Challenge &amp; Rewards</span>
+              <h3 class="feature-card-title">Multipliers &amp; Drop Control</h3>
+            </div>
+            <ul style="margin: 0; padding-left: 1.2rem; color: var(--text-secondary); font-size: 0.88rem; line-height: 1.7;">
+              <li><strong>Enemy HP Multiplier:</strong> Scale enemy &amp; boss Max HP (<code>2x</code> / <code>3x</code> / <code>4x</code>) for added challenge without affecting your party.</li>
+              <li><strong>EXP, Baqua &amp; Loot Multipliers:</strong> Scale gains (<code>2x</code> / <code>5x</code> / <code>10x</code>) without inflating shop prices or duplicating Runes / Quest Key Items.</li>
+              <li><strong>Guaranteed &amp; Rare Drops:</strong> 100% enemy drops and trap catches, plus optional guaranteed rare-tier rolls within your current tool or rod tier.</li>
+            </ul>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card-header">
+              <span class="tag tag-purple">Combat Assists</span>
+              <h3 class="feature-card-title">Combat &amp; Exploration Toggles</h3>
+            </div>
+            <ul style="margin: 0; padding-left: 1.2rem; color: var(--text-secondary); font-size: 0.88rem; line-height: 1.7;">
+              <li><strong>Infinite Health (<code>F2</code>):</strong> Keeps CJ, Garoo, and Isha at full Max HP.</li>
+              <li><strong>Always Critical (<code>F3</code>):</strong> 100% critical hit rate for player attacks only.</li>
+              <li><strong>Stealth Mode (<code>F4</code>):</strong> Non-boss enemies cannot detect or aggro you (bosses unaffected).</li>
+              <li><strong>Zero Cooldown Isha (<code>F7</code>):</strong> Keeps Isha's floating magic charges full for nonstop casting and teleporting.</li>
+            </ul>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card-header">
+              <span class="tag tag-cyan">Live Bindings</span>
+              <h3 class="feature-card-title">Quick Hotkeys (<code>F1</code>&ndash;<code>F12</code>)</h3>
+            </div>
+            <p class="feature-card-desc">
+              Toggle or cycle features on the fly with native HUD notifications and full <code>Shift+</code> / <code>Ctrl+</code> / <code>Alt+</code> modifier support: <code>F1</code> Overlay, <code>F5</code> Run Speed, <code>F6</code> / <code>Shift+F6</code> Drops &amp; Rare Drops, <code>F8</code>&ndash;<code>F10</code> EXP/Baqua/Loot, <code>F11</code> Unlimited Bag, <code>Shift+F11</code> Title Background, and <code>F12</code> Loot Magnet.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <hr class="rpg-divider">
+
+      <!-- SECTION 3: UI, DISPLAY & CUSTOM TEXTURES -->
+      <section id="ui-textures" style="margin-bottom: 2.5rem;">
+        <h2 style="color: var(--text-pure-white); font-size: 1.6rem; margin-bottom: 0.75rem;">UI, Display &amp; Custom Textures</h2>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-card-header">
+              <span class="tag tag-cyan">11 Languages</span>
+              <h3 class="feature-card-title">Localized Overlay &amp; Prompts</h3>
+            </div>
+            <p class="feature-card-desc">
+              Automatically matches all 11 in-game languages (JP, EN, FR, IT, DE, ES, RU, PT-BR, ZH-TW, ZH-CN, KO) across the overlay, pause screen, and HUD toasts. Force <strong>PS5, PS4, Switch, Xbox, or Custom</strong> button prompts even under Steam Input or DS4Windows, while still auto-switching back to Keyboard icons.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card-header">
+              <span class="tag tag-emerald">Asset Overrides</span>
+              <h3 class="feature-card-title">Custom Textures &amp; One-Shot Exporter</h3>
+            </div>
+            <p class="feature-card-desc">
+              Drop <code>DDS</code>, <code>PNG</code>, or <code>JPG</code> files into <code>ECREnhanced/Textures/Overrides/</code> to replace sprites, portraits, UI art, or <code>512&times;256</code> button sheets. Toggle <strong>Export Textures</strong> once in the <code>F1</code> menu to dump originals to <code>ECREnhanced/Textures/Dump/</code>.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card-header">
+              <span class="tag tag-purple">Display &amp; HUD</span>
+              <h3 class="feature-card-title">Borderless, FPS Cap &amp; Clean HUD</h3>
+            </div>
+            <p class="feature-card-desc">
+              Replaces exclusive fullscreen with <strong>Borderless Fullscreen</strong> for smoother frame pacing and instant <code>Alt+Tab</code>, adds an optional FPS cap (up to <code>360</code>) &amp; corner FPS counter, auto-hides the town Stamp Card once all <strong>160 stamps</strong> are complete, and captures lossless PNG screenshots with <code>Numpad -</code>.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <hr class="rpg-divider">
+
+      <!-- SECTION 4: PERFORMANCE & BUG FIXES -->
+      <section id="performance" style="margin-bottom: 2.5rem;">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.75rem;">
+          <h2 style="color: var(--text-pure-white); font-size: 1.6rem; margin: 0;">Unity URP Performance &amp; Bug Fixes</h2>
+          <span class="tag tag-emerald">High-Impact GPU Tuning</span>
+        </div>
+        <p style="color: var(--text-secondary); line-height: 1.7; margin-bottom: 1.25rem; font-size: 0.95rem;">
+          Vanilla graphics settings barely move the needle on GPU usage. ECR Enhanced exposes real Universal Render Pipeline (URP) controls and dormant Nintendo Switch optimizations:
+        </p>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-card-header">
+              <span class="tag tag-emerald">3D Resolution</span>
+              <h3 class="feature-card-title">Independent 3D Render Scale</h3>
+            </div>
+            <p class="feature-card-desc">
+              Scales only the 3D world render target (<code>0.75</code> default, configurable <code>0.25</code>&ndash;<code>1.00</code>) while keeping all 2D menus, dialogue text, portraits, and button prompts crisp at native resolution, with SRP Batcher enforced.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card-header">
+              <span class="tag tag-cyan">Reflections &amp; Shadows</span>
+              <h3 class="feature-card-title">Water Reflections &amp; Shadow Tuning</h3>
+            </div>
+            <p class="feature-card-desc">
+              Adds a <code>HalfRateLowRes</code> planar water reflection mode that preserves live water reflections at a fraction of the GPU cost (or turn them <code>Off</code>). Simplifies distant shadows, caps shadow distance, and lets you select <code>Vanilla</code>, <code>1024</code>, <code>512</code>, or <code>Off</code>.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card-header">
+              <span class="tag tag-amber">Post-Processing</span>
+              <h3 class="feature-card-title">Per-Effect &amp; 3D Mesh Toggles</h3>
+            </div>
+            <p class="feature-card-desc">
+              Individually toggle <strong>Depth of Field</strong>, <strong>God Rays</strong> (URP radial pass &amp; 3D sunbeam meshes), <strong>Fog</strong> (<code>Off</code> / <code>ScreenOnly</code> to cut micro-stutters / <code>All</code> including 3D mist planes), <strong>Screen Distortion</strong>, <strong>SSAO</strong>, <strong>Bloom</strong>, <strong>Vignette</strong>, <strong>Blur</strong>, and <strong>HDR</strong>.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card-header">
+              <span class="tag tag-purple">Switch LODs &amp; Fix</span>
+              <h3 class="feature-card-title">Switch Models &amp; Effect Cleanup Fix</h3>
+            </div>
+            <p class="feature-card-desc">
+              Activates the lighter <strong>Nintendo Switch background meshes</strong> already embedded in the PC scenes, plus extra low-end toggles (dynamic lights, anisotropic filtering, LOD bias). Includes an always-on <strong>Effect Cleanup Fix</strong> stopping vanilla broken particle/animator error spam.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <hr class="rpg-divider">
+
+      <!-- SECTION 5: HIDDEN DEVELOPER DEBUG MENUS -->
+      <section id="debug-menus" style="margin-bottom: 2.5rem;">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.75rem;">
+          <h2 style="color: var(--text-pure-white); font-size: 1.6rem; margin: 0;">Bonus: Hidden Developer Debug Menus</h2>
+          <span class="tag tag-purple">Retail Build Restored</span>
+        </div>
+        <p style="color: var(--text-secondary); line-height: 1.7; margin-bottom: 1.25rem; font-size: 0.95rem;">
+          Re-enables the unused, fully intact developer debug menus shipped inside the retail build (controlled via <code>EnableNativeDebugMenus</code> under <code>[06 Debug]</code>; test destructive commands on a spare save slot):
+        </p>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-card-header">
+              <span class="tag tag-purple">Title Screen</span>
+              <h3 class="feature-card-title">Title Screen Debug Mode</h3>
+            </div>
+            <p class="feature-card-desc">
+              Press <code>Ctrl+F12</code> or <code>L3 + Start</code> on the Title Screen to launch the hidden Title Screen Debug Mode with <strong>Quest Select</strong>, <strong>Free Mode</strong>, <code>WORD_TEST</code>, and <code>FONT_TEST</code>.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card-header">
+              <span class="tag tag-cyan">In-Game</span>
+              <h3 class="feature-card-title">Native <code>MenuDebugOpt</code></h3>
+            </div>
+            <p class="feature-card-desc">
+              Press <code>Ctrl+F12</code> or <code>L3 + Start</code> in-game to open <code>MenuDebugOpt</code> with Gate Jump, Map/Shop/Player/Equipment/Stamp levels, Give All Items/Accessories/Baqua, Hitbox/Hurtbox/Terrain visualizers, and Enemy AI/Spawn controls.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card-header">
+              <span class="tag tag-amber">Quick Save</span>
+              <h3 class="feature-card-title">In-Game Debug Save</h3>
+            </div>
+            <p class="feature-card-desc">
+              Press <code>Ctrl+Shift+F12</code> or <code>L1 + Start</code> in town or at a dungeon entrance to open the native Debug Save menu immediately.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <hr class="rpg-divider">
+
+      <!-- SECTION 6: INSTALLATION & STEAM DECK -->
+      <section id="installation" style="margin-bottom: 2.5rem;">
+        <h2 style="color: var(--text-pure-white); font-size: 1.6rem; margin-bottom: 0.75rem;">Installation, Steam Deck &amp; Custom Prompts</h2>
+
+        <div class="feature-grid" style="margin-bottom: 1.25rem;">
+          <article class="feature-card">
+            <div class="feature-card-header">
+              <span class="tag tag-emerald">Windows PC</span>
+              <h3 class="feature-card-title">Quick Setup (BepInEx 6)</h3>
+            </div>
+            <ol style="margin: 0; padding-left: 1.25rem; color: var(--text-secondary); font-size: 0.9rem; line-height: 1.75;">
+              <li>Download and extract <a href="https://github.com/BepInEx/BepInEx/releases/download/v6.0.0-pre.2/BepInEx-Unity.Mono-win-x64-6.0.0-pre.2.zip" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan); text-decoration: underline;"><strong>BepInEx 6.0.0-pre.2 (<code>Unity.Mono</code> win-x64)</strong></a> (<a href="https://github.com/BepInEx/BepInEx/releases/tag/v6.0.0-pre.2" target="_blank" rel="noopener noreferrer" style="color: var(--text-muted); text-decoration: underline;">Releases page</a>) into your <em>Eiyuden Chronicle: Rising</em> game folder.</li>
+              <li>Drop <code>ECREnhanced.dll</code> into <code>BepInEx/plugins/</code>.</li>
+              <li>Launch the game once to generate <code>BepInEx/config/faospark.ecrenhanced.cfg</code>, then press <code>F1</code> or <code>L3 + R3</code> anytime.</li>
+            </ol>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card-header">
+              <span class="tag tag-cyan">Steam Deck &amp; Linux</span>
+              <h3 class="feature-card-title">Proton Launch Option</h3>
+            </div>
+            <p class="feature-card-desc" style="margin-bottom: 0.7rem;">
+              Install into your Steam game directory, then set Steam <strong>Properties &rarr; General &rarr; Launch Options</strong> to:
+            </p>
+            <pre role="region" aria-label="Steam Deck Proton launch options for ECR Enhanced" tabindex="0" style="background: rgba(5, 11, 22, 0.85); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 6px; padding: 0.75rem 0.9rem; overflow-x: auto; margin: 0 0 0.7rem 0; font-size: 0.82rem; color: #e2e8f0;"><code>WINEDLLOVERRIDES="winhttp=n,b" %COMMAND%</code></pre>
+            <p class="feature-card-desc">
+              Press <code>L3 + R3</code> to open the menu, navigate with D-Pad/Stick, adjust with <code>A</code> or Left/Right, and close with <code>B</code>.
+            </p>
+          </article>
+        </div>
+
+        <div class="nexus-quote-box" role="note" aria-label="Custom button prompts guide" style="margin-top: 0;">
+          <strong style="color: var(--accent-cyan); display: block; margin-bottom: 0.35rem;">Adding Custom Button Prompts (512&times;256 Sheet)</strong>
+          <p style="margin: 0; color: var(--text-secondary); font-size: 0.92rem; line-height: 1.65;">
+            Place a <code>512&times;256</code> (8&times;4 icon grid) <code>.png</code> or <code>.dds</code> file in <code>&lt;GameRoot&gt;/ECREnhanced/Textures/Overrides/Buttons/</code> as <code>ButtonSetBlack_Custom.png</code> (with <code>ControllerPromptType = Custom</code>), or override a built-in sheet directly (<code>ButtonSetBlack_PS5.png</code>, <code>_PS4.png</code>, <code>_XB.png</code>, <code>_SW.png</code>, <code>_Keyboard.png</code>). Licensed under the <strong>MIT License</strong>.
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION 7: NEXUS MODS CTA -->
+      <section style="background: linear-gradient(135deg, rgba(14, 165, 233, 0.12) 0%, rgba(15, 23, 42, 0.8) 100%); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 8px; padding: 2rem; text-align: center; margin-top: 2rem;">
+        <h2 style="color: #fff; font-size: 1.75rem; margin-bottom: 0.75rem;">Download ECR Enhanced on Nexus Mods</h2>
+        <p style="color: var(--text-secondary); max-width: 680px; margin: 0 auto 1.5rem; font-size: 0.95rem; line-height: 1.6;">
+          Grab the latest release of <strong>ECR Enhanced</strong> on Nexus Mods, check the full changelog, or report bugs and compatibility notes in the Posts &amp; Bugs tabs.
+        </p>
+        <div class="btn-row-center">
+          <a href="https://www.nexusmods.com/eiyudenchroniclerising/mods/2" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 0.65rem 1.5rem; font-size: 1rem;">
+            <span>Download on Nexus Mods (#2) &rarr;</span>
+          </a>
+          <a href="https://github.com/BepInEx/BepInEx/releases/download/v6.0.0-pre.2/BepInEx-Unity.Mono-win-x64-6.0.0-pre.2.zip" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 0.65rem 1.5rem; font-size: 1rem;">
+            <span>Download BepInEx 6 (Unity.Mono)</span>
+          </a>
+        </div>
+      </section>
+
+  </main>
+
+  <back-to-top></back-to-top>
+  <vault-footer></vault-footer>
+
+  <script>
+    (function () {
+      var triggers = document.querySelectorAll('.ecr-lightbox-trigger');
+      triggers.forEach(function (el) {
+        function open() {
+          if (typeof openLightbox === 'function') {
+            openLightbox(el.getAttribute('data-lightbox-src'), el.getAttribute('data-lightbox-caption') || '');
+          }
+        }
+        el.addEventListener('click', open);
+        el.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            open();
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

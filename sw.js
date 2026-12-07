@@ -3,11 +3,13 @@
  * Compatible with XAMPP Apache (/denoffao/) and GitHub Pages (denoffao.me)
  */
 
-const CACHE_NAME = 'denoffao-pwa-v7';
+const CACHE_NAME = 'denoffao-pwa-v9';
 
 const CORE_ASSETS = [
   './',
   './index.html',
+  './project-ecr-enhanced.html',
+  './project-kupo-records.html',
   './projects.html',
   './mods.html',
   './recent-updates.html',

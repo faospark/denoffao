@@ -30,7 +30,7 @@
   </script>
 
   <!-- Pure Web-Safe Stylesheet (Classic Retro RPG Design System) -->
-  <link rel="stylesheet" href="assets/obsidian.min.css?v=20261206">
+  <link rel="stylesheet" href="assets/obsidian.min.css?v=20261207-6">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-BMED35LCVS"></script>
   <script>
@@ -52,7 +52,7 @@
     }
   </script>
   <!-- Native Web Components -->
-  <script src="components.min.js?v=20261206"></script>
+  <script src="components.min.js?v=20261207-6"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -308,9 +308,10 @@
       const pagePosts = filteredPosts.slice(startIndex, startIndex + postsPerPage);
 
       grid.innerHTML = pagePosts.map((post, idx) => {
-        const tagSpans = (post.categories || []).slice(0, 3).map(cat => 
-          `<span class="tag tag-cyan">${escapeHtml(cat)}</span>`
-        ).join('');
+        const primaryCat = (post.categories && post.categories.length) ? post.categories[0] : '';
+        const categoryLabel = primaryCat
+          ? `<span class="blog-card-category">${escapeHtml(primaryCat)}</span>`
+          : '<span></span>';
 
         const thumbSrc = post.thumbnail || 'assets/thumb-placeholder.svg';
         const postHref = `#${encodeURIComponent(post.slug)}`;
@@ -340,9 +341,9 @@
               </h3>
               <p class="blog-card-excerpt" itemprop="description">${escapeHtml(post.excerpt)}</p>
               <div class="blog-card-footer">
-                <div class="tag-group">${tagSpans}</div>
+                ${categoryLabel}
                 <a href="${postHref}" class="btn btn-secondary btn-sm" data-post-slug="${escapeHtml(post.slug)}">
-                  Read Article &rarr;
+                  <span>Read Article &rarr;</span>
                 </a>
               </div>
             </div>
@@ -352,6 +353,9 @@
 
       if (window.DenImageStrategy) {
         window.DenImageStrategy.enhanceImages(grid);
+      }
+      if (window.DenButtonIcons) {
+        window.DenButtonIcons.upgrade(grid);
       }
     }
 

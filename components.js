@@ -1726,9 +1726,20 @@ if (!customElements.get('site-footer')) {
 }
 
 /**
- * FF9_MODS_DATA — Catalog of all 10 Final Fantasy IX Kupo Mods
+ * FF9_MODS_DATA — Catalog of all 11 Final Fantasy IX Kupo Mods & Tools
  */
 const FF9_MODS_DATA = [
+  {
+    id: "kupo-records",
+    title: "KupoRecords (FFIX Save Editor)",
+    url: "https://github.com/faospark/KupoRecords",
+    game: "Final Fantasy IX",
+    category: "Utilities",
+    date: "Dec 07, 2026",
+    image: "assets/mods/kupo-records.webp",
+    desc: "Personal, open-source native Rust (egui/eframe) save editor for Final Fantasy IX supporting Vanilla (SavedData_ww.dat) and Memoria Extended saves, mod-aware rosters, custom items, and automatic backups.",
+    badge: "GitHub"
+  },
   {
     id: 31,
     title: "Kupo UI Suite Formerly Mog Addons",
@@ -1843,15 +1854,15 @@ const FF9_MODS_DATA = [
 
 /**
  * FF9Mods — Native Web Component (<ff9-mods>)
- * Renders the 10 Final Fantasy IX Kupo Mods catalog grid with thumbnails,
+ * Renders the 11 Final Fantasy IX Kupo Mods & Tools catalog grid with thumbnails,
  * metadata badges, descriptions, and lightbox support.
  */
 class FF9Mods extends HTMLElement {
   connectedCallback() {
     const hideHeader = this.hasAttribute('no-header');
-    const title = this.getAttribute('title') || 'Final Fantasy IX Kupo Mods (10)';
+    const title = this.getAttribute('title') || 'Final Fantasy IX Kupo Mods (11)';
     const eyebrow = this.getAttribute('eyebrow') || 'Catalog Modules';
-    const desc = this.getAttribute('desc') || 'Browse and download all 10 modular Kupo enhancements for Final Fantasy IX on PC.';
+    const desc = this.getAttribute('desc') || 'Browse and download all 11 Kupo mods and tools for Final Fantasy IX on PC.';
 
     const headerHtml = hideHeader ? '' : `
       <div class="section-header" style="margin-bottom: 1.5rem; text-align: left;">
@@ -2113,10 +2124,32 @@ if (!customElements.get('ff6-mods')) {
 }
 
 /**
- * ALL_MODS_DATA — Complete Catalog of all 72 Released Mods
+ * ALL_MODS_DATA — Complete Catalog of all 74 Released Mods
  * Chronologically ordered by last updated date (Newest First)
  */
 const ALL_MODS_DATA = [
+  {
+    "id": "ecr-enhanced",
+    "title": "ECR Enhanced (Eiyuden Chronicle: Rising)",
+    "url": "https://www.nexusmods.com/eiyudenchroniclerising/mods/2",
+    "game": "Eiyuden Chronicle: Rising",
+    "category": "other",
+    "date": "Dec 07, 2026",
+    "image": "assets/ecr/ecr-enhanced-cover.webp",
+    "desc": "BepInEx 6 (Unity.Mono) enhancement suite for Eiyuden Chronicle: Rising featuring an 11-language live F1/L3+R3 overlay, up to 100 save slots, 999M Baqua cap, custom button prompts & textures, URP performance tuning, and restored developer debug menus.",
+    "badge": "Nexus Mods (#2)"
+  },
+  {
+    "id": "kupo-records",
+    "title": "KupoRecords (FFIX Save Editor)",
+    "url": "https://github.com/faospark/KupoRecords",
+    "game": "Final Fantasy IX",
+    "category": "ffix",
+    "date": "Dec 07, 2026",
+    "image": "assets/mods/kupo-records.webp",
+    "desc": "Personal, open-source native Rust (egui/eframe) save editor for Final Fantasy IX supporting Vanilla (SavedData_ww.dat) and Memoria Extended saves, mod-aware rosters, custom items, and automatic backups.",
+    "badge": "GitHub"
+  },
   {
     "id": 6,
     "title": "Project Kyaro Suite",
@@ -2913,7 +2946,7 @@ const ALL_MODS_DATA = [
 
 /**
  * ModsCatalog — Native Web Component (<mods-catalog>)
- * Renders the complete 72-mod catalog with live instant search, category tabs,
+ * Renders the complete 74-mod catalog with live instant search, category tabs,
  * auto-calculated counts, and lightbox modal support.
  */
 class ModsCatalog extends HTMLElement {
@@ -4259,8 +4292,15 @@ if (typeof document !== 'undefined') {
       if (window.DenShare && typeof window.DenShare.mountShareButtons === 'function') {
         window.DenShare.mountShareButtons();
       }
+      if (window.DenButtonIcons && typeof window.DenButtonIcons.upgrade === 'function') {
+        window.DenButtonIcons.upgrade(importedMain);
+      }
 
       await executeBodyScripts(nextDoc);
+
+      if (window.DenButtonIcons && typeof window.DenButtonIcons.upgrade === 'function') {
+        window.DenButtonIcons.upgrade(importedMain);
+      }
 
       // Analytics virtual page view on production
       if (
@@ -4338,6 +4378,54 @@ if (typeof document !== 'undefined') {
     navigate: (href) => navigatePjax(new URL(href, window.location.href), { pushHistory: true }),
     isNavigating: () => isNavigating
   };
+})();
+
+// =========================================================================
+// UNIFIED CRISP SVG BUTTON ICONS (REPLACES RAW TEXT ARROWS GLOBALLY)
+// =========================================================================
+(function () {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+
+  const ARROW_RIGHT_SVG = '<svg class="btn-arrow-icon btn-arrow-icon--right" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>';
+  const ARROW_LEFT_SVG = '<svg class="btn-arrow-icon btn-arrow-icon--left" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>';
+
+  function upgradeButtonIcons(root) {
+    const scope = root && typeof root.querySelectorAll === 'function' ? root : document;
+    scope.querySelectorAll('.btn, .blog-page-btn').forEach((btn) => {
+      if (btn.getAttribute('data-icon-upgraded') === '1') return;
+      const walker = document.createTreeWalker(btn, NodeFilter.SHOW_TEXT, null);
+      let node;
+      let hasRight = false;
+      let hasLeft = false;
+      while ((node = walker.nextNode())) {
+        if (node.nodeValue && node.nodeValue.includes('\u2192')) {
+          node.nodeValue = node.nodeValue.replace(/\s*\u2192\s*/g, ' ').replace(/\s+$/, '');
+          hasRight = true;
+        }
+        if (node.nodeValue && node.nodeValue.includes('\u2190')) {
+          node.nodeValue = node.nodeValue.replace(/\s*\u2190\s*/g, ' ').replace(/^\s+/, '');
+          hasLeft = true;
+        }
+      }
+      if (hasRight && !btn.querySelector('.btn-arrow-icon--right')) {
+        btn.insertAdjacentHTML('beforeend', ARROW_RIGHT_SVG);
+      }
+      if (hasLeft && !btn.querySelector('.btn-arrow-icon--left')) {
+        btn.insertAdjacentHTML('afterbegin', ARROW_LEFT_SVG);
+      }
+      if (hasRight || hasLeft) {
+        btn.setAttribute('data-icon-upgraded', '1');
+      }
+    });
+  }
+
+  window.DenButtonIcons = { upgrade: upgradeButtonIcons };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => upgradeButtonIcons(document), { once: true });
+  } else {
+    upgradeButtonIcons(document);
+  }
 })();
 
 

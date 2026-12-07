@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KupoRecords — Final Fantasy IX Save Editor | Faospark</title>
+
+  <meta name="description" content="KupoRecords by Faospark: a personal, open-source Final Fantasy IX save editor written in Rust (egui/eframe) supporting both Vanilla and Memoria Extended saves. Available exclusively on GitHub.">
+  <meta name="robots" content="index, follow, noai, noimageai">
+  <link rel="canonical" href="https://denoffao.me/project-kupo-records.html">
+  <meta property="og:url" content="https://denoffao.me/project-kupo-records.html"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:title" content="KupoRecords — Final Fantasy IX Vanilla &amp; Memoria Save Editor — Faospark"/>
+  <meta property="og:description" content="A personal open-source native Rust save editor for Final Fantasy IX (Vanilla &amp; Memoria Extended saves), available exclusively on GitHub. Provided as-is with no warranty."/>
+  <meta property="og:image" content="https://denoffao.me/assets/mods/kupo-records.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="KupoRecords — Final Fantasy IX Save Editor | Faospark" />
+  <meta name="twitter:description" content="A personal open-source native Rust save editor for Final Fantasy IX (Vanilla &amp; Memoria Extended saves), available exclusively on GitHub." />
+  <meta name="twitter:image" content="https://denoffao.me/assets/mods/kupo-records.webp" />
+
+  <link rel="icon" type="image/png" href="favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="shortcut icon" href="favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="Den of Fao" />
+  <link rel="manifest" href="site.webmanifest" />
+
+  <script>
+    (function(){try{var t=localStorage.getItem('denoffao_theme')||'blue';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+  </script>
+
+  <!-- Pure Web-Safe Stylesheet -->
+  <link rel="stylesheet" href="assets/obsidian.min.css?v=20261207-6">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BMED35LCVS"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function(){
+      var s=null;try{s=localStorage.getItem('den_cookie_consent');}catch(e){}
+      gtag('consent','default',{
+        'analytics_storage':s==='granted'?'granted':'denied',
+        'ad_storage':'denied',
+        'ad_user_data':'denied',
+        'ad_personalization':'denied',
+        'wait_for_update':500
+      });
+    })();
+    gtag('js', new Date());
+    if (!['localhost', '127.0.0.1', ''].includes(window.location.hostname) && window.location.protocol !== 'file:') {
+      gtag('config', 'G-BMED35LCVS', { anonymize_ip: true });
+    }
+  </script>
+  <!-- Native Web Components -->
+  <script src="components.min.js?v=20261207-6"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "KupoRecords — Final Fantasy IX Save Editor",
+    "description": "A personal, open-source native Rust (egui/eframe) save editor for Final Fantasy IX supporting Vanilla and Memoria Extended saves, available exclusively on GitHub.",
+    "url": "https://denoffao.me/project-kupo-records.html",
+    "image": "https://denoffao.me/assets/mods/kupo-records.webp",
+    "codeRepository": "https://github.com/faospark/KupoRecords",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Windows",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Faospark",
+      "url": "https://denoffao.me/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- Obsidian Vault Topbar Component -->
+  <vault-navbar subpath="special-projects" subpath-url="projects.html" breadcrumb="project-kupo-records.md" active="projects"></vault-navbar>
+
+  <!-- Main Container: Single Unified Card Body -->
+  <main class="container vault-single-card" itemscope itemtype="https://schema.org/SoftwareApplication">
+    <meta itemprop="applicationCategory" content="UtilitiesApplication">
+    <meta itemprop="operatingSystem" content="Windows">
+    <span itemprop="offers" itemscope itemtype="https://schema.org/Offer"><meta itemprop="price" content="0"><meta itemprop="priceCurrency" content="USD"></span>
+
+      <!-- Top Bar inside Card -->
+      <div class="card-top-bar">
+        <a href="projects.html" class="back-home-link" style="margin-bottom: 0;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>Back to Special Projects</span>
+        </a>
+
+        <div class="card-top-tags"></div>
+      </div>
+
+      <!-- Header Presentation -->
+      <div style="margin-bottom: 1.5rem;">
+        <nav aria-label="Breadcrumb" class="hero-meta-badge hero-breadcrumb" itemscope itemtype="https://schema.org/BreadcrumbList" style="margin-bottom: 0.85rem;">
+          <span class="pulse-dot"></span>
+          <span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" style="display: contents;"><a href="index.html" class="bc-link" itemprop="item"><span itemprop="name">Home</span></a><meta itemprop="position" content="1"></span>
+          <span class="bc-sep">/</span>
+          <span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" style="display: contents;"><a href="projects.html" class="bc-link" itemprop="item"><span itemprop="name">Projects</span></a><meta itemprop="position" content="2"></span>
+          <span class="bc-sep">/</span>
+          <span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" style="display: contents;"><span class="bc-current" itemprop="name">KupoRecords</span><meta itemprop="position" content="3"></span>
+        </nav>
+
+        <h1 class="hero-title" itemprop="name" style="text-align: left; margin: 0 0 0.85rem 0; font-size: 2.35rem;">
+          KupoRecords: <span class="text-gradient">Final Fantasy IX Save Editor.</span>
+        </h1>
+
+        <p style="font-size: 1.05rem; color: var(--text-secondary); line-height: 1.6; margin: 0; max-width: 960px;" itemprop="description">
+          <strong>KupoRecords</strong> is a personal, mod-aware <strong>Final Fantasy IX</strong> save editor written in native <strong>Rust</strong> (<code>egui</code> / <code>eframe</code>) and shared exclusively through my <a href="https://github.com/faospark/KupoRecords" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan); text-decoration: underline;">GitHub repository</a>. It provides bidirectional editing for both <strong>Vanilla FFIX Saves</strong> (<code>SavedData_ww.dat</code>) and <strong>Memoria Extended Saves</strong> (<code>SavedData_SlotX_SaveY.dat</code> / <code>SavedData_Autosave.dat</code>) across Steam, GOG, and Windows PC editions.
+        </p>
+      </div>
+
+      <!-- Prominent Top Disclaimer: Use at Your Own Risk / No Warranty / Bug Reports -->
+      <div class="nexus-quote-box warning" role="note" aria-label="Use at your own risk and no warranty disclaimer" style="margin-bottom: 1.75rem;">
+        <strong style="color: #f59e0b; display: flex; align-items: center; gap: 0.45rem; margin-bottom: 0.45rem; font-size: 1rem;">
+          <svg width="16" height="16" viewBox="0 0 576 512" fill="currentColor" aria-hidden="true"><path d="M569.517 440.013C587.975 472.007 564.806 512 527.94 512H48.054c-36.937 0-59.999-40.055-41.577-71.987L246.423 23.985c18.467-32.009 64.72-31.951 83.154 0l239.94 416.028zM288 354c-25.405 0-46 20.595-46 46s20.595 46 46 46 46-20.595 46-46-20.595-46-46-46zm-43.673-165.346l7.418 136c.347 6.364 5.609 11.346 11.982 11.346h48.546c6.373 0 11.635-4.982 11.982-11.346l7.418-136c.375-6.874-5.098-12.654-11.982-12.654h-63.383c-6.884 0-12.356 5.78-11.983 12.654z"/></svg>
+          Personal Tool &mdash; Use at Your Own Risk (No Warranty)
+        </strong>
+        <ul style="margin: 0; padding-left: 1.25rem; color: var(--text-secondary); line-height: 1.6; font-size: 0.94rem;">
+          <li><strong>Use at your own expense &amp; risk:</strong> KupoRecords is a personal save editor made available strictly via GitHub. This application is provided <strong>&ldquo;as is&rdquo;</strong> with <strong>no warranty of any kind</strong>, express or implied &mdash; use it entirely at your own risk and always keep manual backups of your original save files.</li>
+          <li><strong>Report bugs on GitHub:</strong> If you run into bugs, edge cases with specific Memoria mod stacks, or unexpected save behavior, please <a href="https://github.com/faospark/KupoRecords/issues" target="_blank" rel="noopener noreferrer" style="color: #fbbf24; text-decoration: underline;">open an issue on GitHub</a> so it can be tracked and investigated.</li>
+        </ul>
+      </div>
+
+      <!-- Hero Banner Showcase -->
+      <div id="kupoRecordsHeroBanner" class="hero-banner-container" role="button" tabindex="0" aria-label="View full resolution screenshot of KupoRecords Final Fantasy IX Save Editor">
+        <img src="assets/mods/kupo-records.webp" alt="KupoRecords Final Fantasy IX Native Rust Save Editor showing Memory Card slots, Memoria Extended Saves, party roster, stats, and equipment" class="hero-banner-img" itemprop="image" fetchpriority="high" width="1024" height="677" decoding="async">
+        <div class="banner-overlay-badge">
+          <span class="tag tag-amber">Rust &bull; egui / eframe</span>
+          <span class="tag tag-purple">GitHub Exclusive</span>
+          <span class="tag tag-cyan">Click to Zoom <svg width="12" height="12" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg></span>
+        </div>
+        <div class="banner-caption-bar">
+          <span><strong>KupoRecords:</strong> Native Rust GUI for Vanilla <code>SavedData_ww.dat</code> &amp; Memoria Extended Saves with live mod scanning</span>
+          <span style="color: var(--accent-cyan); font-weight: 600;">Full Resolution Preview &rarr;</span>
+        </div>
+      </div>
+
+      <!-- Quick Jump Row -->
+      <div class="jump-nav-row">
+        <a href="#save-architecture" class="jump-nav-btn">Dual Save Engine</a>
+        <a href="#features" class="jump-nav-btn">Core Capabilities</a>
+        <a href="#themes-ux" class="jump-nav-btn">Themes &amp; Shortcuts</a>
+        <a href="#build-from-source" class="jump-nav-btn">Build from Source</a>
+        <a href="#credits" class="jump-nav-btn">Credits &amp; License</a>
+        <a href="https://github.com/faospark/KupoRecords" target="_blank" rel="noopener noreferrer" class="jump-nav-btn" style="border-color: #38bdf8; color: #fff;">GitHub Repository &rarr;</a>
+        <a href="https://github.com/faospark/KupoRecords/issues" target="_blank" rel="noopener noreferrer" class="jump-nav-btn" style="border-color: rgba(245, 158, 11, 0.55); color: #fbbf24;">Report a Bug &rarr;</a>
+      </div>
+
+      <hr class="rpg-divider">
+
+      <!-- SECTION 1: DUAL SAVE ARCHITECTURE -->
+      <section id="save-architecture" style="margin-bottom: 2.5rem;">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.75rem;">
+          <h2 style="color: var(--text-pure-white); font-size: 1.6rem; margin: 0;">Dual Save Architecture &amp; Round-Trip Fidelity</h2>
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <span class="tag tag-emerald">Vanilla AES-256-CBC</span>
+            <span class="tag tag-cyan">Memoria SimpleJSON</span>
+          </div>
+        </div>
+        <p style="color: var(--text-secondary); line-height: 1.7; margin-bottom: 1.25rem; font-size: 0.95rem;">
+          Final Fantasy IX on PC stores base save blocks inside encrypted containers while the <strong>Memoria</strong> engine writes extended mod data into companion files. KupoRecords reads and writes both layers together while synchronizing timestamps so Memoria never discards your extended progress.
+        </p>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-card-header">
+              <span class="tag tag-amber">Vanilla Container</span>
+              <h3 class="feature-card-title"><code>SavedData_ww.dat</code> Encryption</h3>
+            </div>
+            <p class="feature-card-desc">
+              Full <strong>AES-256-CBC + PKCS7</strong> encryption and decryption using PBKDF2-HMAC-SHA1 key derivation matching Memoria's <code>AESCryptography.cs</code>. Preserves system metadata (offset 0), all 150 slot preview headers, and all 151 18,432-byte save blocks cleanly.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card-header">
+              <span class="tag tag-cyan">Memoria Companion</span>
+              <h3 class="feature-card-title">Extended Mod Save Layer</h3>
+            </div>
+            <p class="feature-card-desc">
+              Native binary <code>SimpleJSON</code> parser and writer supporting 22+ extended character rosters (<code>PlayableCharacterPack2</code>, <code>KupoHeroPack</code>, Tantalus), custom modded items (<code>ID &gt;= 256</code>), 64-bit status flags, <code>pa_extended</code>, <code>sa_extended</code>, and <code>rareItemsEx</code>.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card-header">
+              <span class="tag tag-emerald">Safety &amp; Autosave</span>
+              <h3 class="feature-card-title">Autosave &amp; Auto-Snapshots</h3>
+            </div>
+            <p class="feature-card-desc">
+              First-class support for <code>SavedData_ww_Memoria_Autosave.dat</code>, drag-and-drop <code>.dat</code> loading, automatic <code>.dat.bak</code> fallback on corrupted inputs, and automatic versioned snapshots saved to <code>KupoBackups/</code> on every <code>Ctrl + S</code>.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <hr class="rpg-divider">
+
+      <!-- SECTION 2: CORE EDITOR CAPABILITIES -->
+      <section id="features" style="margin-bottom: 2.5rem;">
+        <h2 style="color: var(--text-pure-white); font-size: 1.6rem; margin-bottom: 0.75rem;">Core Editor Capabilities</h2>
+        <p style="color: var(--text-secondary); line-height: 1.7; margin-bottom: 1.25rem; font-size: 0.95rem;">
+          Built around real modded Final Fantasy IX playthroughs, KupoRecords reads your active <code>Memoria.ini</code> stack so modded characters, abilities, items, portraits, and card rules all appear natively inside the editor:
+        </p>
+
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="feature-card-header">
+              <span class="tag tag-amber">Roster &amp; Stats</span>
+              <h3 class="feature-card-title">Characters &amp; Equipment</h3>
+            </div>
+            <p class="feature-card-desc">
+              Edit active party &amp; reserve bench rosters, HP, MP, Magic Stones, Trance, EXP, Level, and base/bonus stats (DEX, STR, MGC, WPR), plus Memoria limit overrides and character-aware equipment slot pickers.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-card-header">
+              <span class="tag tag-cyan">Abilities &amp; Status</span>
+              <h3 class="feature-card-title">AP Mastery, Gems &amp; 64-bit Flags</h3>
+            </div>
+            <p class="feature-card-desc">
+              Mod-aware <code>Data/Characters/Abilities/*.csv</code> loader for Active &amp; Support Abilities with AP bars, live Magic Stone gem cost tracking (<code>AbilityGems.csv</code>), native Memoria <code>pa_extended</code> decoding, and 64-bit status flag toggles.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-card-header">
+              <span class="tag tag-purple">Story &amp; ATEs</span>
+              <h3 class="feature-card-title">Scenario, ATEs &amp; World State</h3>
+            </div>
+            <p class="feature-card-desc">
+              Inspect and adjust Scenario Counter (<code>g_step_count</code>), Field Map/Location IDs, Disc 1&ndash;4 safe sequence jump presets, a complete canon Active Time Event (ATE) tracker, Gil, Playtime, Frogs, Steals, and all 8 enemy category kill counters.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-card-header">
+              <span class="tag tag-emerald">Items</span>
+              <h3 class="feature-card-title">Inventory &amp; Key / Rare Items</h3>
+            </div>
+            <p class="feature-card-desc">
+              Manage all 256 standard inventory slots (with mod source badges, search, category filters, and 1&ndash;99 quantities) alongside all 64 vanilla key items and Memoria <code>rareItemsEx</code> with separate <em>Obtained</em> and <em>Inspected</em> states.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-card-header">
+              <span class="tag tag-amber">Card Games</span>
+              <h3 class="feature-card-title">Tetra Master &amp; Triple Triad</h3>
+            </div>
+            <p class="feature-card-desc">
+              Switch <code>Memoria.ini</code> card modes directly from the GUI &mdash; <strong>Mode 0</strong> (Classic Tetra Master), <strong>Mode 1</strong> (Tetra Triad), or <strong>Mode 2</strong> (Triple Triad via <code>TripleTriad.csv</code>) &mdash; with Collector Rank tracking and deck editing.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-card-header">
+              <span class="tag tag-cyan">Mod Awareness</span>
+              <h3 class="feature-card-title">Dynamic Mod Scanner &amp; Portraits</h3>
+            </div>
+            <p class="feature-card-desc">
+              Automatically parses <code>Memoria.ini</code> (<code>FolderNames</code>, <code>ActiveSubMods</code>) to merge CSVs and <code>.mes</code> localization tables across active mod layers and resolve custom portrait atlases (<code>Face Atlas.png</code> + <code>.tpsheet</code>).
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <hr class="rpg-divider">
+
+      <!-- SECTION 3: THEMES, SCALING & KEYBOARD SHORTCUTS -->
+      <section id="themes-ux" style="margin-bottom: 2.5rem;">
+        <h2 style="color: var(--text-pure-white); font-size: 1.6rem; margin-bottom: 0.75rem;">Themes, Scaling &amp; Keyboard Shortcuts</h2>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="feature-card-header">
+              <span class="tag tag-purple">6 Themes &amp; Fonts</span>
+              <h3 class="feature-card-title">Customizable Desktop UI</h3>
+            </div>
+            <p class="feature-card-desc" style="margin-bottom: 0.65rem;">
+              Switch visual themes, desktop fonts (Default, Segoe UI, Calibri, Tahoma, Arial, Consolas), and live DPI zoom (<code>80%</code> to <code>150%</code>) directly from Settings:
+            </p>
+            <ul style="margin: 0; padding-left: 1.2rem; color: var(--text-secondary); font-size: 0.88rem; line-height: 1.6;">
+              <li><strong>Default Slate</strong> &amp; <strong>DarkerUI Blue</strong></li>
+              <li><strong>Obsidian</strong> &amp; <strong>Crimson</strong></li>
+              <li><strong>Dark Orange</strong> &amp; <strong>Dark Magenta</strong></li>
+            </ul>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-card-header">
+              <span class="tag tag-cyan">Navigation</span>
+              <h3 class="feature-card-title">Keyboard Shortcuts</h3>
+            </div>
+            <ul style="margin: 0; padding-left: 1.2rem; color: var(--text-secondary); font-size: 0.88rem; line-height: 1.7;">
+              <li><code>Ctrl + S</code> &mdash; Save changes (auto-creates <code>KupoBackups/</code> snapshot)</li>
+              <li><code>Ctrl + 1..8</code> &mdash; Switch main workspace tabs</li>
+              <li><code>Alt + 1..4</code> &mdash; Switch character sub-tabs</li>
+              <li><code>Alt + Up / Down</code> &mdash; Next / previous character or mod</li>
+              <li><code>Ctrl + F</code> &mdash; Focus active search / filter input</li>
+              <li><code>Ctrl + R</code> / <code>F5</code> &mdash; Reload mods &amp; rescan <code>Memoria.ini</code></li>
+              <li><code>Esc</code> &mdash; Close open dropdown or item selector</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <hr class="rpg-divider">
+
+      <!-- SECTION 4: BUILDING FROM SOURCE (GITHUB) -->
+      <section id="build-from-source" style="margin-bottom: 2.5rem;">
+        <h2 style="color: var(--text-pure-white); font-size: 1.6rem; margin-bottom: 0.75rem;">Getting KupoRecords (GitHub &amp; Build from Source)</h2>
+        <p style="color: var(--text-secondary); line-height: 1.7; margin-bottom: 1.15rem; font-size: 0.95rem;">
+          KupoRecords is currently hosted directly as a personal Rust repository on GitHub (not on Nexus Mods). To compile it locally on Windows, install the <strong>Rust toolchain</strong> (<a href="https://rustup.rs/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan); text-decoration: underline;">rustup.rs</a>) and <strong>Visual Studio C++ Build Tools</strong> (MSVC + Windows SDK), then build both the GUI (<code>KupoRecords.exe</code>) and CLI (<code>kupo-cli.exe</code>):
+        </p>
+
+        <pre role="region" aria-label="PowerShell commands to clone, build, and test KupoRecords" tabindex="0" style="background: rgba(5, 11, 22, 0.85); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 8px; padding: 1.15rem 1.25rem; overflow-x: auto; margin: 0 0 1rem 0; font-size: 0.88rem; line-height: 1.65; color: #e2e8f0;"><code>git clone https://github.com/faospark/KupoRecords.git
+cd KupoRecords
+cargo build --release
+cargo test</code></pre>
+
+        <p style="color: var(--text-secondary); line-height: 1.65; margin: 0; font-size: 0.92rem;">
+          Compiled binaries are output to <code>target/release/KupoRecords.exe</code> and <code>target/release/kupo-cli.exe</code>. You can run <code>KupoRecords.exe</code> from anywhere (it auto-detects your FFIX installation and save directory) or link it into your game folder using <code>powershell -ExecutionPolicy Bypass -File .\deploy.ps1</code>.
+        </p>
+      </section>
+
+      <hr class="rpg-divider">
+
+      <!-- SECTION 5: CREDITS, COMPANION FFIX MODS & LEGAL -->
+      <section id="credits" style="margin-bottom: 2.5rem;">
+        <h2 style="color: var(--text-pure-white); font-size: 1.6rem; margin-bottom: 0.75rem;">Acknowledgements, Companion Mods &amp; License</h2>
+
+        <div class="feature-grid" style="margin-bottom: 1.25rem;">
+          <div class="feature-card">
+            <div class="feature-card-header">
+              <span class="tag tag-emerald">Community Credits</span>
+              <h3 class="feature-card-title">Foundational FFIX Research</h3>
+            </div>
+            <ul style="margin: 0; padding-left: 1.2rem; color: var(--text-secondary); font-size: 0.88rem; line-height: 1.65;">
+              <li><strong><a href="https://github.com/gjoerulv" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan);">gjoerulv</a></strong> &mdash; Author of <a href="https://github.com/gjoerulv/Memoria_FF9SaveEditor" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan);">Memoria_FF9SaveEditor</a> and the <a href="https://forums.qhimm.com/index.php?topic=11494.0" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan);">Qhimm FFIX PC Save Format research</a>.</li>
+              <li><strong><a href="https://github.com/Albeoris/Memoria" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan);">Memoria Development Team</a></strong> &mdash; Creators of the Memoria Engine Mod (Albeoris, Tirlititi, and contributors).</li>
+              <li><strong>Square Enix</strong> &mdash; Original creators of FINAL FANTASY IX.</li>
+            </ul>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-card-header">
+              <span class="tag tag-purple">License &amp; Companion</span>
+              <h3 class="feature-card-title">MIT / Apache-2.0 &amp; Kupo Library</h3>
+            </div>
+            <p class="feature-card-desc" style="margin-bottom: 0.85rem;">
+              KupoRecords is dual-licensed under the <strong>MIT License</strong> and <strong>Apache License 2.0</strong>, and is an independent community utility not affiliated with Square Enix Co., Ltd.
+            </p>
+            <a href="project-kupo-library.html" class="btn btn-secondary btn-sm" style="width: 100%; justify-content: center;">
+              <span>Explore Kupo Mods Library (FFIX) &rarr;</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: GITHUB CTA -->
+      <section style="background: linear-gradient(135deg, rgba(14, 165, 233, 0.12) 0%, rgba(15, 23, 42, 0.8) 100%); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 8px; padding: 2rem; text-align: center; margin-top: 2rem;">
+        <h2 style="color: #fff; font-size: 1.75rem; margin-bottom: 0.75rem;">View Source or Report a Bug</h2>
+        <p style="color: var(--text-secondary); max-width: 680px; margin: 0 auto 1.5rem; font-size: 0.95rem; line-height: 1.6;">
+          KupoRecords is shared openly as a personal GitHub project with <strong>no warranty</strong>. Always back up your saves before editing, and report any bugs directly on GitHub Issues.
+        </p>
+        <div class="btn-row-center">
+          <a href="https://github.com/faospark/KupoRecords" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 0.65rem 1.5rem; font-size: 1rem;">
+            <span>Open KupoRecords on GitHub &rarr;</span>
+          </a>
+          <a href="https://github.com/faospark/KupoRecords/issues" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 0.65rem 1.5rem; font-size: 1rem;">
+            <span>Report Bugs (GitHub Issues)</span>
+          </a>
+        </div>
+      </section>
+
+  </main>
+
+  <back-to-top></back-to-top>
+  <vault-footer></vault-footer>
+
+  <script>
+    (function () {
+      var banner = document.getElementById('kupoRecordsHeroBanner');
+      if (!banner) return;
+      function openBanner() {
+        if (typeof openLightbox === 'function') {
+          openLightbox('assets/mods/kupo-records.webp', 'KupoRecords — Final Fantasy IX Vanilla & Memoria Save Editor');
+        }
+      }
+      banner.addEventListener('click', openBanner);
+      banner.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openBanner();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
