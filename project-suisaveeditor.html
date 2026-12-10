@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bright Shield Save Editor (SuiSaveEditor) — Suikoden II Save Editor | Faospark</title>
+  <title>Bright Shield &amp; Soul Eater — Suikoden I &amp; II HD Remaster Save Editors | Faospark</title>
   
-  <meta name="description" content="Bright Shield Save Editor (formerly SuiSaveEditor) by Faospark: choose between the Native Rust Desktop app (BrightShield.exe v2.1.0), Tauri Desktop (v1.4.14), or Instant Web Editor for Suikoden II HD Remaster.">
+  <meta name="description" content="Bright Shield (Suikoden II) &amp; Soul Eater (Suikoden I) Save Editors by Faospark: edit 108 Stars, party stats, runes, Rune Pieces, inventories, Rock's Warehouse, Castle HQ, Tetsu's Bath House, Clive's timer, and event flags with automatic backups.">
   <meta name="robots" content="index, follow, noai, noimageai">
   <link rel="canonical" href="https://denoffao.me/project-suisaveeditor.html">
   <meta property="og:url" content="https://denoffao.me/project-suisaveeditor.html"/>
   <meta property="og:type" content="article"/>
-  <meta property="og:title" content="Bright Shield Save Editor — Suikoden II HD Remaster Save Editor — Faospark"/>
-  <meta property="og:description" content="Choose your edition of Bright Shield Save Editor for Suikoden II HD Remaster: Native Rust Desktop (BrightShield.exe v2.1.0), Tauri Desktop (v1.4.14), or Instant Web Editor."/>
+  <meta property="og:title" content="Bright Shield &amp; Soul Eater — Suikoden I &amp; II HD Remaster Save Editors — Faospark"/>
+  <meta property="og:description" content="Edit 108 Stars, revive fallen allies, customize stats, runes, weapons, inventories, Rock's Warehouse, Castle HQ, bath house presets, and quest timers for Suikoden I &amp; II HD Remaster."/>
   <meta property="og:image" content="https://denoffao.me/assets/mods/suisaveeditor-banner.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Bright Shield Save Editor (SuiSaveEditor) — Suikoden II Save Editor | Faospark" />
-  <meta name="twitter:description" content="Choose your edition of Bright Shield Save Editor for Suikoden II HD Remaster: Native Rust Desktop (BrightShield.exe v2.1.0), Tauri Desktop (v1.4.14), or Instant Web Editor." />
+  <meta name="twitter:title" content="Bright Shield &amp; Soul Eater — Suikoden I &amp; II HD Remaster Save Editors | Faospark" />
+  <meta name="twitter:description" content="Edit 108 Stars, revive fallen allies, customize stats, runes, weapons, inventories, Rock's Warehouse, Castle HQ, bath house presets, and quest timers for Suikoden I &amp; II HD Remaster." />
   <meta name="twitter:image" content="https://denoffao.me/assets/mods/suisaveeditor-banner.png" />
 
   <link rel="icon" type="image/png" href="favicon-96x96.png" sizes="96x96" />
@@ -30,7 +30,7 @@
   </script>
 
   <!-- Pure Web-Safe Stylesheet -->
-  <link rel="stylesheet" href="assets/obsidian.min.css?v=20261207-6">
+  <link rel="stylesheet" href="assets/obsidian.min.css?v=20261211-3">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-BMED35LCVS"></script>
   <script>
@@ -52,14 +52,14 @@
     }
   </script>
   <!-- Native Web Components -->
-  <script src="components.min.js?v=20261207-6"></script>
+  <script src="components.min.js?v=20261211-3"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "Bright Shield Save Editor (SuiSaveEditor) — Suikoden II Save Editor",
-    "softwareVersion": "2.1.0",
-    "description": "Choose your edition of Bright Shield Save Editor (formerly SuiSaveEditor) for Suikoden II HD Remaster: Native Rust Desktop (BrightShield.exe v2.1.0), Tauri Desktop (v1.4.14), or Instant Web Editor.",
+    "name": "Bright Shield & Soul Eater — Suikoden I & II HD Remaster Save Editors",
+    "softwareVersion": "2.1.2",
+    "description": "Save editors for Suikoden I & II HD Remaster: edit 108 Stars of Destiny, revive fallen war-battle allies, customize stats, MP, runes, weapons, inventories, Rock's Warehouse, Castle HQ collectibles, bath house presets, and quest timers.",
     "url": "https://denoffao.me/project-suisaveeditor.html",
     "image": "https://denoffao.me/assets/mods/suisaveeditor-banner.png",
     "applicationCategory": "GameApplication",
@@ -101,129 +101,172 @@
         <div class="card-top-tags"></div>
       </div>
 
-      <!-- Header Presentation -->
-      <div style="margin-bottom: 1.75rem;">
-        <nav aria-label="Breadcrumb" class="hero-meta-badge hero-breadcrumb" itemscope itemtype="https://schema.org/BreadcrumbList" style="margin-bottom: 0.85rem;">
-          <span class="pulse-dot"></span>
-          <span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" style="display: contents;"><a href="index.html" class="bc-link" itemprop="item"><span itemprop="name">Home</span></a><meta itemprop="position" content="1"></span>
-          <span class="bc-sep">/</span>
-          <span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" style="display: contents;"><a href="projects.html" class="bc-link" itemprop="item"><span itemprop="name">Projects</span></a><meta itemprop="position" content="2"></span>
-          <span class="bc-sep">/</span>
-          <span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" style="display: contents;"><span class="bc-current" itemprop="name">Bright Shield Save Editor</span><meta itemprop="position" content="3"></span>
-        </nav>
+      <!-- Header Presentation + Quick Jump Box Widget -->
+      <div class="projects-hero-wrap">
+        <div class="projects-hero-info">
+          <nav aria-label="Breadcrumb" class="hero-meta-badge hero-breadcrumb" itemscope itemtype="https://schema.org/BreadcrumbList" style="margin-bottom: 0.85rem;">
+            <span class="pulse-dot"></span>
+            <span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" style="display: contents;"><a href="index.html" class="bc-link" itemprop="item"><span itemprop="name">Home</span></a><meta itemprop="position" content="1"></span>
+            <span class="bc-sep">/</span>
+            <span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" style="display: contents;"><a href="projects.html" class="bc-link" itemprop="item"><span itemprop="name">Projects</span></a><meta itemprop="position" content="2"></span>
+            <span class="bc-sep">/</span>
+            <span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" style="display: contents;"><span class="bc-current" itemprop="name">Bright Shield &amp; Soul Eater</span><meta itemprop="position" content="3"></span>
+          </nav>
 
-        <h1 class="hero-title" itemprop="name" style="text-align: left; margin: 0 0 0.85rem 0; font-size: 2.35rem;">
-          Bright Shield Save Editor: <span class="text-gradient">Suikoden II HD Save Architecture.</span>
-        </h1>
+          <h1 class="hero-title" itemprop="name" style="text-align: left; margin: 0 0 0.85rem 0; font-size: 2.35rem;">
+            Bright Shield &amp; Soul Eater: <span class="text-gradient">Suikoden I &amp; II Save Editors.</span>
+          </h1>
 
-        <p style="font-size: 1.05rem; color: var(--text-secondary); line-height: 1.6; margin: 0; max-width: 960px;">
-          <strong>Bright Shield Save Editor</strong> (formerly <em>SuiSaveEditor</em>) is a complete save-editing suite for <strong>Suikoden II HD Remaster</strong>. Now led by the pure <strong>Native Rust Desktop Edition</strong> (<code>v2.1.0</code> / <code>BrightShield.exe</code>) as the primary, actively developed release alongside the classic <strong>Tauri Desktop</strong> and <strong>Web Save Editor</strong> editions (<code>v1.4.14</code>), it gives players granular control over party formations, combat stats, smart rune restrictions, Tessai's Hammers, S1 Transfer data, inventories, and castle progression.
-        </p>
-      </div>
+          <p style="font-size: 1.05rem; color: var(--text-secondary); line-height: 1.6; margin: 0 0 1.5rem 0; max-width: 960px;">
+            Take full control of your <strong>Suikoden I &amp; II HD Remaster</strong> save files with <strong>Bright Shield</strong> (Suikoden II) and <strong>Soul Eater</strong> (Suikoden I). Recruit missed Stars of Destiny, revive fallen war-battle allies, customize character stats, weapons, runes, and inventories, unlock Castle HQ collectibles, reset tedious wait timers, or pause Clive's time-trial clock &mdash; all with automatic backups and visual rollback so your save is always safe.
+          </p>
 
-      <!-- Hero Banner Showcase -->
-      <div class="hero-banner-container" onclick="openLightbox('assets/mods/suisaveeditor-banner.png', 'Bright Shield Save Editor (SuiSaveEditor) — Suikoden II HD Remaster Save Editor')">
-        <img src="assets/mods/suisaveeditor-banner.png" alt="Bright Shield Save Editor v2.1.0 Native Rust GUI Interface for Suikoden II HD Remaster" class="hero-banner-img" itemprop="image" fetchpriority="high" width="1024" height="679" decoding="async">
-        <div class="banner-overlay-badge">
-          <span class="tag tag-amber">Bright Shield v2.1.0</span>
-          <span class="tag tag-emerald">Web &amp; Tauri v1.4.14</span>
-          <span class="tag tag-cyan">Click to Zoom <svg width="12" height="12" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg></span>
+          <!-- Hero Banner Showcase -->
+          <div class="hero-banner-container" style="margin-bottom: 0;" onclick="openLightbox('assets/mods/suisaveeditor-banner.png', 'Bright Shield Save Editor (v2.1.2) — Suikoden II HD Remaster Save Editor')">
+            <img src="assets/mods/suisaveeditor-banner.png" alt="Bright Shield Save Editor v2.1.2 Interface for Suikoden II HD Remaster" class="hero-banner-img" itemprop="image" fetchpriority="high" width="1024" height="679" decoding="async">
+            <div class="banner-overlay-badge">
+              <span class="tag tag-amber">Bright Shield v2.1.2 (Suikoden II)</span>
+              <span class="tag tag-cyan">Soul Eater v0.2.0 (Suikoden I)</span>
+              <span class="tag tag-emerald">Web v1.4.14 (S2 Browser)</span>
+              <span class="tag tag-cyan">Click to Zoom <svg width="12" height="12" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg></span>
+            </div>
+            <div class="banner-caption-bar">
+              <span><strong>Bright Shield (Suikoden II):</strong> Edit Party, Stats, Runes, 108 Stars, Inventories, Castle HQ, Bath House, Cooking &amp; Quest Timers</span>
+              <span style="color: var(--accent-cyan); font-weight: 600;">Full Resolution Preview &rarr;</span>
+            </div>
+          </div>
         </div>
-        <div class="banner-caption-bar">
-          <span><strong>Bright Shield Save Editor:</strong> Native Rust Desktop (<code>v2.1.0</code>), Tauri Desktop (<code>v1.4.14</code>), and Instant Web Editor (<code>v1.4.14</code>)</span>
-          <span style="color: var(--accent-cyan); font-weight: 600;">Full Resolution Preview &rarr;</span>
-        </div>
-      </div>
 
-      <!-- Quick Jump Row -->
-      <div class="jump-nav-row">
-        <a href="#editions" class="jump-nav-btn">Choose Your Edition</a>
-        <a href="#author-note" class="jump-nav-btn">Why Native Rust?</a>
-        <a href="#how-it-works" class="jump-nav-btn">Requirements</a>
-        <a href="#features" class="jump-nav-btn">Editor Features</a>
-        <a href="#workflow" class="jump-nav-btn">Step-by-Step Guide</a>
-        <a href="#companion-mods" class="jump-nav-btn">Companion Suikoden Mods</a>
-        <a href="https://faospark.github.io/suisaveeditor/" target="_blank" rel="noopener noreferrer" class="jump-nav-btn" style="border-color: #38bdf8; color: #fff;">Open Edition Hub &rarr;</a>
+        <!-- Off-Canvas Quick Jump Box Widget -->
+        <aside class="projects-jump-box" aria-label="Quick Jump Menu">
+          <div class="jump-box-header">
+            <div class="jump-box-title-group">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="jump-box-icon" aria-hidden="true">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+              <span class="jump-box-title">Quick Jump Box</span>
+            </div>
+            <span class="tag tag-cyan" style="font-size: 0.7rem; padding: 0.2rem 0.5rem; text-shadow: none;">7 Links</span>
+          </div>
+
+          <div class="jump-box-links">
+            <a href="#editions" class="jump-box-link" style="border-color: rgba(251, 191, 36, 0.45);">
+              <span class="jump-box-dot" style="background: #fbbf24; box-shadow: 0 0 6px #fbbf24;"></span>
+              <span class="jump-box-label">Download Editors <span class="jump-box-sub">Bright Shield, Soul Eater &amp; Web</span></span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="jump-box-arrow" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </a>
+            <a href="#brightshield-features" class="jump-box-link">
+              <span class="jump-box-dot"></span>
+              <span class="jump-box-label">Bright Shield (S2) <span class="jump-box-sub">Party, Runes, Bath &amp; Timers</span></span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="jump-box-arrow" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </a>
+            <a href="#souleater-features" class="jump-box-link" style="border-color: rgba(56, 189, 248, 0.45);">
+              <span class="jump-box-dot" style="background: #38bdf8; box-shadow: 0 0 6px #38bdf8;"></span>
+              <span class="jump-box-label">Soul Eater (S1) <span class="jump-box-sub">108 Stars, Rune Pieces &amp; Rock's Vault</span></span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="jump-box-arrow" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </a>
+            <a href="#safety" class="jump-box-link">
+              <span class="jump-box-dot"></span>
+              <span class="jump-box-label">Backups &amp; Requirements <span class="jump-box-sub">Diff Restore &amp; SuikodenFix</span></span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="jump-box-arrow" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </a>
+            <a href="#workflow" class="jump-box-link">
+              <span class="jump-box-dot"></span>
+              <span class="jump-box-label">How to Use <span class="jump-box-sub">5-Step Save Editing Guide</span></span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="jump-box-arrow" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </a>
+            <a href="#companion-mods" class="jump-box-link">
+              <span class="jump-box-dot"></span>
+              <span class="jump-box-label">Companion Mods <span class="jump-box-sub">Project Kyaro &amp; S1/S2 Suite</span></span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="jump-box-arrow" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </a>
+            <a href="https://faospark.github.io/suisaveeditor/" target="_blank" rel="noopener noreferrer" class="jump-box-link" style="border-color: rgba(52, 211, 153, 0.45);">
+              <span class="jump-box-dot" style="background: #34d399; box-shadow: 0 0 6px #34d399;"></span>
+              <span class="jump-box-label">Open Edition Hub <span class="jump-box-sub">Downloads &amp; Web Editor &rarr;</span></span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="jump-box-arrow" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </a>
+          </div>
+        </aside>
       </div>
 
       <hr class="rpg-divider">
 
-      <!-- SECTION 1: CHOOSE YOUR EDITION (3 EDITIONS) -->
+      <!-- SECTION 1: DOWNLOAD YOUR SAVE EDITOR -->
       <section id="editions" style="margin-bottom: 2.5rem;">
         <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.75rem;">
-          <h2 style="color: var(--text-pure-white); font-size: 1.6rem; margin: 0;">Choose Your Edition &mdash; Current State &amp; Direction</h2>
+          <h2 style="color: var(--text-pure-white); font-size: 1.6rem; margin: 0;">Download Your Save Editor</h2>
           <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-            <span class="tag tag-amber">Bright Shield v2.1.0</span>
-            <span class="tag">Web &amp; Tauri v1.4.14</span>
+            <span class="tag tag-amber">Bright Shield v2.1.2 (S2)</span>
+            <span class="tag tag-cyan">Soul Eater v0.2.0 (S1)</span>
+            <span class="tag">Web v1.4.14 (Legacy)</span>
           </div>
         </div>
         <p style="color: var(--text-secondary); line-height: 1.7; margin-bottom: 1.25rem; font-size: 0.95rem;">
-          The <strong>Native Rust Desktop Edition</strong> is now <strong>Bright Shield Save Editor</strong> (<code>v2.1.0</code> / <code>BrightShield.exe</code>) and serves as the primary, actively developed version going forward. The <strong>Tauri Desktop</strong> and <strong>Web</strong> editions remain at <code>v1.4.14</code> with full core save-editing parity in <strong>Legacy (maintenance-only)</strong> status while new features focus on <strong>Bright Shield Save Editor</strong>.
+          Pick the dedicated desktop editor for the game you are playing &mdash; <strong>Bright Shield</strong> for <em>Suikoden II</em> or <strong>Soul Eater</strong> for <em>Suikoden I</em> &mdash; or use the zero-install <strong>Web Editor</strong> for quick Suikoden II edits in your browser.
         </p>
 
         <div class="feature-grid">
-          <!-- Edition 1: Bright Shield Save Editor (Native Rust) -->
+          <!-- Edition 1: Bright Shield Save Editor (Suikoden II) -->
           <article class="feature-card" style="border: 1.5px solid rgba(251, 191, 36, 0.55); background: linear-gradient(180deg, rgba(251, 191, 36, 0.08) 0%, rgba(15, 23, 42, 0.75) 45%); display: flex; flex-direction: column;">
             <div class="feature-card-header" style="justify-content: space-between; flex-wrap: wrap;">
-              <span class="tag tag-amber">Recommended &bull; v2.1.0</span>
-              <span class="tag font-mono">.zip &bull; Windows x64</span>
+              <span class="tag tag-amber">Suikoden II &bull; v2.1.2</span>
+              <span class="tag font-mono">Windows &bull; .zip</span>
             </div>
-            <h3 class="feature-card-title" style="font-size: 1.2rem; margin: 0.35rem 0 0.5rem; color: var(--text-pure-white);">Bright Shield Save Editor (Native Rust)</h3>
+            <h3 class="feature-card-title" style="font-size: 1.2rem; margin: 0.35rem 0 0.5rem; color: var(--text-pure-white);">Bright Shield Save Editor</h3>
             <p class="feature-card-desc" style="margin-bottom: 0.85rem;">
-              The primary Suikoden II desktop edition &mdash; a pure native Windows app (<code>BrightShield.exe</code>) with zero browser overhead, instant tab switching, and low memory usage.
+              Complete save editor for <strong>Suikoden II HD Remaster</strong> (<code>BrightShield.exe</code>). Auto-detects your saves and lets you edit everything from party builds to Castle HQ and mini-games.
             </p>
             <ul style="margin: 0 0 1.15rem; padding-left: 1.2rem; color: var(--text-secondary); font-size: 0.88rem; line-height: 1.6; flex-grow: 1;">
-              <li>Auto-scanned <strong>Saves</strong> home tab with portraits, search &amp; sort</li>
-              <li>Immutable <code>backups\*.bak</code>, <strong>Restore Diff Modal</strong> &amp; Full <code>.zip</code> Snapshots</li>
-              <li><strong>9 languages</strong> (EN, JA, DE, ES, FR, IT, 简/繁中文) + bundled Noto Sans CJK &amp; icons</li>
-              <li><strong>6 Base Themes</strong> (incl. Dark Red) &amp; 6 Accent Themes</li>
-              <li><strong>Tessai's Hammers</strong>, S1 Transfer Card, location hints &amp; Copy/Paste</li>
+              <li>Edit active squad, stats, MP, runes, weapons &amp; gear locks</li>
+              <li>Recruit/reset <strong>108 Stars</strong>, pause <strong>Clive's Quest timer</strong> &amp; reset cooldowns</li>
+              <li>Customize <strong>Tetsu's Bath House</strong>, <strong>Tessai's Hammers</strong>, Cooking, Farm &amp; Books</li>
+              <li>Edit Party Bag, Warehouse, Key Items, Chests &amp; <strong>S1 Transfer data</strong></li>
+              <li>Automatic backups, diff rollback &amp; <strong>9 languages</strong> with official item names</li>
             </ul>
             <a href="https://github.com/faospark/suisaveeditor/releases/latest/download/BrightShield-win64.zip" class="btn btn-primary btn-sm" style="width: 100%; justify-content: center;">
               <span>Download Bright Shield (.zip) &rarr;</span>
             </a>
           </article>
 
-          <!-- Edition 2: Tauri Desktop Edition -->
-          <article class="feature-card" style="display: flex; flex-direction: column;">
+          <!-- Edition 2: Soul Eater Save Editor (Suikoden I) -->
+          <article class="feature-card" style="border: 1.5px solid rgba(56, 189, 248, 0.55); background: linear-gradient(180deg, rgba(56, 189, 248, 0.08) 0%, rgba(15, 23, 42, 0.75) 45%); display: flex; flex-direction: column;">
             <div class="feature-card-header" style="justify-content: space-between; flex-wrap: wrap;">
-              <span class="tag tag-cyan">Tauri &bull; v1.4.14</span>
-              <span class="tag font-mono">.zip &bull; Windows x64</span>
+              <span class="tag tag-cyan">Suikoden I &bull; v0.2.0</span>
+              <span class="tag font-mono">Windows &bull; .zip</span>
             </div>
-            <h3 class="feature-card-title" style="font-size: 1.2rem; margin: 0.35rem 0 0.5rem; color: var(--text-pure-white);">Tauri Desktop Edition</h3>
+            <h3 class="feature-card-title" style="font-size: 1.2rem; margin: 0.35rem 0 0.5rem; color: var(--text-pure-white);">Soul Eater Save Editor</h3>
             <p class="feature-card-desc" style="margin-bottom: 0.85rem;">
-              Standalone Windows desktop build powered by Tauri, pairing the classic Web UI with native filesystem access and offline reliability.
+              Dedicated save editor for <strong>Suikoden I HD Remaster</strong> (<code>SoulEater.exe</code>). Browse saves with character portraits and customize Tir's army, warehouse, and Toran Castle.
             </p>
-            <ul style="margin: 0 0 0.85rem; padding-left: 1.2rem; color: var(--text-secondary); font-size: 0.88rem; line-height: 1.6; flex-grow: 1;">
-              <li>Classic Web UI in a standalone Windows app</li>
-              <li>Silent on-disk <code>.bak</code> backup next to your save</li>
-              <li>Save As opens directly in your loaded save folder</li>
+            <ul style="margin: 0 0 1.15rem; padding-left: 1.2rem; color: var(--text-secondary); font-size: 0.88rem; line-height: 1.6; flex-grow: 1;">
+              <li>Edit Hero/Castle names, Potch (up to 99,999,999), Play Time &amp; party</li>
+              <li>Recruit <strong>108 Stars</strong> &amp; revive characters lost in war battles</li>
+              <li>Customize Combatants: stats, MP, Weapon Lv, <strong>Rune Pieces</strong> &amp; 9 personal slots</li>
+              <li>Manage Key Items &amp; <strong>Rock's 120-slot Warehouse</strong> with searchable item picker</li>
+              <li>Unlock Castle HQ sets (Bathhouse, Windows, Sounds, Books, Mural) &amp; <strong>9 languages</strong></li>
             </ul>
-            <p style="font-size: 0.8rem; color: var(--text-muted); background: rgba(148, 163, 184, 0.08); border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 6px; padding: 0.5rem 0.65rem; margin: 0 0 0.9rem; line-height: 1.45;">
-              Fixed at <code>v1.4.14</code> parity. Transitioning to legacy status as active development moves forward on Native Rust.
-            </p>
-            <a href="https://github.com/faospark/suisaveeditor/releases/latest/download/SuiSaveEditor-Tauri-win64.zip" class="btn btn-secondary btn-sm" style="width: 100%; justify-content: center;">
-              <span>Download Tauri (.zip)</span>
+            <a href="https://github.com/faospark/suisaveeditor/releases/latest/download/SoulEater-win64.zip" class="btn btn-primary btn-sm" style="width: 100%; justify-content: center; background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%); color: #08111f; border-color: rgba(56, 189, 248, 0.6);">
+              <span>Download Soul Eater (.zip) &rarr;</span>
             </a>
           </article>
 
-          <!-- Edition 3: Web Save Editor -->
+          <!-- Edition 3: Web Save Editor (Suikoden II — Browser) -->
           <article class="feature-card" style="display: flex; flex-direction: column;">
             <div class="feature-card-header" style="justify-content: space-between; flex-wrap: wrap;">
               <span class="tag tag-emerald">Web &bull; v1.4.14</span>
               <span class="tag font-mono">Browser &bull; Zero Install</span>
             </div>
-            <h3 class="feature-card-title" style="font-size: 1.2rem; margin: 0.35rem 0 0.5rem; color: var(--text-pure-white);">Web Save Editor</h3>
+            <h3 class="feature-card-title" style="font-size: 1.2rem; margin: 0.35rem 0 0.5rem; color: var(--text-pure-white);">Web Save Editor (Suikoden II)</h3>
             <p class="feature-card-desc" style="margin-bottom: 0.85rem;">
-              Run the classic editor directly in your browser without downloading anything. Everything runs locally on your device &mdash; nothing is uploaded.
+              Need a quick Suikoden II edit without installing anything? Run the classic editor right in your browser &mdash; everything stays local on your device.
             </p>
             <ul style="margin: 0 0 0.85rem; padding-left: 1.2rem; color: var(--text-secondary); font-size: 0.88rem; line-height: 1.6; flex-grow: 1;">
-              <li>Instant access on any OS with a modern browser</li>
-              <li>Silent <code>.bak</code> snapshot cached in <code>localStorage</code></li>
-              <li>Note: browsers may save exported files to Downloads</li>
+              <li>Works on any OS with a modern browser</li>
+              <li>Covers core party, stats, runes, recruits &amp; inventory editing</li>
+              <li>Saves a local backup snapshot in your browser automatically</li>
             </ul>
             <p style="font-size: 0.8rem; color: var(--text-muted); background: rgba(148, 163, 184, 0.08); border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 6px; padding: 0.5rem 0.65rem; margin: 0 0 0.9rem; line-height: 1.45;">
-              Fixed at <code>v1.4.14</code> parity. Will remain online as a legacy browser option while new features target Native Rust.
+              Legacy option fixed at <code>v1.4.14</code>. For the newest features and Suikoden I support, use the desktop apps.
             </p>
             <a href="https://faospark.github.io/suisaveeditor/editor.html" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="width: 100%; justify-content: center; border-color: rgba(34, 197, 94, 0.45); color: #86efac;">
               <span>Launch Web Editor &rarr;</span>
@@ -232,55 +275,177 @@
         </div>
       </section>
 
-      <!-- SECTION 2: AUTHOR'S NOTE — WHY NATIVE RUST? -->
-      <section id="author-note" style="margin-bottom: 2.5rem;">
-        <h2 style="color: var(--text-pure-white); font-size: 1.6rem; margin-bottom: 0.75rem;">Why Native Rust? &mdash; A Note from the Author</h2>
-        <p style="color: var(--text-secondary); line-height: 1.7; margin-bottom: 1.15rem; font-size: 0.95rem;">
-          A quick, honest explanation of why <strong>Bright Shield Save Editor</strong> moved toward a <strong>Native Rust</strong> desktop application instead of staying purely web-based:
+      <!-- SECTION 2: WHAT YOU CAN EDIT IN BRIGHT SHIELD (SUIKODEN II) -->
+      <section id="brightshield-features" style="margin-bottom: 2.5rem;">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.75rem;">
+          <h2 style="color: var(--text-pure-white); font-size: 1.6rem; margin: 0;">What You Can Edit in Bright Shield (Suikoden II)</h2>
+          <span class="tag tag-amber">BrightShield.exe &bull; v2.1.2</span>
+        </div>
+        <p style="color: var(--text-secondary); line-height: 1.7; margin-bottom: 1.25rem; font-size: 0.95rem;">
+          Whether you want to fix a missed Star of Destiny, experiment with custom rune setups, skip RNG wait timers, or build out your dream Castle HQ, Bright Shield puts every part of your Suikoden II save at your fingertips:
         </p>
+
         <div class="feature-grid">
           <div class="feature-card">
             <div class="feature-card-header">
-              <span class="tag tag-cyan">From Web to Tauri</span>
-              <h3 class="feature-card-title">Hand-Built Foundation</h3>
+              <span class="tag tag-amber">Party &amp; Combatants</span>
+              <h3 class="feature-card-title">Squad, Stats &amp; Weapons</h3>
             </div>
             <p class="feature-card-desc">
-              Almost the entire Web Save Editor was built by hand &mdash; the game research, the save-structure mapping, the manual coding, and even picking the CSS framework. After accomplishing a lot with the web version, a <strong>Tauri</strong> desktop build was packaged to work around browser restrictions. While Tauri solved a few pain points, at the end of the day it is still the web editor wrapped in an executable.
+              Swap your 6 active battle members and 2 convoy slots with clickable portraits, edit Level, EXP, HP, Strength, Technique, Magic, Defense, Speed, Luck, Friendship, Weapon Level, Weapon Runes, and Copy/Paste character builds.
             </p>
           </div>
+
           <div class="feature-card">
             <div class="feature-card-header">
-              <span class="tag tag-amber">Native Rust Port</span>
-              <h3 class="feature-card-title">Fast Native Software</h3>
+              <span class="tag tag-cyan">Magic &amp; Runes</span>
+              <h3 class="feature-card-title">MP Squares, Runes &amp; Gear Locks</h3>
             </div>
             <p class="feature-card-desc">
-              With AI assistance, the editor was ported into a pure <strong>Native Rust</strong> application (<code>BrightShield.exe</code>). When you already know the domain and exactly what needs to be built, pairing Rust with AI assistance makes it possible to deliver fast, reliable native software with zero browser overhead, instant tab switching, and low memory usage.
+              Adjust Level 1&ndash;4 MP visually (■/□), equip Head, Right Hand, and Left Hand runes with smart slot and character filtering, unlock rune slots early, tweak elemental affinities, and toggle equipment or rune locks.
             </p>
           </div>
+
           <div class="feature-card">
             <div class="feature-card-header">
-              <span class="tag tag-emerald">What's Next</span>
-              <h3 class="feature-card-title">Reaching Maturity</h3>
+              <span class="tag tag-emerald">108 Stars</span>
+              <h3 class="feature-card-title">Recruits &amp; Clean Story Reset</h3>
             </div>
             <p class="feature-card-desc">
-              As Bright Shield Save Editor gets close to feature saturation, the remaining major features simply aren't practical in a browser: <strong>built-in native save decryption &amp; conversion</strong> (editing saves directly without needing SuikodenFix or an external decrypter first) and <strong>automatic game &amp; save folder detection</strong> on Windows.
+              Search and update any character's recruitment status with a live 108 Stars counter. Use the 1-click <strong>Full Reset</strong> button on story-flagged recruits (like Badeaux, Simone, Vincent, Tessai, Feather, or Ayda) to cleanly re-recruit them in-game, with built-in support for Better Leona and Kraken Patch.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-card-header">
+              <span class="tag tag-purple">Quests &amp; Timers</span>
+              <h3 class="feature-card-title">Clive's Timer &amp; Cooldown Resets</h3>
+            </div>
+            <p class="feature-card-desc">
+              Pause or offset <strong>Clive's Quest time-trial clock</strong>, reset wait timers in one click for <strong>Hai Yo's Cook-Offs</strong>, <strong>Richmond's Investigations</strong>, the <strong>Suggestion Box</strong>, and <strong>Shop Rare Finds</strong>, and track all 40 Cooking Recipes, Kitchen Seasonings, 484 Investigation clues, Gordon's trading profits, and 256 Treasure Chests.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-card-header">
+              <span class="tag tag-amber">Castle HQ</span>
+              <h3 class="feature-card-title">Bath House, Hammers &amp; Collectibles</h3>
+            </div>
+            <p class="feature-card-desc">
+              Deliver <strong>Tessai's Hammers</strong> (Iron, Copper, Silver, Gold), apply any of <strong>Tetsu's 8 Bath House Decor presets</strong> or the Long Chan-Chan &amp; Wakaba cutscene setup, switch Active Bath Styles, stock <strong>Tony's Farm</strong> and <strong>Yuzu's Pasture</strong>, and track <strong>Emilia's 12 Old Books</strong>, Guardian Deity blueprints, Window/Sound sets, and Greenhill aliases &mdash; with in-game location hints included.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-card-header">
+              <span class="tag tag-emerald">Items &amp; Progression</span>
+              <h3 class="feature-card-title">Inventories, S1 Transfer &amp; Flags</h3>
+            </div>
+            <p class="feature-card-desc">
+              Edit Party Bag, Castle Warehouse, and Story Key Items with searchable pickers, switch Difficulty Mode (Easy/Normal/Hard), toggle the Party Toasty Bath Buff, unlock Viki's Visited Towns, inspect your <strong>Suikoden I Transfer Card</strong> (McDohl, Castle name &amp; Gremio status), and toggle all 256 Event Flags with annotated story labels.
             </p>
           </div>
         </div>
       </section>
 
-      <!-- SECTION 3: HOW IT WORKS & REQUIREMENTS -->
-      <section id="how-it-works" style="margin-bottom: 2.5rem;">
-        <h2 style="color: var(--text-pure-white); font-size: 1.6rem; margin-bottom: 0.75rem;">Requirements &amp; Save Decryption</h2>
+      <!-- SECTION 3: WHAT YOU CAN EDIT IN SOUL EATER (SUIKODEN I) -->
+      <section id="souleater-features" style="margin-bottom: 2.5rem;">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.75rem;">
+          <h2 style="color: var(--text-pure-white); font-size: 1.6rem; margin: 0;">What You Can Edit in Soul Eater (Suikoden I)</h2>
+          <span class="tag tag-cyan">SoulEater.exe &bull; v0.2.0</span>
+        </div>
+        <p style="color: var(--text-secondary); line-height: 1.7; margin-bottom: 1.15rem; font-size: 0.95rem;">
+          Built specifically for <strong>Suikoden I HD Remaster</strong>, <strong>Soul Eater</strong> lets you manage Tir McDohl's Liberation Army from start to finish &mdash; from individual Weapon Rune Pieces and personal item slots to Rock's 120-slot Warehouse and Toran Castle collectibles:
+        </p>
+
+        <div class="hero-banner-container" style="margin-bottom: 1.5rem;" onclick="openLightbox('assets/mods/souleater-banner.webp', 'Soul Eater Save Editor (v0.2.0) — Suikoden I HD Remaster Save Editor')">
+          <img src="assets/mods/souleater-banner.webp" alt="Soul Eater Save Editor v0.2.0 Interface for Suikoden I HD Remaster showing Tir McDohl and Combatants editor" class="hero-banner-img" loading="lazy" width="1024" height="684" decoding="async">
+          <div class="banner-overlay-badge">
+            <span class="tag tag-cyan">Soul Eater v0.2.0</span>
+            <span class="tag tag-amber">Suikoden I</span>
+            <span class="tag tag-cyan">Click to Zoom <svg width="12" height="12" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg></span>
+          </div>
+          <div class="banner-caption-bar">
+            <span><strong>Soul Eater (Suikoden I):</strong> Combatants, Weapon Rune Pieces, 9 Personal Equipment Slots, 108 Stars, Rock's Warehouse, Castle HQ &amp; Event Flags</span>
+            <span style="color: var(--accent-cyan); font-weight: 600;">Full Resolution Preview &rarr;</span>
+          </div>
+        </div>
+
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="feature-card-header">
+              <span class="tag tag-cyan">General &amp; Party</span>
+              <h3 class="feature-card-title">Hero, Potch &amp; Quick-Jump Party</h3>
+            </div>
+            <p class="feature-card-desc">
+              Edit Hero and Castle names, set Potch up to <code>99,999,999</code>, adjust Play Time and map coordinates, and click any of your 6 active party portraits to jump directly to their Combatant editor.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-card-header">
+              <span class="tag tag-emerald">108 Stars</span>
+              <h3 class="feature-card-title">Recruits &amp; War-Battle Revival</h3>
+            </div>
+            <p class="feature-card-desc">
+              Browse all 108 Stars of Destiny in a searchable portrait grid, bulk-recruit missed characters, or revive allies lost in major war battles. Ted and Odessa are clearly tagged as <strong>Ally</strong> so your 108 Stars total stays accurate.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-card-header">
+              <span class="tag tag-amber">Combatants</span>
+              <h3 class="feature-card-title">Stats, Weapon Rune Pieces &amp; Gear</h3>
+            </div>
+            <p class="feature-card-desc">
+              Use 1-click <strong>Heal HP</strong>, <strong>Lv 99</strong>, or <strong>Max Stats</strong> buttons, fine-tune all 6 attributes and Level 1&ndash;4 MP, set Weapon Level (1&ndash;16), Active Element, individual <strong>Rune Pieces</strong> (Fire, Water, Wind, Lightning, Earth), Attached Rune, and all 9 personal inventory/equipment slots (<code>★ EQP</code>).
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-card-header">
+              <span class="tag tag-purple">Storage &amp; Items</span>
+              <h3 class="feature-card-title">Key Items &amp; Rock's Warehouse</h3>
+            </div>
+            <p class="feature-card-desc">
+              Manage all 8 Party Key Item slots and <strong>Rock's 120-slot (20-page) Warehouse</strong> with a searchable item picker, instant item swapping, quantity editing, + Add Item, and an empty-slot filter.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-card-header">
+              <span class="tag tag-cyan">Toran Castle HQ</span>
+              <h3 class="feature-card-title">Bathhouse, Books, Sets &amp; Mural</h3>
+            </div>
+            <p class="feature-card-desc">
+              Customize <strong>Sansuke's Bathhouse &amp; Castle Level</strong>, unlock <strong>Window's 4 Window Sets</strong>, <strong>Melodye's 4 Sound Sets</strong>, <strong>Hugo's 8 Old Books</strong>, and <strong>Ivanov's 7 Mural Paints</strong> &mdash; complete with exact in-game locations for every collectible.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-card-header">
+              <span class="tag tag-emerald">Flags &amp; Languages</span>
+              <h3 class="feature-card-title">Event Flags, 9 Languages &amp; Themes</h3>
+            </div>
+            <p class="feature-card-desc">
+              Inspect and toggle raw Event Flag bytes and bits when troubleshooting story triggers, switch between <strong>9 languages</strong> (EN, JA, DE, ES, FR, IT, 简/繁中文, ID) with official Suikoden I character, item, and rune names, and pick from 6 base themes and 6 accent colors.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: AUTOMATIC BACKUPS & REQUIREMENTS -->
+      <section id="safety" style="margin-bottom: 2.5rem;">
+        <h2 style="color: var(--text-pure-white); font-size: 1.6rem; margin-bottom: 0.75rem;">Built-In Save Safety &amp; Requirements</h2>
         <p style="color: var(--text-secondary); line-height: 1.7; margin-bottom: 1rem; font-size: 0.95rem;">
-          Bright Shield Save Editor currently edits decrypted JSON save files from <strong>Suikoden II HD Remaster</strong> generated by <strong>SuikodenFix</strong> or <strong>SuikodenSaveDecrypter</strong>.
+          Both desktop editors automatically scan your decrypted saves folder with portraits, search, and sorting, and protect every edit with automatic backups and a visual <strong>Restore Diff Modal</strong> that shows exactly what changed before rolling back.
         </p>
 
         <div class="nexus-quote-box warning">
           <strong style="color: #f59e0b; display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.4rem;"><svg width="16" height="16" viewBox="0 0 576 512" fill="currentColor" aria-hidden="true"><path d="M569.517 440.013C587.975 472.007 564.806 512 527.94 512H48.054c-36.937 0-59.999-40.055-41.577-71.987L246.423 23.985c18.467-32.009 64.72-31.951 83.154 0l239.94 416.028zM288 354c-25.405 0-46 20.595-46 46s20.595 46 46 46 46-20.595 46-46-20.595-46-46-46zm-43.673-165.346l7.418 136c.347 6.364 5.609 11.346 11.982 11.346h48.546c6.373 0 11.635-4.982 11.982-11.346l7.418-136c.375-6.874-5.098-12.654-11.982-12.654h-63.383c-6.884 0-12.356 5.78-11.983 12.654z"/></svg>Critical Save Precautions:</strong>
           <ul style="margin: 0; padding-left: 1.25rem;">
-            <li><strong>Turn off Steam Cloud saving</strong> for <em>Suikoden I &amp; II HD Remaster</em> before editing saves to avoid Steam Cloud overwriting your changes.</li>
-            <li><strong>Always keep a backup</strong> of your original save files (Bright Shield Native Rust also maintains immutable <code>backups\*.bak</code> snapshots, a Restore Diff Modal, and full <code>.zip</code> snapshots).</li>
+            <li><strong>Turn off Steam Cloud saving</strong> for <em>Suikoden I &amp; II HD Remaster</em> before editing saves so Steam Cloud doesn't overwrite your changes.</li>
+            <li><strong>Automatic Backups Included:</strong> Every save you open gets a permanent <code>backups\*.bak</code> copy plus 1-click full <code>.zip</code> folder snapshots, so you can always compare changes and roll back safely.</li>
           </ul>
         </div>
 
@@ -291,7 +456,7 @@
               <h3 class="feature-card-title">SuikodenFix</h3>
             </div>
             <p class="feature-card-desc">
-              Enable the save editing feature in <strong>SuikodenFix</strong>. When running the game, SuikodenFix automatically outputs a decrypted JSON save into the game root directory or into <code>(GAME_PATH)\SuikodenFix\Backup\gsd2\</code>.
+              Enable <code>EditSave</code> in <strong>SuikodenFix</strong> (you can even check or toggle it right from Settings inside both editors). SuikodenFix automatically creates decrypted JSON saves for <em>Suikoden I</em> (<code>gsd1</code>) and <em>Suikoden II</em> (<code>gsd2</code>) that the editors detect automatically.
             </p>
           </div>
           <div class="feature-card">
@@ -300,77 +465,7 @@
               <h3 class="feature-card-title">SuikodenSaveDecrypter</h3>
             </div>
             <p class="feature-card-desc">
-              Use <a href="https://github.com/d3xMachina/SuikodenSaveDecrypter" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan); text-decoration: underline;">SuikodenSaveDecrypter by d3xMachina</a> to manually decrypt your raw binary save file into JSON before loading it into Bright Shield Save Editor.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 4: CORE FEATURES BREAKDOWN -->
-      <section id="features" style="margin-bottom: 2.5rem;">
-        <h2 style="color: var(--text-pure-white); font-size: 1.6rem; margin-bottom: 0.75rem;">Comprehensive Editor Capabilities</h2>
-        <p style="color: var(--text-secondary); line-height: 1.7; margin-bottom: 1.25rem; font-size: 0.95rem;">
-          Bright Shield Save Editor organizes complex Suikoden II game structures into distinct, high-speed tabs designed for both quick tweaks and deep customization:
-        </p>
-
-        <div class="feature-grid">
-          <div class="feature-card">
-            <div class="feature-card-header">
-              <span class="tag tag-amber">Native Rust v2.1.0</span>
-              <h3 class="feature-card-title">Auto-Scanned Saves &amp; Diff Restore</h3>
-            </div>
-            <p class="feature-card-desc">
-              Auto-scanned <strong>Saves</strong> home tab with character portraits, instant search and sorting, immutable <code>backups\*.bak</code> generation, an interactive <strong>Restore Diff Modal</strong>, and full <code>.zip</code> save folder snapshots.
-            </p>
-          </div>
-
-          <div class="feature-card">
-            <div class="feature-card-header">
-              <span class="tag tag-emerald">Party &amp; Stats</span>
-              <h3 class="feature-card-title">Active Roster &amp; Combat Attributes</h3>
-            </div>
-            <p class="feature-card-desc">
-              Manage your 6-character active battle squad and 2 convoy support slots, character level, Current &amp; Max HP, Strength, Technique, Magic, Defense, Speed, Luck, and Copy/Paste character presets.
-            </p>
-          </div>
-
-          <div class="feature-card">
-            <div class="feature-card-header">
-              <span class="tag tag-cyan">Magic &amp; Runes</span>
-              <h3 class="feature-card-title">Visual MP (■/□) &amp; Smart Rune Filtering</h3>
-            </div>
-            <p class="feature-card-desc">
-              Authentic visual MP squares (■/□) for Levels 1&ndash;4, plus Head, Right Hand, and Left Hand rune equipment with slot-specific and character-specific restrictions and locked rune support.
-            </p>
-          </div>
-
-          <div class="feature-card">
-            <div class="feature-card-header">
-              <span class="tag tag-purple">Blacksmith &amp; S1</span>
-              <h3 class="feature-card-title">Tessai's Hammers &amp; S1 Transfer Card</h3>
-            </div>
-            <p class="feature-card-desc">
-              Dedicated editing support for <strong>Tessai's Hammers</strong> (Iron, Copper, Silver, Gold hammer progression), weapon levels, weapon-attached runes, and the <strong>Suikoden I Transfer Card</strong> state.
-            </p>
-          </div>
-
-          <div class="feature-card">
-            <div class="feature-card-header">
-              <span class="tag tag-emerald">Items &amp; Castle</span>
-              <h3 class="feature-card-title">Inventories, Aliases &amp; 108 Stars</h3>
-            </div>
-            <p class="feature-card-desc">
-              Story key items (<code>event_item</code>), party bag, warehouse storage, bath inventory, Greenhill student aliases, Castle Restaurant menu presets, and 108 Stars of Destiny recruitment flags with location hints.
-            </p>
-          </div>
-
-          <div class="feature-card">
-            <div class="feature-card-header">
-              <span class="tag tag-cyan">Localization &amp; UI</span>
-              <h3 class="feature-card-title">9 languages &amp; 12 Theme Combinations</h3>
-            </div>
-            <p class="feature-card-desc">
-              Supports <strong>9 languages</strong> (EN, JA, DE, ES, FR, IT, Simplified &amp; Traditional Chinese) with bundled Noto Sans CJK fonts and icons, plus <strong>6 Base Themes</strong> (including Dark Red) and <strong>6 Accent Themes</strong>.
+              Prefer manual decryption? Use <a href="https://github.com/d3xMachina/SuikodenSaveDecrypter" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan); text-decoration: underline;">SuikodenSaveDecrypter by d3xMachina</a> to convert your binary save into JSON, then open it via <strong>Open Save...</strong> in Bright Shield or Soul Eater.
             </p>
           </div>
         </div>
@@ -378,18 +473,18 @@
 
       <!-- SECTION 5: STEP-BY-STEP WORKFLOW -->
       <section id="workflow" style="margin-bottom: 2.5rem;">
-        <h2 style="color: var(--text-pure-white); font-size: 1.6rem; margin-bottom: 0.75rem;">Step-by-Step Workflow</h2>
+        <h2 style="color: var(--text-pure-white); font-size: 1.6rem; margin-bottom: 0.75rem;">How to Edit Your Save in 5 Quick Steps</h2>
         <p style="color: var(--text-secondary); line-height: 1.7; margin-bottom: 1.25rem; font-size: 0.95rem;">
-          Editing your decrypted save takes less than a minute from start to finish:
+          Going from a decrypted save to loading your edits in-game takes less than a minute:
         </p>
 
         <div class="workflow-steps-list">
           <div class="workflow-step">
             <div class="step-badge">1</div>
             <div class="step-content">
-              <h3 class="step-title">Generate or Decrypt Your Save File</h3>
+              <h3 class="step-title">Decrypt Your Save File</h3>
               <p class="step-desc">
-                Ensure the save edit feature is turned on in <strong>SuikodenFix</strong> (or decrypt via <strong>SuikodenSaveDecrypter</strong>). When you save or boot Suikoden II Remaster, a JSON representation of your save is placed in <code>(GAME_PATH)\SuikodenFix\Backup\gsd2\</code> (or the root folder).
+                Enable save editing in <strong>SuikodenFix</strong> (or decrypt manually with <strong>SuikodenSaveDecrypter</strong>). Your decrypted JSON saves appear automatically in your <code>gsd1</code> (Suikoden I) or <code>gsd2</code> (Suikoden II) folder.
               </p>
             </div>
           </div>
@@ -397,9 +492,9 @@
           <div class="workflow-step">
             <div class="step-badge">2</div>
             <div class="step-content">
-              <h3 class="step-title">Launch Your Preferred Edition</h3>
+              <h3 class="step-title">Open Bright Shield or Soul Eater</h3>
               <p class="step-desc">
-                Run <code>BrightShield.exe</code> from the <strong>Bright Shield Save Editor (Native Rust v2.1.0)</strong> download, launch the standalone <strong>Tauri Desktop Edition</strong>, or open the <a href="https://faospark.github.io/suisaveeditor/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan); text-decoration: underline;">Web Save Editor Hub</a> in your browser.
+                Run <code>BrightShield.exe</code> for <strong>Suikoden II</strong>, run <code>SoulEater.exe</code> for <strong>Suikoden I</strong>, or launch the <a href="https://faospark.github.io/suisaveeditor/editor.html" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan); text-decoration: underline;">Web Save Editor</a> for quick Suikoden II browser edits.
               </p>
             </div>
           </div>
@@ -407,9 +502,9 @@
           <div class="workflow-step">
             <div class="step-badge">3</div>
             <div class="step-content">
-              <h3 class="step-title">Select Save Slot &amp; Automatic Backup</h3>
+              <h3 class="step-title">Pick Your Save Slot (Backed Up Automatically)</h3>
               <p class="step-desc">
-                In <strong>Bright Shield (Native Rust)</strong>, pick your save directly from the auto-scanned <strong>Saves</strong> home tab with portraits, search, and sort. A silent backup (<code>backups\*.bak</code> on desktop or <code>localStorage</code> snapshot on web) is created automatically.
+                Choose your save directly from the auto-scanned <strong>Saves</strong> tab with party portraits, play time, and Potch shown on each card. An immutable backup is created silently before you change anything.
               </p>
             </div>
           </div>
@@ -417,9 +512,9 @@
           <div class="workflow-step">
             <div class="step-badge">4</div>
             <div class="step-content">
-              <h3 class="step-title">Modify Party, Runes, Items &amp; Castle</h3>
+              <h3 class="step-title">Make Your Edits</h3>
               <p class="step-desc">
-                Navigate across the editor tabs to customize your 6-character squad, combat stats, visual MP squares, runes, Tessai's Hammers, S1 Transfer data, inventories, and 108 Stars recruitment flags.
+                Customize combatants, stats, MP, runes &amp; Rune Pieces, 108 Stars, inventories, Rock's Warehouse, Castle HQ collectibles, bath house presets, or quest timers across the sidebar tabs.
               </p>
             </div>
           </div>
@@ -427,9 +522,9 @@
           <div class="workflow-step">
             <div class="step-badge">5</div>
             <div class="step-content">
-              <h3 class="step-title">Save Changes &amp; Load In-Game</h3>
+              <h3 class="step-title">Save &amp; Load In-Game</h3>
               <p class="step-desc">
-                Save directly to your save directory (or use the <strong>Restore Diff Modal</strong> anytime to compare and roll back changes) and load your game in <em>Suikoden II HD Remaster</em>.
+                Click <strong>Save</strong> and boot <em>Suikoden I &amp; II HD Remaster</em>. Want to undo an edit later? Open the <strong>Restore Diff Modal</strong> on the Saves tab to inspect every change and restore your backup in one click.
               </p>
             </div>
           </div>
@@ -440,7 +535,7 @@
       <section id="companion-mods" style="margin-bottom: 2.5rem;">
         <h2 style="color: var(--text-pure-white); font-size: 1.6rem; margin-bottom: 0.75rem;">Faospark's Suikoden Remaster Modding Suite</h2>
         <p style="color: var(--text-secondary); line-height: 1.7; margin-bottom: 1.25rem; font-size: 0.95rem;">
-          Bright Shield Save Editor works hand-in-hand with Faospark's full collection of mods for <em>Suikoden I &amp; II HD Remaster</em> on PC:
+          Bright Shield &amp; Soul Eater Save Editors work hand-in-hand with Faospark's full collection of mods for <em>Suikoden I &amp; II HD Remaster</em> on PC:
         </p>
 
         <div class="mod-grid">
@@ -545,14 +640,20 @@
       <!-- SECTION 7: ACTION & LAUNCH -->
       <section style="background: linear-gradient(135deg, rgba(14, 165, 233, 0.12) 0%, rgba(15, 23, 42, 0.8) 100%); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 8px; padding: 2rem; text-align: center; margin-top: 2rem;">
         <h2 style="color: #fff; font-size: 1.75rem; margin-bottom: 0.75rem;">Ready to Edit Your Save?</h2>
-        <p style="color: var(--text-secondary); max-width: 680px; margin: 0 auto 1.5rem; font-size: 0.95rem; line-height: 1.6;">
-          Download <strong>Bright Shield Save Editor v2.1.0 (Native Rust)</strong> for Windows, or visit the edition hub for the Tauri Desktop build (<code>v1.4.14</code>) and Instant Web Editor.
+        <p style="color: var(--text-secondary); max-width: 720px; margin: 0 auto 1.5rem; font-size: 0.95rem; line-height: 1.6;">
+          Download <strong>Bright Shield Save Editor v2.1.2</strong> (Suikoden II) or <strong>Soul Eater Save Editor v0.2.0</strong> (Suikoden I) for Windows, or visit the edition hub for the Legacy Web Editor (<code>v1.4.14</code>).
         </p>
         <div class="btn-row-center">
-          <a href="https://faospark.github.io/suisaveeditor/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 0.65rem 1.5rem; font-size: 1rem;">
-            <span>Open Save Editor Download &amp; Web Hub &rarr;</span>
+          <a href="https://github.com/faospark/suisaveeditor/releases/latest/download/BrightShield-win64.zip" class="btn btn-primary" style="padding: 0.65rem 1.35rem; font-size: 0.95rem;">
+            <span>Download Bright Shield (S2) &rarr;</span>
           </a>
-          <a href="https://github.com/faospark/suisaveeditor" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 0.65rem 1.5rem; font-size: 1rem;">
+          <a href="https://github.com/faospark/suisaveeditor/releases/latest/download/SoulEater-win64.zip" class="btn btn-primary" style="padding: 0.65rem 1.35rem; font-size: 0.95rem; background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%); color: #08111f; border-color: rgba(56, 189, 248, 0.6);">
+            <span>Download Soul Eater (S1) &rarr;</span>
+          </a>
+          <a href="https://faospark.github.io/suisaveeditor/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 0.65rem 1.35rem; font-size: 0.95rem;">
+            <span>Open Edition &amp; Web Hub</span>
+          </a>
+          <a href="https://github.com/faospark/suisaveeditor" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 0.65rem 1.35rem; font-size: 0.95rem;">
             <span>GitHub Repository</span>
           </a>
         </div>

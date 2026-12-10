@@ -1185,16 +1185,34 @@ body {
   }
 }
 
-@media (max-width: 580px) {
+@media (max-width: 860px) {
+  .vault-home-link {
+    display: none;
+  }
   .nav-update-btn {
-    padding: 0.32rem 0.55rem;
-    font-size: 0.75rem;
+    inline-size: 36px;
+    block-size: 36px;
+    min-inline-size: 36px;
+    min-block-size: 36px;
+    padding: 0;
+    gap: 0;
+    border-radius: 50%;
+  }
+  .nav-update-btn span {
+    display: none;
+  }
+  .nav-update-btn .nav-update-heart {
+    width: 16px;
+    height: 16px;
   }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 860px) and (pointer: coarse) {
   .nav-update-btn {
-    display: none;
+    inline-size: 40px;
+    block-size: 40px;
+    min-inline-size: 40px;
+    min-block-size: 40px;
   }
 }
 
@@ -2574,26 +2592,14 @@ main.container.vault-single-card {
 }
 
 /* ==========================================================================
-   A Personal Update Letter Box & Support Sidebar (2-Column Desktop Flow)
+   Support Channels Section (Horizontal Grid)
    ========================================================================== */
 .donation-section {
-  padding: 4.5rem 0;
+  padding: 2rem 0;
   position: relative;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2rem;
   width: 100%;
   max-width: 100%;
   margin: 0;
-  align-items: stretch;
-}
-
-@media (min-width: 992px) {
-  .donation-section {
-    grid-template-columns: minmax(0, 1fr) 434px;
-    gap: 1.25rem;
-    align-items: stretch;
-  }
 }
 
 .donation-section .personal-letter-box {
@@ -2681,24 +2687,27 @@ main.container.vault-single-card {
 .donation-tier-card .btn {
   align-self: center;
   width: auto;
+  margin-top: auto;
 }
 
-/* Legacy Donation Grid */
+/* Horizontal Donation Grid */
 .donation-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 1.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  align-items: stretch;
   margin-bottom: 2.5rem;
 }
 
 .donation-tier-card {
-  padding: 1.5rem;
+  padding: 2rem 1.5rem;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
   text-align: center;
   gap: 1.25rem;
+  height: 100%;
 }
 
 .tier-top {
@@ -5171,10 +5180,10 @@ details.wiki-accordion .accordion-content {
   margin-top: 1.5rem;
   width: 100%;
   max-width: 100%;
-  height: clamp(120px, 18vw, 155px);
+  height: clamp(260px, 34vw, 360px);
   border-radius: var(--radius-frame);
   border: 4px solid var(--frame-inner-black);
-  background: linear-gradient(180deg, #070d1b 0%, #0f1f3d 55%, #16325c 100%);
+  background: linear-gradient(180deg, #070d1b 0%, #0f1f3d 30%, #0b3a5e 45%, #041629 80%, #020814 100%);
   box-shadow:
     0 0 0 1px #ffffff,
     0 0 0 2px #ededed,

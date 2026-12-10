@@ -592,7 +592,7 @@ function loadGoogleTranslateScript() {
     if (!slot) return;
     if (!isActive()) {
       slot.hidden = true;
-      slot.innerHTML = '';
+      slot.replaceChildren();
       return;
     }
     slot.hidden = false;
@@ -1355,7 +1355,7 @@ class VaultNavbar extends HTMLElement {
               </div>
             </div>
 
-            <a href="support.html" class="nav-update-btn notranslate ${isDonate ? 'active' : ''}" title="Support Me">
+            <a href="support.html" class="nav-update-btn notranslate ${isDonate ? 'active' : ''}" title="Support Me" aria-label="Donate">
               <svg class="nav-update-heart" width="13" height="13" viewBox="0 0 24 24" fill="#dc2626" aria-hidden="true">
                 <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
               </svg>
@@ -2124,10 +2124,32 @@ if (!customElements.get('ff6-mods')) {
 }
 
 /**
- * ALL_MODS_DATA — Complete Catalog of all 74 Released Mods
+ * ALL_MODS_DATA — Complete Catalog of all 76 Released Mods
  * Chronologically ordered by last updated date (Newest First)
  */
 const ALL_MODS_DATA = [
+  {
+    "id": "souleater-save-editor",
+    "title": "Soul Eater Save Editor (Suikoden I)",
+    "url": "https://github.com/faospark/suisaveeditor/releases/latest/download/SoulEater-win64.zip",
+    "game": "Suikoden I&II HD Remaster",
+    "category": "suikoden",
+    "date": "Dec 09, 2026",
+    "image": "assets/mods/souleater-banner.webp",
+    "desc": "Suikoden I HD Remaster save editor (v0.2.0): edit Potch, 108 Stars & war-battle revival, Combatants, stats, Weapon Lv & Rune Pieces, 9 personal gear slots, Rock's 120-slot Warehouse, Castle HQ collectibles, and Event Flags with automatic backups & 9 languages.",
+    "badge": "GitHub"
+  },
+  {
+    "id": "brightshield-save-editor",
+    "title": "Bright Shield Save Editor (Suikoden II)",
+    "url": "https://github.com/faospark/suisaveeditor/releases/latest/download/BrightShield-win64.zip",
+    "game": "Suikoden I&II HD Remaster",
+    "category": "suikoden",
+    "date": "Dec 09, 2026",
+    "image": "assets/mods/suisaveeditor-banner.png",
+    "desc": "Suikoden II HD Remaster save editor (v2.1.2): edit party, stats, MP, runes, 108 Stars with clean story reset, Clive's Quest timer, Cook-Off/Investigation cooldown resets, Tetsu's Bath House presets, Tessai's Hammers, S1 Transfer data & inventories with automatic backups.",
+    "badge": "GitHub"
+  },
   {
     "id": "ecr-enhanced",
     "title": "ECR Enhanced (Eiyuden Chronicle: Rising)",
@@ -2946,7 +2968,7 @@ const ALL_MODS_DATA = [
 
 /**
  * ModsCatalog — Native Web Component (<mods-catalog>)
- * Renders the complete 74-mod catalog with live instant search, category tabs,
+ * Renders the complete 76-mod catalog with live instant search, category tabs,
  * auto-calculated counts, and lightbox modal support.
  */
 class ModsCatalog extends HTMLElement {
@@ -3566,12 +3588,13 @@ if (typeof document !== 'undefined') {
     dlg = document.createElement('dialog');
     dlg.id = 'vaultSearchDialog';
     dlg.className = 'vault-search-dialog';
+    dlg.setAttribute('closedby', 'any');
     dlg.setAttribute('aria-label', 'Site-wide search');
     dlg.innerHTML = `
       <header class="vault-search-header">
         <span class="vault-search-icon" aria-hidden="true">${ICONS.search}</span>
         <input type="search" id="vaultSearchInput" class="vault-search-input" placeholder="Search pages, mods, guides, and blog posts..." autocomplete="off" spellcheck="false">
-        <button type="button" class="vault-search-close" id="vaultSearchClose" aria-label="Close search">&times;</button>
+        <button type="button" class="vault-search-close" id="vaultSearchClose" commandfor="vaultSearchDialog" command="close" aria-label="Close search">&times;</button>
       </header>
       <div class="vault-search-filters" role="tablist" aria-label="Filter search results">
         <button type="button" class="vault-search-tab active" data-type="all" role="tab" aria-selected="true">All</button>
@@ -3593,10 +3616,18 @@ if (typeof document !== 'undefined') {
     const closeBtn = dlg.querySelector('#vaultSearchClose');
     const tabs = dlg.querySelectorAll('.vault-search-tab');
 
-    closeBtn.addEventListener('click', () => dlg.close());
-    dlg.addEventListener('click', (e) => {
-      if (e.target === dlg) dlg.close();
-    });
+    if (!('commandForElement' in HTMLButtonElement.prototype)) {
+      closeBtn.addEventListener('click', () => dlg.close());
+    }
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      const outside = (e) => {
+        const r = dlg.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let pressedOutside = false;
+      dlg.addEventListener('pointerdown', (e) => { pressedOutside = outside(e); });
+      dlg.addEventListener('pointerup', (e) => { if (pressedOutside && outside(e)) dlg.close(); });
+    }
     dlg.addEventListener('close', () => {
       document.body.style.overflow = '';
     });

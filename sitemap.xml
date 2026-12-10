@@ -111,14 +111,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-
-  <!-- Legacy Archive -->
-  <url>
-    <loc>https://denoffao.me/ffvi-mods.html</loc>
-    <lastmod>2026-10-21</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
   <url>
     <loc>https://denoffao.me/project-kupo-records.html</loc>
     <lastmod>2026-12-07</lastmod>
@@ -130,6 +122,14 @@
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+
+  <!-- Legacy Archive -->
+  <url>
+    <loc>https://denoffao.me/ffvi-mods.html</loc>
+    <lastmod>2026-10-21</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
   </url>
 </urlset>
 
