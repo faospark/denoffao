@@ -142,34 +142,69 @@ function getStoredVaultLanguage() {
   return 'en';
 }
 
+function isValidCookieDomain(host) {
+  if (!host || host === 'localhost') return false;
+  if (/^[\d.:[\]]+$/.test(host)) return false;
+  return host.includes('.');
+}
+
 function setGoogleTransCookie(val) {
   try {
     const host = window.location.hostname;
+    const useDomain = isValidCookieDomain(host);
     if (val) {
-      document.cookie = `googtrans=${val}; path=/;`;
-      if (host && host !== 'localhost') {
-        document.cookie = `googtrans=${val}; domain=.${host}; path=/;`;
+      document.cookie = `googtrans=${val}; path=/; SameSite=Lax`;
+      if (useDomain) {
+        document.cookie = `googtrans=${val}; domain=.${host}; path=/; SameSite=Lax`;
       }
     } else {
-      document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
-      if (host && host !== 'localhost') {
-        document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; domain=.${host}; path=/;`;
+      document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; SameSite=Lax';
+      if (useDomain) {
+        document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; domain=.${host}; path=/; SameSite=Lax`;
       }
     }
   } catch (e) {}
 }
 
+let googleTranslateLoadPromise = null;
+let pendingVaultLang = null;
+
+function triggerGoogleTranslateCombo(langId, attemptsLeft = 20) {
+  const select = document.querySelector('.goog-te-combo');
+  if (select) {
+    if (select.value !== langId) {
+      select.value = langId;
+      select.dispatchEvent(new Event('change'));
+    }
+    return true;
+  }
+  if (attemptsLeft > 0) {
+    setTimeout(() => {
+      if (pendingVaultLang === langId) {
+        triggerGoogleTranslateCombo(langId, attemptsLeft - 1);
+      }
+    }, 100);
+  }
+  return false;
+}
+
 function applyVaultLanguage(langId) {
   const target = VAULT_LANGUAGES.find(l => l.id === langId) || VAULT_LANGUAGES[0];
   const current = getStoredVaultLanguage();
-  if (target.id === current) return;
+  if (target.id === current && (target.id === 'en' || document.querySelector('.goog-te-combo'))) return;
+
+  pendingVaultLang = target.id;
 
   if (target.id === 'en') {
     setGoogleTransCookie('');
     try {
       localStorage.removeItem('denoffao_lang');
     } catch (e) {}
-    window.location.reload();
+    updateVaultLangUI('en');
+    // Only reload if Google Translate actually modified the DOM or was loaded
+    if (document.getElementById('google-translate-script') || document.documentElement.classList.contains('translated-ltr') || document.documentElement.classList.contains('translated-rtl')) {
+      window.location.reload();
+    }
     return;
   }
 
@@ -177,14 +212,18 @@ function applyVaultLanguage(langId) {
   try {
     localStorage.setItem('denoffao_lang', target.id);
   } catch (e) {}
+  updateVaultLangUI(target.id);
 
   const select = document.querySelector('.goog-te-combo');
   if (select) {
     select.value = target.id;
     select.dispatchEvent(new Event('change'));
-    updateVaultLangUI(target.id);
   } else {
-    window.location.reload();
+    loadGoogleTranslateScript(target.id).then((loaded) => {
+      if (loaded && pendingVaultLang === target.id) {
+        triggerGoogleTranslateCombo(target.id);
+      }
+    });
   }
 }
 window.applyVaultLanguage = applyVaultLanguage;
@@ -219,11 +258,13 @@ function updateVaultLangUI(langId) {
   }
 })();
 
-function loadGoogleTranslateScript() {
-  if (typeof document === 'undefined') return;
-  if (document.getElementById('google-translate-script')) return;
+function loadGoogleTranslateScript(targetLang) {
+  if (typeof document === 'undefined') return Promise.resolve(false);
+  if (targetLang) pendingVaultLang = targetLang;
+  if (document.querySelector('.goog-te-combo')) return Promise.resolve(true);
+  if (googleTranslateLoadPromise) return googleTranslateLoadPromise;
 
-  // Add hidden container for Google Translate element if not present
+  // Add hidden container for Google Translate element only when actually needed
   if (!document.getElementById('google_translate_element')) {
     const div = document.createElement('div');
     div.id = 'google_translate_element';
@@ -232,21 +273,42 @@ function loadGoogleTranslateScript() {
     (document.body || document.documentElement).appendChild(div);
   }
 
-  window.googleTranslateElementInit = function() {
-    try {
-      new window.google.translate.TranslateElement({
-        pageLanguage: 'en',
-        includedLanguages: 'en,ja,th,pt,id,ceb,es,fr',
-        autoDisplay: false
-      }, 'google_translate_element');
-    } catch (e) {}
-  };
+  googleTranslateLoadPromise = new Promise((resolve) => {
+    window.googleTranslateElementInit = function() {
+      try {
+        if (window.google && window.google.translate && window.google.translate.TranslateElement) {
+          new window.google.translate.TranslateElement({
+            pageLanguage: 'en',
+            includedLanguages: 'en,ja,th,pt,id,ceb,es,fr',
+            autoDisplay: false
+          }, 'google_translate_element');
+          resolve(true);
+          return;
+        }
+      } catch (e) {}
+      resolve(false);
+    };
 
-  const script = document.createElement('script');
-  script.id = 'google-translate-script';
-  script.type = 'text/javascript';
-  script.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
-  (document.body || document.head || document.documentElement).appendChild(script);
+    const existing = document.getElementById('google-translate-script');
+    if (existing) {
+      resolve(true);
+      return;
+    }
+
+    const script = document.createElement('script');
+    script.id = 'google-translate-script';
+    script.type = 'text/javascript';
+    script.async = true;
+    script.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+    script.onerror = function() {
+      script.remove();
+      googleTranslateLoadPromise = null;
+      resolve(false);
+    };
+    (document.head || document.body || document.documentElement).appendChild(script);
+  });
+
+  return googleTranslateLoadPromise;
 }
 
 // ========================================================
@@ -1273,7 +1335,10 @@ class VaultNavbar extends HTMLElement {
     const currentLangId = getStoredVaultLanguage();
     const currentLang = VAULT_LANGUAGES.find(l => l.id === currentLangId) || VAULT_LANGUAGES[0];
 
-    loadGoogleTranslateScript();
+    // Lazy-load Google Translate on page load ONLY if the visitor already chose a non-English language
+    if (currentLangId !== 'en') {
+      loadGoogleTranslateScript(currentLangId);
+    }
 
     this.innerHTML = `
       <header class="obsidian-topbar">
@@ -1288,14 +1353,18 @@ class VaultNavbar extends HTMLElement {
             ${(typeof window !== 'undefined' && window.DenSeasonalWinter && window.DenSeasonalWinter.isActive()) ? window.DenSeasonalWinter.getFrostyMarkup() : ''}
           </div>
 
-          <ul class="nav-links" id="vaultNavLinks">
-            <li class="mobile-only-nav"><a href="index.html" class="nav-link">Home</a></li>
-            <li><a href="projects.html" class="nav-link ${isProjects ? 'active' : ''}">Projects</a></li>
-            <li><a href="mods.html" class="nav-link ${isMods ? 'active' : ''}">All Mods</a></li>
-            <li><a href="blog.html" class="nav-link ${isBlog ? 'active' : ''}">Blog</a></li>
-            <li><a href="guestbook.html" class="nav-link ${isGuestbook ? 'active' : ''}">Guestbook</a></li>
-            <li class="mobile-only-nav"><a href="support.html" class="nav-link ${isDonate ? 'active' : ''}">Donate</a></li>
-          </ul>
+          <nav class="vault-nav" aria-label="Primary">
+            <ul class="nav-links" id="vaultNavLinks">
+              <li class="mobile-only-nav mobile-nav-header" aria-hidden="true">Navigation</li>
+              <li class="mobile-only-nav"><a href="index.html" class="nav-link ${isHome ? 'active' : ''}" ${isHome ? 'aria-current="page"' : ''}><span>Home</span></a></li>
+              <li><a href="projects.html" class="nav-link ${isProjects ? 'active' : ''}" ${isProjects ? 'aria-current="page"' : ''}><span>Projects</span></a></li>
+              <li><a href="mods.html" class="nav-link ${isMods ? 'active' : ''}" ${isMods ? 'aria-current="page"' : ''}><span>All Mods</span></a></li>
+              <li><a href="blog.html" class="nav-link ${isBlog ? 'active' : ''}" ${isBlog ? 'aria-current="page"' : ''}><span>Blog</span></a></li>
+              <li><a href="guestbook.html" class="nav-link ${isGuestbook ? 'active' : ''}" ${isGuestbook ? 'aria-current="page"' : ''}><span>Guestbook</span></a></li>
+              <li class="mobile-only-nav mobile-nav-divider" aria-hidden="true"></li>
+              <li class="mobile-only-nav"><a href="support.html" class="nav-link mobile-donate-link ${isDonate ? 'active' : ''}" ${isDonate ? 'aria-current="page"' : ''}><span>Support / Donate</span></a></li>
+            </ul>
+          </nav>
 
           <div class="topbar-actions notranslate">
             <button type="button" class="nav-search-btn notranslate" id="vaultSearchBtn" aria-label="Search site (Ctrl+K)" title="Search site (Ctrl+K)">
@@ -1362,8 +1431,14 @@ class VaultNavbar extends HTMLElement {
               <span>Donate</span>
             </a>
 
-            <button class="mobile-nav-toggle notranslate" id="vaultMobileNavToggle" aria-label="Toggle navigation">
-              ${ICONS.menu}
+            <button type="button" class="mobile-nav-toggle notranslate" id="vaultMobileNavToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="vaultNavLinks">
+              <span class="mobile-nav-icon-menu" aria-hidden="true">${ICONS.menu}</span>
+              <span class="mobile-nav-icon-close" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </span>
             </button>
           </div>
         </div>
@@ -1450,17 +1525,40 @@ class VaultNavbar extends HTMLElement {
       requestAnimationFrame(animateHomeIcon);
     }
 
-    // Built-in Mobile Nav toggle handler
+    // Built-in Mobile Nav toggle handler (with outside-click, Escape, and ARIA sync)
     const toggle = this.querySelector('#vaultMobileNavToggle');
     const links = this.querySelector('#vaultNavLinks');
+    const setMobileNavOpen = (isOpen) => {
+      if (!toggle || !links) return;
+      links.classList.toggle('mobile-open', isOpen);
+      toggle.classList.toggle('is-open', isOpen);
+      toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    };
     if (toggle && links) {
-      toggle.addEventListener('click', () => {
-        links.classList.toggle('mobile-open');
+      toggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const nextOpen = !links.classList.contains('mobile-open');
+        if (nextOpen) {
+          this.querySelector('#vaultThemePicker')?.classList.remove('open');
+          this.querySelector('#vaultThemeBtn')?.setAttribute('aria-expanded', 'false');
+          this.querySelector('#vaultLangPicker')?.classList.remove('open');
+          this.querySelector('#vaultLangBtn')?.setAttribute('aria-expanded', 'false');
+        }
+        setMobileNavOpen(nextOpen);
       });
       links.querySelectorAll('a').forEach(a => {
-        a.addEventListener('click', () => {
-          links.classList.remove('mobile-open');
-        });
+        a.addEventListener('click', () => setMobileNavOpen(false));
+      });
+      document.addEventListener('click', (e) => {
+        if (links.classList.contains('mobile-open') && !links.contains(e.target) && !toggle.contains(e.target)) {
+          setMobileNavOpen(false);
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && links.classList.contains('mobile-open')) {
+          setMobileNavOpen(false);
+          toggle.focus();
+        }
       });
     }
 
@@ -1559,16 +1657,16 @@ class CommunityBox extends HTMLElement {
     this.innerHTML = `
       <div class="community-box">
         <img src="assets/kyaro/moogles-and-mods.gif" alt="Moogles and Mods Discord" class="community-gif" loading="lazy">
-        <div style="flex-grow: 1; min-width: 240px;">
-          <div style="display: flex; gap: 0.5rem; margin-bottom: 0.25rem;">
+        <div class="community-box-body">
+          <div class="community-box-tags">
             <span class="tag tag-cyan">Community Hub</span>
             <span class="tag">Discord Hangout</span>
           </div>
-          <h3 style="color: var(--text-pure-white, #fff); font-size: 1.2rem; margin: 0 0 0.35rem;">Moogles and Mods</h3>
-          <p style="color: var(--text-secondary); font-size: 0.88rem; line-height: 1.5; margin: 0 0 0.75rem;">
+          <h3 class="community-box-title">Moogles and Mods</h3>
+          <p class="community-box-desc">
             My hangout and testing server for classic RPG modding, texture overhauls, and troubleshooting. Drop in to say hello or report texture issues!
           </p>
-          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+          <div class="community-box-actions">
             <a href="https://discord.gg/bSnpVBV" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
               <span>Join Moogles and Mods Discord &rarr;</span>
             </a>
@@ -1617,19 +1715,35 @@ class VaultFooter extends HTMLElement {
           </div>
 
           <div class="footer-bottom">
-            <div class="retro-counter-badge" id="denRetroCounter" title="Retro hit counter (Seeded by counters.csv)">
-              <div class="retro-counter-label">
-                <span class="retro-blinker"></span>
-                <span>VISITOR NO.</span>
+            <div class="footer-badges-row">
+              <div class="retro-counter-badge" id="denRetroCounter" title="Retro hit counter (Seeded by counters.csv)">
+                <div class="retro-counter-label">
+                  <span class="retro-blinker"></span>
+                  <span>VISITOR NO.</span>
+                </div>
+                <div class="retro-odometer" id="retroOdometerDigits">
+                  <span class="retro-digit">0</span>
+                  <span class="retro-digit">0</span>
+                  <span class="retro-digit">0</span>
+                  <span class="retro-digit">0</span>
+                  <span class="retro-digit">0</span>
+                  <span class="retro-digit">0</span>
+                </div>
               </div>
-              <div class="retro-odometer" id="retroOdometerDigits">
-                <span class="retro-digit">0</span>
-                <span class="retro-digit">0</span>
-                <span class="retro-digit">0</span>
-                <span class="retro-digit">0</span>
-                <span class="retro-digit">0</span>
-                <span class="retro-digit">0</span>
-              </div>
+              <a class="firefox-badge-link"
+                 title="Developers for Firefox"
+                 rel="noopener noreferrer nofollow"
+                 target="_blank"
+                 href="https://www.mozilla.org/firefox/this-browser-comes-highly-recommended/?utm_source=devs-for.firefox.com&utm_medium=referral&utm_campaign=devs-for-firefox&utm_content=Developers_For_Firefox_Dark">
+                <img class="firefox-badge-img"
+                     alt="Developers for Firefox"
+                     width="210"
+                     height="290"
+                     loading="lazy"
+                     decoding="async"
+                     srcset="assets/developers-for-firefox-dark.png 1x, assets/developers-for-firefox-dark-2x.png 2x"
+                     src="assets/developers-for-firefox-dark.png">
+              </a>
             </div>
             <span>${disclaimer}</span>
             <div class="inline-row" style="flex-wrap: wrap; justify-content: center;">
@@ -2189,9 +2303,9 @@ const ALL_MODS_DATA = [
     "url": "https://www.nexusmods.com/suikoden1and2hdremaster/mods/18",
     "game": "Suikoden I&II HD Remaster",
     "category": "suikoden",
-    "date": "Nov 02, 2026",
-    "image": "assets/mods/18-1746327126-166158825.png",
-    "desc": "Now converted to a BepInEx plugin! Early Chuchara recruitment at HQ Docks plus full party availability for Abizboah and Rulodia while saving your Listening Crystals for Feather and Siegfried.",
+    "date": "Dec 13, 2026",
+    "image": "assets/mods/kraken-patch-banner.jpg",
+    "desc": "v1.3.0 BepInEx plugin! Genuine non-Star Kraken family recruitment at HQ Docks with triple jump fanfare, native join banners, rewritten 8-language dialogue, and optional Tinto Mines routes—without spending Listening Crystals.",
     "badge": "Nexus Mods (#18)"
   },
   {
@@ -2222,9 +2336,9 @@ const ALL_MODS_DATA = [
     "url": "https://www.nexusmods.com/suikoden1and2hdremaster/mods/44",
     "game": "Suikoden I&II HD Remaster",
     "category": "suikoden",
-    "date": "Oct 26, 2026",
+    "date": "Dec 11, 2026",
     "image": "assets/mods/44-1793029695-2078402831.png",
-    "desc": "A BepInEx 6 (IL2CPP) mod for Suikoden I & II HD Remaster (Steam) that restores the cut 1998 PlayStation feature allowing recruited castle companions and NPCs to take a bath with you.",
+    "desc": "v1.0.5 BepInEx 6 (IL2CPP) mod restoring non-combatant Castle NPC bathhouse visitors with FuroEnd HP/8-bather crash guards, audited bath sprites, and full protection for all 4 native bathhouse vignettes.",
     "badge": "Nexus Mods (#44)"
   },
   {
@@ -2519,9 +2633,9 @@ const ALL_MODS_DATA = [
     "url": "https://www.nexusmods.com/suikoden1and2hdremaster/mods/16",
     "game": "Suikoden I&II HD Remaster",
     "category": "suikoden",
-    "date": "Nov 24, 2025",
-    "image": "assets/mods/16-1764002467-236365111.png",
-    "desc": "Allow to recruit Tessai, Gantetsu , Genshu , LC Chan and more.Compatible to v1.0.3",
+    "date": "Dec 13, 2026",
+    "image": "assets/mods/recruitment-patch-banner.jpg",
+    "desc": "v5 Overhaul (BepInEx 6 plugin)! Early unlocks for 25+ Stars (21 new), HQ facility & Flying Squirrel transplants, story-independent Castle Upgrades with safeguards, Luc's sealed True Wind Rune, Pesmerga vs. Yuber, and fanfare/bug fixes.",
     "badge": "Nexus Mods (#16)"
   },
   {
@@ -3037,14 +3151,43 @@ class ModsCatalog extends HTMLElement {
       }
     }
 
+    const extLinkIcon = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>`;
+    const downloadIcon = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>`;
+
+    const externalNoticeHtml = `
+      <div class="mods-external-notice" role="note">
+        ${extLinkIcon}
+        <span><strong>External Downloads:</strong> Mod links open in a new tab on <strong>Nexus Mods</strong> or <strong>GitHub</strong>. Direct <code>.zip</code> releases start downloading immediately.</span>
+      </div>
+    `;
+
     const cardsHtml = displayedMods.map(mod => {
       const escapedTitle = (mod.title || '').replace(/"/g, '&quot;');
       const searchable = `${mod.title} ${mod.game} ${mod.category} ${mod.desc} ${mod.date}`.toLowerCase();
+      const modUrl = mod.url || '';
+      const isDirectZip = /\.zip(\?|$)/i.test(modUrl);
+      const isGitHub = /github\.com/i.test(modUrl);
+      const isNexus = /nexusmods\.com/i.test(modUrl);
+      const ctaLabel = isDirectZip
+        ? 'Download .zip (GitHub)'
+        : isGitHub
+        ? 'View on GitHub'
+        : isNexus
+        ? 'View on Nexus'
+        : 'View &amp; Download';
+      const ctaIcon = isDirectZip ? downloadIcon : extLinkIcon;
+      const ctaTitle = isDirectZip
+        ? 'Direct .zip download from GitHub Releases (opens in a new tab)'
+        : isGitHub
+        ? 'Opens on GitHub in a new tab'
+        : isNexus
+        ? 'Opens on Nexus Mods in a new tab'
+        : 'Opens external link in a new tab';
       return `
       <article class="mod-tile-card" data-category="${mod.category}" data-search="${searchable}" itemscope itemtype="https://schema.org/SoftwareApplication">
         <meta itemprop="applicationCategory" content="GameApplication">
         <meta itemprop="operatingSystem" content="Windows">
-        <a href="${mod.url}" target="_blank" rel="noopener noreferrer" class="mod-tile-thumb" aria-label="View ${escapedTitle}">
+        <a href="${mod.url}" target="_blank" rel="noopener noreferrer" class="mod-tile-thumb" aria-label="${ctaLabel}: ${escapedTitle}" title="${ctaTitle}">
           <img src="${mod.image || 'assets/thumb-placeholder.svg'}" alt="${escapedTitle}" itemprop="image" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/thumb-placeholder.svg'">
         </a>
         <div class="mod-tile-body">
@@ -3052,12 +3195,12 @@ class ModsCatalog extends HTMLElement {
             <span>${ICONS.calendar} ${mod.date}</span>
           </div>
           <div class="mod-tile-game">${mod.game}</div>
-          <h3 class="mod-tile-title"><a href="${mod.url}" target="_blank" rel="noopener noreferrer" itemprop="url"><span itemprop="name">${mod.title}</span></a></h3>
+          <h3 class="mod-tile-title"><a href="${mod.url}" target="_blank" rel="noopener noreferrer" itemprop="url" title="${ctaTitle}"><span itemprop="name">${mod.title}</span></a></h3>
           <p class="mod-tile-desc" itemprop="description">${mod.desc}</p>
           <div class="mod-tile-footer">
-            <a href="${mod.url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-              <span>View &amp; Download</span>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            <a href="${mod.url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" title="${ctaTitle}">
+              <span>${ctaLabel}</span>
+              ${ctaIcon}
             </a>
           </div>
         </div>
@@ -3067,6 +3210,7 @@ class ModsCatalog extends HTMLElement {
     if (limit > 0) {
       this.innerHTML = `
         ${headerHtml}
+        ${externalNoticeHtml}
         <div class="mods-grid-catalog" id="catalogGrid">
           ${cardsHtml}
         </div>
@@ -3101,6 +3245,8 @@ class ModsCatalog extends HTMLElement {
       </div>
 
       ${filterTabsHtml}
+
+      ${externalNoticeHtml}
 
       <div class="mods-grid-catalog" id="catalogGrid">
         ${cardsHtml}
@@ -4162,6 +4308,8 @@ if (typeof document !== 'undefined') {
     }
 
     const activeHrefMap = {
+      home: 'index.html',
+      workshop: 'index.html',
       projects: 'projects.html',
       'special-projects': 'projects.html',
       mods: 'mods.html',
@@ -4177,13 +4325,23 @@ if (typeof document !== 'undefined') {
     currentNav.querySelectorAll('#vaultNavLinks a.nav-link').forEach((a) => {
       const href = (a.getAttribute('href') || '').toLowerCase();
       a.classList.toggle('active', Boolean(activeHref) && href === activeHref);
+      const isCurrent = Boolean(activeHref) && href === activeHref;
+      a.classList.toggle('active', isCurrent);
+      if (isCurrent) {
+        a.setAttribute('aria-current', 'page');
+      } else {
+        a.removeAttribute('aria-current');
+      }
     });
 
     // Close mobile menu & search overlay if open
     const navLinks = currentNav.querySelector('#vaultNavLinks');
-    const menuBtn = currentNav.querySelector('#vaultMenuBtn');
-    if (navLinks) navLinks.classList.remove('open');
-    if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+    const menuBtn = currentNav.querySelector('#vaultMobileNavToggle');
+    if (navLinks) navLinks.classList.remove('mobile-open', 'open');
+    if (menuBtn) {
+      menuBtn.classList.remove('is-open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }
 
     const searchOverlay = document.getElementById('vaultSearchOverlay');
     if (searchOverlay && searchOverlay.classList.contains('open')) {

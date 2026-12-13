@@ -12,11 +12,11 @@
   <meta property="og:type" content="article"/>
   <meta property="og:title" content="Recent Updates — Latest Mod Releases &amp; Patches — Faospark"/>
   <meta property="og:description" content="Latest mod releases, patches, and development updates from Faospark's Den of Mods."/>
-  <meta property="og:image" content="https://denoffao.me/assets/mods/project-kyaro-update-banner.webp" />
+  <meta property="og:image" content="https://denoffao.me/assets/mods/recruitment-patch-banner.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Recent Updates — Latest Mod Releases &amp; Patches | Faospark" />
   <meta name="twitter:description" content="Latest mod releases, patches, and development updates from Faospark's Den of Mods." />
-  <meta name="twitter:image" content="https://denoffao.me/assets/mods/project-kyaro-update-banner.webp" />
+  <meta name="twitter:image" content="https://denoffao.me/assets/mods/recruitment-patch-banner.jpg" />
 
   <link rel="icon" type="image/png" href="favicon-96x96.png" sizes="96x96" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
@@ -29,7 +29,7 @@
     (function(){try{var t=localStorage.getItem('denoffao_theme')||'blue';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
   </script>
 
-  <link rel="stylesheet" href="assets/obsidian.min.css?v=20261211-3">
+  <link rel="stylesheet" href="assets/obsidian.min.css?v=20261213-12">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-BMED35LCVS"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -49,7 +49,7 @@
       gtag('config', 'G-BMED35LCVS', { anonymize_ip: true });
     }
   </script>
-  <script src="components.min.js?v=20261211-3"></script>
+  <script src="components.min.js?v=20261213-12"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -57,9 +57,9 @@
     "headline": "Recent Updates — Latest Mod Releases & Patches",
     "description": "Latest mod releases, patches, and development updates from Faospark's Den of Mods.",
     "url": "https://denoffao.me/recent-updates.html",
-    "image": "https://denoffao.me/assets/mods/project-kyaro-update-banner.webp",
+    "image": "https://denoffao.me/assets/mods/recruitment-patch-banner.jpg",
     "datePublished": "2026-11-26",
-    "dateModified": "2026-12-07",
+    "dateModified": "2026-12-13",
     "author": {
       "@type": "Person",
       "name": "Faospark",
@@ -97,16 +97,165 @@
 
       <hr class="rpg-divider">
 
-      <!-- CURRENT RECENT UPDATES BLOCK (PREPARING NEXT BUILD) -->
-      <section id="latest-updates" style="margin-bottom: 2rem;">
-        <div style="padding: 2.5rem 1.75rem; text-align: center; background: rgba(13, 23, 40, 0.55); border: 1px dashed rgba(56, 189, 248, 0.35); border-radius: 10px;">
-          <span class="tag tag-cyan" style="margin-bottom: 0.75rem; display: inline-block;">Next Build In Progress</span>
-          <h2 style="color: var(--text-pure-white); font-size: 1.35rem; margin: 0 0 0.5rem 0;">New Updates Coming Soon</h2>
-          <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.65; max-width: 560px; margin: 0 auto;">
-            Preparing the next batch of mod releases and patches. Check back soon for the upcoming updates!
-          </p>
+      <!-- SECTION 1: EARLY RECRUITMENT PATCH (PKRecruitmentPatch v5 / v2026.12.13) -->
+      <section id="recruitment-patch-update" style="margin-bottom: 2.25rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
+          <h2 style="color: var(--text-pure-white); font-size: 1.5rem; margin: 0;">Early Recruitment Patch (PKRecruitmentPatch) &mdash; v5 Overhaul (2026.12.13)</h2>
+          <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
+            <span class="tag tag-emerald">v5 Major Overhaul</span>
+            <span class="tag tag-cyan">BepInEx 6 Plugin</span>
+            <span class="tag font-mono">Dec 13, 2026</span>
+          </div>
+        </div>
+
+        <div class="hero-banner-container" style="margin: 0 auto 1.25rem;" onclick="openLightbox('assets/mods/recruitment-patch-banner.jpg', 'Early Recruitment Patch (PKRecruitmentPatch v5 / 2026.12.13)')">
+          <img src="assets/mods/recruitment-patch-banner.jpg" alt="Early Recruitment Patch Banner" class="hero-banner-img" itemprop="image" fetchpriority="high" width="1024" height="576" decoding="async">
+        </div>
+
+        <p style="color: var(--text-secondary); line-height: 1.65; font-size: 0.95rem; margin: 0 0 1rem;">
+          <strong>Version 5 is a ground-up rebuild</strong>&mdash;migrating <em>Early Recruitment Patch</em> from the old asset-bundle replacements (v1&ndash;v4) into a pure in-memory <strong>BepInEx 6 (IL2CPP)</strong> plugin with zero file conflicts alongside <code>PKCore</code>, <code>Suikoden-Fix</code>, <code>SquidFam</code>, and <code>PKOpenPaths</code>. Every recruitment tweak, transplant, bugfix, and threshold is individually toggleable in <code>faospark.pkrecruitmentpatch.cfg</code>.
+        </p>
+
+        <ul style="color: var(--text-secondary); line-height: 1.7; font-size: 0.95rem; padding-left: 1.25rem; margin: 0 0 1.25rem; list-style: disc;">
+          <li><strong>25+ Early Star Recruitments (21 New in v5):</strong> On top of the v1&ndash;v4 roster (<em>Tessai, Gantetsu, Genshu, Long Chan-Chan, Alberto, Chuchara, Pesmerga, Mazus, Vincent, Killey, Hoi, Max, Annallee, Karen</em>), v5 adds early unlocks for <strong>Viki, McDohl</strong> (no S1 clear save required, full Banner Village quest flow), <strong>Wakaba, Connell, Tony, Jude, Lebrante, Simone, Jeane, Yuzu, Pico, Badeaux, Tomo, Stallion, Shilo</strong>, and more&mdash;while keeping each character's signature item, party, or mini-quest check intact.</li>
+          <li><strong>HQ Facility Transplants &amp; Flying Squirrels at Castle HQ:</strong> Places <strong>Tenkou</strong> (HQ Terrace), <strong>Raura</strong> (HQ Reservoir), <strong>Alberto</strong> (HQ Stage), <strong>Mazus</strong> (HQ Library), and all 4 bonus Flying Squirrels (<strong>Makumaku, Mikumiku, Mekumeku, Mokumoku</strong> in HQ Grounds <code>vk11</code>) directly in Dunan Castle HQ so Window, Scroll, Concert Stage, Library, Appraisal, Rune Shop, Sculptor, Pasture, and Squirrel Squad recruitments unlock cleanly with tailored HQ dialogue, fanfare, and town despawn sync.</li>
+          <li><strong>Cascading Early Unlocks (No Matilda Glitch Required):</strong> Relaxing the Greenhill-side Forest Path guards alongside early Badeaux and accelerated Star counts legitimately unlocks <strong>Humphrey &amp; Futch</strong> (Highway Village / Mt. Rakutei), <strong>Feather &amp; Ayda</strong> (via Badeaux's Listening Crystals), and <strong>Bob</strong> (80+ Stars) much earlier in the story.</li>
+          <li><strong>Story-Independent Castle Upgrades &amp; Safeguards:</strong> Expands Castle HQ to Levels 2, 3, and 4 purely at <code>32+</code>, <code>63+</code>, and <code>101+</code> human recruits&mdash;complete with a <strong>Pre-Kiba Quarters &amp; Elevator Guard</strong> (keeping upper quarters at Level 2 and capping Adlai's elevator at 4F until Kiba joins), a <strong>Level 4 Lucia Night-Attack Safeguard</strong>, and Pilika / Matilda night-scene compatibility fixes.</li>
+          <li><strong>Luc's Sealed True Wind Rune, Custom Scenes &amp; Bugfixes:</strong> Upgrades Luc's Right Hand to a permanently sealed Cyclone Rune that awakens into the localized <strong>True Wind Rune</strong> (all 8 languages + custom battle casting crest) after the Luca Blight / Sasarai war battle; adds a 7-language <strong>Pesmerga vs. Yuber</strong> Greenhill confrontation; restores missing Star of Destiny fanfare &amp; join banners for <strong>Gabotcha</strong> and <strong>Emilia</strong>; adds timeline-aware dialogue for <strong>Max &amp; Hoi</strong>; fixes Long Chan-Chan's party bug and Max's permanent refusal lockout; and unlocks <strong>9 extra companions</strong> for the Greenhill infiltration.</li>
+          <li><strong>Upgrading from v1&ndash;v4 Bundle Releases:</strong> Verify game files in Steam first to restore vanilla asset bundles, then extract <code>PKRecruitmentPatch.dll</code> into <code>BepInEx/plugins/</code>. Existing saves remain fully compatible.</li>
+        </ul>
+
+        <a href="https://www.nexusmods.com/suikoden1and2hdremaster/mods/16" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+          <span>Download PKRecruitmentPatch v5 on Nexus Mods (#16) &rarr;</span>
+        </a>
+      </section>
+
+      <hr class="rpg-divider">
+
+      <!-- SECTION 2: SUIKODEN II COMPANION PLUGIN UPDATES (SquidFam & Bath Patch) -->
+      <section id="suikoden-companion-updates" style="margin-bottom: 2.25rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
+          <h2 style="color: var(--text-pure-white); font-size: 1.5rem; margin: 0;">Suikoden II Companion Plugin Updates</h2>
+          <span class="tag tag-cyan">BepInEx 6 Plugins</span>
+        </div>
+
+        <div class="feature-grid">
+          <!-- SquidFam (Kraken Patch v1.3.0) -->
+          <article class="feature-card" style="display: flex; flex-direction: column;">
+            <a href="https://www.nexusmods.com/suikoden1and2hdremaster/mods/18" target="_blank" rel="noopener noreferrer" style="display: block; border-radius: 6px; overflow: hidden; margin-bottom: 0.85rem; border: 1px solid rgba(255,255,255,0.12);">
+              <img src="assets/mods/kraken-patch-banner.jpg" alt="SquidFam Kraken Patch v1.3.0" loading="lazy" width="600" height="338" style="width: 100%; height: auto; display: block;">
+            </a>
+            <div class="feature-card-header" style="justify-content: space-between;">
+              <span class="tag tag-emerald">v1.3.0</span>
+              <span class="tag font-mono">Nexus #18</span>
+            </div>
+            <h3 class="feature-card-title" style="font-size: 1.15rem; margin: 0.4rem 0; color: #fff;">Kraken Patch (SquidFam)</h3>
+            <p class="feature-card-desc" style="margin-bottom: 0.75rem;">
+              Major overhaul introducing <strong>Genuine Non-Star Family Recruitment</strong> at Castle HQ Docks (<code>vk22</code>)&mdash;replacing the old legacy spoof mode:
+            </p>
+            <ul style="color: var(--text-secondary); line-height: 1.6; font-size: 0.9rem; padding-left: 1.15rem; margin: 0 0 1rem; list-style: disc; flex-grow: 1;">
+              <li><strong>Triple Jump Fanfare:</strong> Abizboah (Lv 46), Rulodia (Lv 40), and Chuchara (Lv 40) each get their own Riou spin/jump fanfare, native join banner, and vanilla levels without consuming Listening Crystals.</li>
+              <li><strong>Rewritten 8-Language Dialogue:</strong> Updated HQ Docks recruitment cutscene and all 3 phases of ambient dialogue, plus optional Bright Shield Rune translated kraken lines and Tinto Mines routes.</li>
+              <li><strong>Auto-Sync &amp; Fixes:</strong> Auto-sets Tinto Mines flags, self-heals existing saves, caps beast Star credit cleanly at 2 Stars, and fixes early Chuchara map-init trigger timing.</li>
+            </ul>
+            <a href="https://www.nexusmods.com/suikoden1and2hdremaster/mods/18" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="width: 100%; justify-content: center;">
+              <span>Download SquidFam v1.3.0 (#18) &rarr;</span>
+            </a>
+          </article>
+
+          <!-- S2 NPC Bath Patch (PKS2BathNPCPatch v1.0.5) -->
+          <article class="feature-card" style="display: flex; flex-direction: column;">
+            <a href="https://www.nexusmods.com/suikoden1and2hdremaster/mods/44" target="_blank" rel="noopener noreferrer" style="display: block; border-radius: 6px; overflow: hidden; margin-bottom: 0.85rem; border: 1px solid rgba(255,255,255,0.12);">
+              <img src="assets/mods/npc-bath-patch-banner.jpg" alt="S2 NPC Bath Patch v1.0.5" loading="lazy" width="600" height="338" style="width: 100%; height: auto; display: block;">
+            </a>
+            <div class="feature-card-header" style="justify-content: space-between;">
+              <span class="tag tag-emerald">v1.0.5</span>
+              <span class="tag font-mono">Nexus #44</span>
+            </div>
+            <h3 class="feature-card-title" style="font-size: 1.15rem; margin: 0.4rem 0; color: #fff;">S2 NPC Bath Patch (PKS2BathNPCPatch)</h3>
+            <p class="feature-card-desc" style="margin-bottom: 0.75rem;">
+              Stability, sprite-integrity, and native vignette protection updates for non-combatant Castle NPC bathhouse visitors:
+            </p>
+            <ul style="color: var(--text-secondary); line-height: 1.6; font-size: 0.9rem; padding-left: 1.15rem; margin: 0 0 1rem; list-style: disc; flex-grow: 1;">
+              <li><strong><code>FuroEnd</code> Non-Combatant HP Guard (v1.0.5):</strong> Guards <code>G2_SYS.G2_chara_hp</code> against Castle NPC IDs (<code>&gt;= 83</code>) and 8-bather <code>G2_hoka</code> slots, preventing <code>IndexOutOfRangeException</code> errors after bathing.</li>
+              <li><strong>Forensic Sprite Audit (v1.0.2&ndash;v1.0.4):</strong> Audited all bathhouse atlases and purged unfinished/placeholder Konami sprites (Tony, Marlowe, Gilbert, Boris, Gremio, Yam Koo, Hans, Jude, Maximillian) while keeping Pilika intact.</li>
+              <li><strong>Native Vignette &amp; Gender Routing:</strong> Protects all 4 vanilla bathhouse cutscenes (Flik/Viktor/Nina/Muscle Men) and scopes gender routing strictly to Castle NPCs.</li>
+            </ul>
+            <a href="https://www.nexusmods.com/suikoden1and2hdremaster/mods/44" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="width: 100%; justify-content: center;">
+              <span>Download Bath Patch v1.0.5 (#44) &rarr;</span>
+            </a>
+          </article>
         </div>
       </section>
+
+      <hr class="rpg-divider">
+
+      <!-- SECTION 3: SUIKODEN I & II SAVE EDITORS (Bright Shield v2.1.2 & Soul Eater v0.2.0) -->
+      <section id="save-editors-update" style="margin-bottom: 2.25rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
+          <h2 style="color: var(--text-pure-white); font-size: 1.5rem; margin: 0;">Suikoden I &amp; II Save Editors &mdash; Bright Shield v2.1.2 &amp; Soul Eater v0.2.0</h2>
+          <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
+            <span class="tag tag-emerald">New Release + Update</span>
+            <span class="tag font-mono">Native Rust Desktop</span>
+          </div>
+        </div>
+
+        <div class="feature-grid" style="margin-bottom: 1.15rem;">
+          <div class="hero-banner-container" style="margin: 0;" onclick="openLightbox('assets/mods/suisaveeditor-banner.png', 'Bright Shield Save Editor (Suikoden II — v2.1.2)')">
+            <img src="assets/mods/suisaveeditor-banner.png" alt="Bright Shield Save Editor Banner" class="hero-banner-img" loading="lazy" width="600" height="338" decoding="async">
+          </div>
+          <div class="hero-banner-container" style="margin: 0;" onclick="openLightbox('assets/mods/souleater-banner.webp', 'Soul Eater Save Editor (Suikoden I — v0.2.0)')">
+            <img src="assets/mods/souleater-banner.webp" alt="Soul Eater Save Editor Banner" class="hero-banner-img" loading="lazy" width="600" height="338" decoding="async">
+          </div>
+        </div>
+
+        <ul style="color: var(--text-secondary); line-height: 1.7; font-size: 0.95rem; padding-left: 1.25rem; margin: 0 0 1.25rem; list-style: disc;">
+          <li><strong>New &mdash; Soul Eater Save Editor (Suikoden I, v0.1.0 &rarr; v0.2.0):</strong> Brand-new native Rust desktop save editor (<code>SoulEater.exe</code>) built in the shared workspace with all 130 embedded S1 portraits, silent immutable <code>backups/*.bak</code> diff/restore &amp; <code>.zip</code> snapshots, full General / Recruits / Combatants / Weapon Rune Pieces / Key Items &amp; Rock's Warehouse / Castle HQ (with exact collectible locations) / Event Flags editing, <strong>9-language localization</strong>, BrightShield-parity themes &amp; keyboard shortcuts, and 18 corrected character IDs.</li>
+          <li><strong>Bright Shield Save Editor (Suikoden II, v2.1.1 &rarr; v2.1.2):</strong> Fixed <strong>Unappraised Inventory Item decoding</strong> (<code>use_cnt</code> bit 7 / <code>0x80</code>) so unappraised antiques and base items display under their true category instead of Food, corrected <strong>Guardian Deity blueprint &amp; statue bit mapping</strong> (<code>parts_no</code> segments and swapped Rabbit/Turtle nibbles), added <strong>Kraken Family</strong> (Chuchara, Abizboah, Rulodia) and fixed <strong>Feather &amp; Ayda</strong> recruitment story-flag resets, and added the <strong>Clive Quest Event Timer</strong> plus <strong>Tetsu's Bath House Decor &amp; Cutscene Presets</strong>.</li>
+        </ul>
+
+        <a href="project-suisaveeditor.html" class="btn btn-primary btn-sm">
+          <span>Visit Save Editors Project Page &rarr;</span>
+        </a>
+      </section>
+
+      <hr class="rpg-divider">
+
+      <!-- SECTION 4: EIYUDEN CHRONICLE: RISING — ECR ENHANCED -->
+      <section id="ecr-enhanced-update" style="margin-bottom: 2.25rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
+          <h2 style="color: var(--text-pure-white); font-size: 1.5rem; margin: 0;">Eiyuden Chronicle: Rising &mdash; ECR Enhanced</h2>
+          <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
+            <span class="tag tag-emerald">New Project</span>
+            <span class="tag font-mono">BepInEx 6 (Mono)</span>
+          </div>
+        </div>
+
+        <div class="hero-banner-container" style="margin: 0 auto 1.25rem;" onclick="openLightbox('assets/ecr/ecr-enhanced-cover.webp', 'ECR Enhanced — Eiyuden Chronicle: Rising Mod & Performance Suite')">
+          <img src="assets/ecr/ecr-enhanced-cover.webp" alt="ECR Enhanced Cover Banner" class="hero-banner-img" loading="lazy" width="1024" height="576" decoding="async">
+        </div>
+
+        <p style="color: var(--text-secondary); line-height: 1.65; font-size: 0.95rem; margin: 0 0 1rem;">
+          What started as a simple PlayStation button-prompt mod evolved into a full QoL, gameplay, texture, and URP performance suite for <em>Eiyuden Chronicle: Rising</em>&mdash;with full <strong>Steam Deck / Proton</strong> support and a live <code>F1</code> / <code>L3 + R3</code> overlay menu localized in all <strong>11 in-game languages</strong>:
+        </p>
+
+        <ul style="color: var(--text-secondary); line-height: 1.7; font-size: 0.95rem; padding-left: 1.25rem; margin: 0 0 1.25rem; list-style: disc;">
+          <li><strong>Quality of Life:</strong> Up to <strong>100 scrollable manual save slots</strong> with cleared-save highlights, <strong>Expanded Baqua Limit (999,999,999)</strong>, <strong>Unlimited Resource Bag</strong>, <strong>Title Screen Backgrounds</strong> (<code>Vanilla</code> / rebuilt <code>New Nevaeh</code> / <code>Plain</code>), <strong>Town Party Swap</strong> (<code>L1</code>/<code>LB</code>), <strong>True Pause</strong> across gameplay/cutscenes/dialogue, Auto-Advance Dialogue, Fullscreen Cutscenes, Skip Startup Logos, Easy Fishing, Loot Magnet, and Soft Reset.</li>
+          <li><strong>Optional Gameplay Tweaks &amp; Hotkeys:</strong> Enemy HP, EXP, Baqua, and Loot multipliers, Guaranteed Drops &amp; Rare Drops, Infinite Health, Zero Cooldown Isha, Always Critical, and Stealth Mode&mdash;all off by default and toggleable on the fly via <code>F2</code>&ndash;<code>F12</code> with native sliding HUD notifications.</li>
+          <li><strong>UI, Custom Textures &amp; URP Performance Suite:</strong> PS5 / PS4 / Switch / Xbox / Custom button prompts, custom texture overrides (<code>.dds</code>/<code>.png</code>/<code>.jpg</code>) &amp; one-shot exporter, independent 3D Resolution Scale (keeping 2D UI native), Half-Rate/Off Water Reflections, Nintendo Switch background LODs, Shadow/Light controls, granular Post-Processing &amp; 3D effect toggles (DoF, God Rays, Fog, Vignette, SSAO, Bloom, Blur, HDR), particle cleanup bug fix, plus optional access to the retail build's hidden <strong>Developer Debug Menus</strong>.</li>
+        </ul>
+
+        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+          <a href="project-ecr-enhanced.html" class="btn btn-primary btn-sm">
+            <span>View ECR Enhanced Project Page &rarr;</span>
+          </a>
+          <a href="https://www.nexusmods.com/eiyudenchroniclerising/mods/2" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+            <span>Download on Nexus Mods &rarr;</span>
+          </a>
+        </div>
+      </section>
+
+      <hr class="rpg-divider">
 
       <!-- COMPACT ARCHIVE LINK BLOCK -->
       <section id="previous-updates-archive" style="margin-bottom: 1.25rem;">
