@@ -49,6 +49,7 @@ fn update_html_cache_versions(html_files: &[PathBuf], version_str: &str) -> usiz
     let mut updated = 0;
     let css_pat = Regex::new(r"(obsidian\.min\.css\?v=)[0-9A-Za-z._-]+").unwrap();
     let js_pat = Regex::new(r"(components\.min\.js\?v=)[0-9A-Za-z._-]+").unwrap();
+    let blog_pat = Regex::new(r"(assets/blog/blog_data\.js)(?:\?v=[0-9A-Za-z._-]+)?").unwrap();
 
     for p in html_files {
         let fname = p.file_name().and_then(|n| n.to_str()).unwrap_or("");
@@ -59,7 +60,8 @@ fn update_html_cache_versions(html_files: &[PathBuf], version_str: &str) -> usiz
             continue;
         };
         let step1 = css_pat.replace_all(&orig, format!("${{1}}{version_str}"));
-        let new_text = js_pat.replace_all(&step1, format!("${{1}}{version_str}"));
+        let step2 = js_pat.replace_all(&step1, format!("${{1}}{version_str}"));
+        let new_text = blog_pat.replace_all(&step2, format!("${{1}}?v={version_str}"));
         if new_text != orig {
             if fs::write(p, new_text.as_bytes()).is_ok() {
                 updated += 1;
