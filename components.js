@@ -2243,6 +2243,39 @@ if (!customElements.get('ff6-mods')) {
  */
 const ALL_MODS_DATA = [
   {
+    "id": 16,
+    "title": "Early Recruitment Patch",
+    "url": "https://www.nexusmods.com/suikoden1and2hdremaster/mods/16",
+    "game": "Suikoden I&II HD Remaster",
+    "category": "suikoden",
+    "date": "Dec 13, 2026",
+    "image": "assets/mods/recruitment-patch-banner.jpg",
+    "desc": "v5 Overhaul (BepInEx 6 plugin)! Early unlocks for 25+ Stars (21 new), HQ facility & Flying Squirrel transplants, story-independent Castle Upgrades with safeguards, Luc's sealed True Wind Rune, Pesmerga vs. Yuber, and fanfare/bug fixes.",
+    "badge": "Nexus Mods (#16)"
+  },
+  {
+    "id": 18,
+    "title": "Kraken Patch",
+    "url": "https://www.nexusmods.com/suikoden1and2hdremaster/mods/18",
+    "game": "Suikoden I&II HD Remaster",
+    "category": "suikoden",
+    "date": "Dec 13, 2026",
+    "image": "assets/mods/kraken-patch-banner.jpg",
+    "desc": "v1.3.0 BepInEx plugin! Genuine non-Star Kraken family recruitment at HQ Docks with triple jump fanfare, native join banners, rewritten 8-language dialogue, and optional Tinto Mines routes—without spending Listening Crystals.",
+    "badge": "Nexus Mods (#18)"
+  },
+  {
+    "id": 44,
+    "title": "S2 NPC Bath Patch",
+    "url": "https://www.nexusmods.com/suikoden1and2hdremaster/mods/44",
+    "game": "Suikoden I&II HD Remaster",
+    "category": "suikoden",
+    "date": "Dec 11, 2026",
+    "image": "assets/mods/44-1793029695-2078402831.png",
+    "desc": "v1.0.5 BepInEx 6 (IL2CPP) mod restoring non-combatant Castle NPC bathhouse visitors with FuroEnd HP/8-bather crash guards, audited bath sprites, and full protection for all 4 native bathhouse vignettes.",
+    "badge": "Nexus Mods (#44)"
+  },
+  {
     "id": "souleater-save-editor",
     "title": "Soul Eater Save Editor (Suikoden I)",
     "url": "https://github.com/faospark/suisaveeditor/releases/latest/download/SoulEater-win64.zip",
@@ -2287,6 +2320,17 @@ const ALL_MODS_DATA = [
     "badge": "GitHub"
   },
   {
+    "id": 17,
+    "title": "Force PlayStation Button prompts on X-Input controllers",
+    "url": "https://www.nexusmods.com/tombraidertrilogyremastered/mods/17",
+    "game": "Tomb Raider I-III Remastered",
+    "category": "other",
+    "date": "Nov 30, 2026",
+    "image": "assets/mods/17-1711028139-1070677378.png",
+    "desc": "Forces Button prompts to show PlayStation buttons when using and xbox controller / X-input device",
+    "badge": "Nexus Mods"
+  },
+  {
     "id": 6,
     "title": "Project Kyaro Suite",
     "url": "https://www.nexusmods.com/suikoden1and2hdremaster/mods/6",
@@ -2298,15 +2342,15 @@ const ALL_MODS_DATA = [
     "badge": "Nexus Mods (#6)"
   },
   {
-    "id": 18,
-    "title": "Kraken Patch",
-    "url": "https://www.nexusmods.com/suikoden1and2hdremaster/mods/18",
-    "game": "Suikoden I&II HD Remaster",
+    "id": 1267,
+    "title": "Suikoden I and II HD Remaster Basic Vortex Support",
+    "url": "https://www.nexusmods.com/site/mods/1267",
+    "game": "Modding Tools",
     "category": "suikoden",
-    "date": "Dec 13, 2026",
-    "image": "assets/mods/kraken-patch-banner.jpg",
-    "desc": "v1.3.0 BepInEx plugin! Genuine non-Star Kraken family recruitment at HQ Docks with triple jump fanfare, native join banners, rewritten 8-language dialogue, and optional Tinto Mines routes—without spending Listening Crystals.",
-    "badge": "Nexus Mods (#18)"
+    "date": "Nov 26, 2026",
+    "image": "assets/mods/1267-1744934907-675657779.png",
+    "desc": "Adds Basic Vortex Mod Manager for Suikoden I&II HD Remaster",
+    "badge": "Nexus Mods (#1267)"
   },
   {
     "id": 17,
@@ -2314,7 +2358,7 @@ const ALL_MODS_DATA = [
     "url": "https://www.nexusmods.com/suikoden1and2hdremaster/mods/17",
     "game": "Suikoden I&II HD Remaster",
     "category": "suikoden",
-    "date": "Nov 02, 2026",
+    "date": "Nov 26, 2026",
     "image": "assets/mods/17-1745535249-663424833.png",
     "desc": "Now converted to a BepInEx plugin! Opens Tinto Mines shortcuts, solves the Cave of the Wind boulders automatically, and unlocks the Forest Village Armor Shop door early.",
     "badge": "Nexus Mods (#17)"
@@ -2325,21 +2369,10 @@ const ALL_MODS_DATA = [
     "url": "https://www.nexusmods.com/suikoden1and2hdremaster/mods/14",
     "game": "Suikoden I&II HD Remaster",
     "category": "suikoden",
-    "date": "Nov 01, 2026",
+    "date": "Nov 24, 2026",
     "image": "assets/mods/14-1793786019-1111914935.png",
     "desc": "Now converted to a BepInEx plugin! Recreates the classic PS1 Matilda border gate glitch so you can actually see yourself pushing the gate/wall (or set it to stay open).",
     "badge": "Nexus Mods (#14)"
-  },
-  {
-    "id": 44,
-    "title": "S2 NPC Bath Patch",
-    "url": "https://www.nexusmods.com/suikoden1and2hdremaster/mods/44",
-    "game": "Suikoden I&II HD Remaster",
-    "category": "suikoden",
-    "date": "Dec 11, 2026",
-    "image": "assets/mods/44-1793029695-2078402831.png",
-    "desc": "v1.0.5 BepInEx 6 (IL2CPP) mod restoring non-combatant Castle NPC bathhouse visitors with FuroEnd HP/8-bather crash guards, audited bath sprites, and full protection for all 4 native bathhouse vignettes.",
-    "badge": "Nexus Mods (#44)"
   },
   {
     "id": 38,
@@ -2347,7 +2380,7 @@ const ALL_MODS_DATA = [
     "url": "https://www.nexusmods.com/suikoden1and2hdremaster/mods/38",
     "game": "Suikoden I&II HD Remaster",
     "category": "suikoden",
-    "date": "Oct 26, 2026",
+    "date": "Nov 12, 2026",
     "image": "assets/mods/38-1793028178-661169028.png",
     "desc": "A BepInEx 6 (IL2CPP) mod for Suikoden I & II HD Remaster (Steam) that gives Jean in Suikoden 1 her rune shop and gives access to the Sajah Village Runes Shop on Suikoden 2.",
     "badge": "Nexus Mods (#38)"
@@ -2562,17 +2595,6 @@ const ALL_MODS_DATA = [
     "badge": "Nexus Mods"
   },
   {
-    "id": 17,
-    "title": "Force PlayStation Button prompts on X-Input controllers",
-    "url": "https://www.nexusmods.com/tombraidertrilogyremastered/mods/17",
-    "game": "Tomb Raider I-III Remastered",
-    "category": "other",
-    "date": "Mar 13, 2026",
-    "image": "assets/mods/17-1711028139-1070677378.png",
-    "desc": "Forces Button prompts to show PlayStation buttons when using and xbox controller / X-input device",
-    "badge": "Nexus Mods"
-  },
-  {
     "id": 63,
     "title": "CC Blue Mage",
     "url": "https://www.nexusmods.com/chronocrosstheradicaldreamersedition/mods/63",
@@ -2628,17 +2650,6 @@ const ALL_MODS_DATA = [
     "badge": "Nexus Mods (#12)"
   },
   {
-    "id": 16,
-    "title": "Early Recruitment Patch",
-    "url": "https://www.nexusmods.com/suikoden1and2hdremaster/mods/16",
-    "game": "Suikoden I&II HD Remaster",
-    "category": "suikoden",
-    "date": "Dec 13, 2026",
-    "image": "assets/mods/recruitment-patch-banner.jpg",
-    "desc": "v5 Overhaul (BepInEx 6 plugin)! Early unlocks for 25+ Stars (21 new), HQ facility & Flying Squirrel transplants, story-independent Castle Upgrades with safeguards, Luc's sealed True Wind Rune, Pesmerga vs. Yuber, and fanfare/bug fixes.",
-    "badge": "Nexus Mods (#16)"
-  },
-  {
     "id": 5,
     "title": "Suikoden Reworded Plus",
     "url": "https://www.nexusmods.com/suikoden1and2hdremaster/mods/5",
@@ -2670,17 +2681,6 @@ const ALL_MODS_DATA = [
     "image": "assets/mods/2-1741528640-827324825.png",
     "desc": "Forces PSX prompts to show while using Xinput controllers",
     "badge": "Nexus Mods (#2)"
-  },
-  {
-    "id": 1267,
-    "title": "Suikoden I and II HD Remaster Basic Vortex Support",
-    "url": "https://www.nexusmods.com/site/mods/1267",
-    "game": "Modding Tools",
-    "category": "suikoden",
-    "date": "Apr 18, 2025",
-    "image": "assets/mods/1267-1744934907-675657779.png",
-    "desc": "Adds Basic Vortex Mod Manager for Suikoden I&II HD Remaster",
-    "badge": "Nexus Mods (#1267)"
   },
   {
     "id": 20,

@@ -34,6 +34,7 @@ pub struct ModsyncArgs {
 struct NexusEntry {
     id: String,
     title: String,
+    updated: String,
     img_src: String,
     img_name: String,
     endorsements: String,
@@ -68,21 +69,87 @@ fn parse_nexus_html(html_path: &Path) -> Vec<NexusEntry> {
     let matches: Vec<_> = tile_start_re.captures_iter(&raw).collect();
     let mut entries = Vec::with_capacity(matches.len());
 
-    for (i, caps) in matches.iter().enumerate() {
-        let full = caps.get(0).unwrap();
-        let mod_id = caps[2].to_string();
-        let start = full.end();
-        let end = if i + 1 < matches.len() {
-            matches[i + 1].get(0).unwrap().start()
+    if !matches.is_empty() {
+        for (i, caps) in matches.iter().enumerate() {
+            let full = caps.get(0).unwrap();
+            let mod_id = caps[2].to_string();
+            let start = full.end();
+            let end = if i + 1 < matches.len() {
+                matches[i + 1].get(0).unwrap().start()
+            } else {
+                raw[start..]
+                    .find("</ul>")
+                    .map(|off| start + off)
+                    .unwrap_or(raw.len())
+            };
+            let body = &raw[start..end];
+
+            let img_src = img_re
+                .captures(body)
+                .map(|c| decode_html_entities(&c[1]).into_owned())
+                .unwrap_or_default();
+            let img_name = Path::new(&img_src)
+                .file_name()
+                .and_then(|n| n.to_str())
+                .unwrap_or("")
+                .to_string();
+            let title = title_re
+                .captures(body)
+                .map(|c| decode_html_entities(c[2].trim()).into_owned())
+                .unwrap_or_else(|| format!("Mod #{mod_id}"));
+            let endorsements = end_re
+                .captures(body)
+                .map(|c| c[1].trim().to_string())
+                .unwrap_or_else(|| "0".to_string());
+            let downloads = dl_re
+                .captures(body)
+                .map(|c| c[1].trim().to_string())
+                .unwrap_or_else(|| "0/0".to_string());
+
+            entries.push(NexusEntry {
+                id: mod_id,
+                title,
+                updated: String::new(),
+                img_src,
+                img_name,
+                endorsements,
+                downloads,
+            });
+        }
+        return entries;
+    }
+
+    // Modern Nexus Mods profile HTML (<div ... data-e2eid="mod-tile">)
+    let modern_tile_re = Regex::new(r#"data-e2eid="mod-tile""#).unwrap();
+    let modern_url_re = Regex::new(r#"href="https://www\.nexusmods\.com/[^"]+/mods/(\d+)""#).unwrap();
+    let modern_title_re =
+        Regex::new(r#"(?s)data-e2eid="mod-tile-title"[^>]*>(.*?)</a>"#).unwrap();
+    let modern_img_re = Regex::new(r#"<img[^>]+src="([^"]+)""#).unwrap();
+    let modern_updated_re =
+        Regex::new(r#"(?s)data-e2eid="mod-tile-updated".*?<time[^>]+datetime="(\d{4}-\d{2}-\d{2})"#)
+            .unwrap();
+    let modern_end_re =
+        Regex::new(r#"data-e2eid="mod-tile-endorsements"[^>]*>([^<]+)<"#).unwrap();
+    let modern_dl_re = Regex::new(r#"data-e2eid="mod-tile-downloads"[^>]*>([^<]+)<"#).unwrap();
+
+    let modern_matches: Vec<_> = modern_tile_re.find_iter(&raw).collect();
+    for (i, m) in modern_matches.iter().enumerate() {
+        let start = m.end();
+        let end = if i + 1 < modern_matches.len() {
+            modern_matches[i + 1].start()
         } else {
-            raw[start..]
-                .find("</ul>")
-                .map(|off| start + off)
-                .unwrap_or(raw.len())
+            raw.len()
         };
         let body = &raw[start..end];
 
-        let img_src = img_re
+        let mod_id = modern_url_re
+            .captures(body)
+            .map(|c| c[1].to_string())
+            .unwrap_or_default();
+        if mod_id.is_empty() {
+            continue;
+        }
+        let img_src = modern_img_re
             .captures(body)
             .map(|c| decode_html_entities(&c[1]).into_owned())
             .unwrap_or_default();
@@ -91,22 +158,27 @@ fn parse_nexus_html(html_path: &Path) -> Vec<NexusEntry> {
             .and_then(|n| n.to_str())
             .unwrap_or("")
             .to_string();
-        let title = title_re
+        let title = modern_title_re
             .captures(body)
-            .map(|c| decode_html_entities(c[2].trim()).into_owned())
+            .map(|c| decode_html_entities(c[1].trim()).into_owned())
             .unwrap_or_else(|| format!("Mod #{mod_id}"));
-        let endorsements = end_re
+        let updated = modern_updated_re
+            .captures(body)
+            .map(|c| c[1].to_string())
+            .unwrap_or_default();
+        let endorsements = modern_end_re
             .captures(body)
             .map(|c| c[1].trim().to_string())
             .unwrap_or_else(|| "0".to_string());
-        let downloads = dl_re
+        let downloads = modern_dl_re
             .captures(body)
             .map(|c| c[1].trim().to_string())
-            .unwrap_or_else(|| "0/0".to_string());
+            .unwrap_or_else(|| "0".to_string());
 
         entries.push(NexusEntry {
             id: mod_id,
             title,
+            updated,
             img_src,
             img_name,
             endorsements,
@@ -222,11 +294,17 @@ pub fn run(root: &PathBuf, args: ModsyncArgs) -> Result<(), u8> {
             entries.len()
         );
         for (idx, e) in entries.iter().enumerate() {
+            let date_part = if e.updated.is_empty() {
+                String::new()
+            } else {
+                format!(" | {}", e.updated)
+            };
             println!(
-                "  {:2}. [#{}] {} | ★ {} | DL {} | {}",
+                "  {:2}. [#{}] {}{} | ★ {} | DL {} | {}",
                 idx + 1,
                 e.id,
                 e.title,
+                date_part,
                 e.endorsements,
                 e.downloads,
                 e.img_name
