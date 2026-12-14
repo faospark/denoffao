@@ -1863,7 +1863,7 @@ const FF9_MODS_DATA = [
     date: "Oct 11, 2026",
     image: "assets/mods/31-1730825135-2097256402.png",
     desc: "An extensive UI overhaul for Final Fantasy IX: modular dialogue boxes (Classic, Darker, Flat, Pixel Remaster), custom menu backgrounds (Pure Black, Tantalus, Chocobo), and title screen recreations.",
-    badge: "Nexus Mods (#31)"
+    badge: "Nexus Mods"
   },
   {
     id: 78,
@@ -1874,7 +1874,7 @@ const FF9_MODS_DATA = [
     date: "Sep 21, 2026",
     image: "assets/mods/78-1730460284-1844633571.png",
     desc: "Party character specialization overhaul: adds Zombie/Virus resistances, replaces Auto-Potion with HP/MP+5%, 3x High Jump for Freya, Save the Queen for Steiner, and expanded spell tiers for Vivi.",
-    badge: "Nexus Mods (#78)"
+    badge: "Nexus Mods"
   },
   {
     id: 74,
@@ -1885,7 +1885,7 @@ const FF9_MODS_DATA = [
     date: "Aug 15, 2026",
     image: "assets/mods/74-1730462893-1442620178.png",
     desc: "Modernized high-legibility interface typography, refreshed menu text labels, and clean item, spell, and command nomenclature across all game menus.",
-    badge: "Nexus Mods (#74)"
+    badge: "Nexus Mods"
   },
   {
     id: 81,
@@ -1896,7 +1896,7 @@ const FF9_MODS_DATA = [
     date: "May 07, 2026",
     image: "assets/mods/81-1730815997-1860871365.png",
     desc: "One of the first COMPLETE controller button mods for FF9 with 6 distinct presets: DualSense PS5, PS Gloss (DS4), Simple PS (PSX), Pixels (PSX), Default Xbox, and SNES.",
-    badge: "Nexus Mods (#81)"
+    badge: "Nexus Mods"
   },
   {
     id: 80,
@@ -1907,7 +1907,7 @@ const FF9_MODS_DATA = [
     date: "Apr 27, 2026",
     image: "assets/mods/80-1791255451-606293076.png",
     desc: "High-detail character portrait presets for all playable heroes: Default Extended Cast (adding Kuja, Fratley, and Lani), PSX Upscaled portraits, and Dissidia Opera Omnia style.",
-    badge: "Nexus Mods (#80)"
+    badge: "Nexus Mods"
   },
   {
     id: 79,
@@ -1918,7 +1918,7 @@ const FF9_MODS_DATA = [
     date: "Nov 07, 2025",
     image: "assets/mods/79-1730465189-884409757.png",
     desc: "Flexible challenge mode modifier: choose between No EXP/AP gain, No EXP but gain AP (classic Level 1 challenge run), doubled EXP, or 8x EXP curve for hardcore progression.",
-    badge: "Nexus Mods (#79)"
+    badge: "Nexus Mods"
   },
   {
     id: 96,
@@ -1929,7 +1929,7 @@ const FF9_MODS_DATA = [
     date: "Oct 13, 2026",
     image: "assets/mods/96-1747010569-245924055.png",
     desc: "A collection of custom visual launcher themes for the Memoria Engine, giving your game launch window a tailored aesthetic.",
-    badge: "Nexus Mods (#96)"
+    badge: "Nexus Mods"
   },
   {
     id: 88,
@@ -1940,7 +1940,7 @@ const FF9_MODS_DATA = [
     date: "Oct 11, 2026",
     image: "assets/mods/88-1736790461-1074394076.png",
     desc: "The original 1-gem and halved-cost support ability modifier. Easy to use and simple to install — compatible with all major mod setups with no overwrites.",
-    badge: "Nexus Mods (#88)"
+    badge: "Nexus Mods"
   },
   {
     id: 87,
@@ -1951,7 +1951,7 @@ const FF9_MODS_DATA = [
     date: "Jan 14, 2025",
     image: "assets/mods/87-1736789445-1316131728.png",
     desc: "Quality-of-life progression and reward tuning: configurable 2x/4x/99x AP gain, 2x/4x/8x EXP gain, 2x/4x/8x Gil, and double item drops after battle.",
-    badge: "Nexus Mods (#87)"
+    badge: "Nexus Mods"
   },
   {
     id: 75,
@@ -1962,7 +1962,7 @@ const FF9_MODS_DATA = [
     date: "Oct 12, 2026",
     image: "assets/mods/75-1730462988-281935920.png",
     desc: "A set of clean, scaled-down high-definition cursors for the PC version replacing the oversized default pointer with responsive retro variants.",
-    badge: "Nexus Mods (#75)"
+    badge: "Nexus Mods"
   }
 ];
 
@@ -2046,7 +2046,7 @@ const FF6_MODS_DATA = [
     date: "Jun 05, 2026",
     image: "assets/mods/35-1780641967-1134773491.png",
     desc: "Improves the overall colors, textures, and shading of the Sky Deck on both the Blackjack and The Falcon airships, removing dull washed-out palettes.",
-    badge: "Nexus Mods (#35)",
+    badge: "Nexus Mods",
     endorsements: "1",
     downloads: "22/24"
   },
@@ -2059,7 +2059,7 @@ const FF6_MODS_DATA = [
     date: "Apr 19, 2026",
     image: "assets/mods/32-1736879178-221967451.png",
     desc: "Restores the dramatic, uncut, and uncensored interrogation sequence with Celes in South Figaro for Final Fantasy VI Old Version.",
-    badge: "Nexus Mods (#32)",
+    badge: "Nexus Mods",
     endorsements: "21",
     downloads: "355/413"
   },
@@ -2072,7 +2072,7 @@ const FF6_MODS_DATA = [
     date: "Apr 30, 2026",
     image: "assets/mods/27-1713028584-1662905657.png",
     desc: "Eliminates pillarbox black borders, unlocks proper aspect ratios, and configures launcher resolutions cleanly for modern widescreen PC monitors.",
-    badge: "Nexus Mods (#27)",
+    badge: "Nexus Mods",
     endorsements: "33",
     downloads: "1k/1.2k"
   },
@@ -2085,7 +2085,7 @@ const FF6_MODS_DATA = [
     date: "Apr 19, 2024",
     image: "assets/mods/26-1712151337-2077179522.png",
     desc: "The 2nd full world map overhaul for FFVI Old Ver. Restores cohesive, authentic battle backgrounds and overworld tilesets, eliminating bilinear blur in favor of crisp pixel fidelity.",
-    badge: "Nexus Mods (#26)",
+    badge: "Nexus Mods",
     endorsements: "37",
     downloads: "992/2.3k"
   },
@@ -2098,7 +2098,7 @@ const FF6_MODS_DATA = [
     date: "Mar 02, 2026",
     image: "assets/mods/24-1780765830-1770695584.png",
     desc: "Curated extension of the Brave Steel sprite overhaul, restoring sane character alternate outfits, color balances, and sprite alignments for Sabin, Shadow, and Terra.",
-    badge: "Nexus Mods (#24)",
+    badge: "Nexus Mods",
     endorsements: "35",
     downloads: "760/2.7k"
   },
@@ -2111,7 +2111,7 @@ const FF6_MODS_DATA = [
     date: "Feb 04, 2025",
     image: "assets/mods/21-1687160962-1921886212.png",
     desc: "Replaces the sterile default mobile port screen with Yoshitaka Amano's ethereal concept artwork, custom typography, and atmospheric title music cues.",
-    badge: "Nexus Mods (#21)",
+    badge: "Nexus Mods",
     endorsements: "22",
     downloads: "476/765"
   },
@@ -2124,7 +2124,7 @@ const FF6_MODS_DATA = [
     date: "Sep 23, 2026",
     image: "assets/mods/19-1701241722-2005955359.png",
     desc: "The foundational Sane UI mod. Follows the principle of mobile UI removal while preserving modern crisp touches by Square, banishing oversized mobile touchscreen elements.",
-    badge: "Nexus Mods (#19)",
+    badge: "Nexus Mods",
     endorsements: "54",
     downloads: "1.4k/1.9k"
   },
@@ -2137,7 +2137,7 @@ const FF6_MODS_DATA = [
     date: "May 21, 2023",
     image: "assets/mods/18-1684653834-439638615.png",
     desc: "Proportional, crisp scaled-down font choices replacing oversized mobile lettering, restoring proper dialogue density and clean menu aesthetics.",
-    badge: "Nexus Mods (#18)",
+    badge: "Nexus Mods",
     endorsements: "18",
     downloads: "426/509"
   },
@@ -2150,7 +2150,7 @@ const FF6_MODS_DATA = [
     date: "May 06, 2023",
     image: "assets/mods/17-1710759560-1918595346.png",
     desc: "Corrects the infamous radioactive neon-green grass and oversaturated overworld field palettes, restoring natural earthen tones true to the SNES original.",
-    badge: "Nexus Mods (#17)",
+    badge: "Nexus Mods",
     endorsements: "22",
     downloads: "459/766"
   },
@@ -2163,7 +2163,7 @@ const FF6_MODS_DATA = [
     date: "Oct 28, 2022",
     image: "assets/mods/14-1701435488-1857475830.png",
     desc: "Complete character portrait overhaul inspired by Dissidia Final Fantasy Opera Omnia (DFFOO). 2 presets (A World Reborn & Remastered) with custom-curated chibi portraits for characters lacking official art.",
-    badge: "Nexus Mods (#14)",
+    badge: "Nexus Mods",
     endorsements: "25",
     downloads: "541/887"
   }
@@ -2243,6 +2243,17 @@ if (!customElements.get('ff6-mods')) {
  */
 const ALL_MODS_DATA = [
   {
+    "id": 17,
+    "title": "Open Paths Mod",
+    "url": "https://www.nexusmods.com/suikoden1and2hdremaster/mods/17",
+    "game": "Suikoden I&II HD Remaster",
+    "category": "suikoden",
+    "date": "Dec 14, 2026",
+    "image": "assets/mods/17-1745535249-663424833.png",
+    "desc": "v1.1.0 BepInEx 6 plugin! Unlocks the Kyaro Big Tree early treasure & Tenzan Pass scenic overlook, adds Rockaxe Castle dungeon Escape Talisman, opens Tinto Mines shortcuts, solves Cave of the Wind boulders, and unlocks the Forest Village Armor Shop door early.",
+    "badge": "Nexus Mods"
+  },
+  {
     "id": 16,
     "title": "Early Recruitment Patch",
     "url": "https://www.nexusmods.com/suikoden1and2hdremaster/mods/16",
@@ -2251,7 +2262,7 @@ const ALL_MODS_DATA = [
     "date": "Dec 13, 2026",
     "image": "assets/mods/recruitment-patch-banner.jpg",
     "desc": "v5 Overhaul (BepInEx 6 plugin)! Early unlocks for 25+ Stars (21 new), HQ facility & Flying Squirrel transplants, story-independent Castle Upgrades with safeguards, Luc's sealed True Wind Rune, Pesmerga vs. Yuber, and fanfare/bug fixes.",
-    "badge": "Nexus Mods (#16)"
+    "badge": "Nexus Mods"
   },
   {
     "id": 18,
@@ -2262,7 +2273,7 @@ const ALL_MODS_DATA = [
     "date": "Dec 13, 2026",
     "image": "assets/mods/kraken-patch-banner.jpg",
     "desc": "v1.3.0 BepInEx plugin! Genuine non-Star Kraken family recruitment at HQ Docks with triple jump fanfare, native join banners, rewritten 8-language dialogue, and optional Tinto Mines routes—without spending Listening Crystals.",
-    "badge": "Nexus Mods (#18)"
+    "badge": "Nexus Mods"
   },
   {
     "id": 44,
@@ -2273,7 +2284,7 @@ const ALL_MODS_DATA = [
     "date": "Dec 11, 2026",
     "image": "assets/mods/44-1793029695-2078402831.png",
     "desc": "v1.0.5 BepInEx 6 (IL2CPP) mod restoring non-combatant Castle NPC bathhouse visitors with FuroEnd HP/8-bather crash guards, audited bath sprites, and full protection for all 4 native bathhouse vignettes.",
-    "badge": "Nexus Mods (#44)"
+    "badge": "Nexus Mods"
   },
   {
     "id": "souleater-save-editor",
@@ -2306,7 +2317,7 @@ const ALL_MODS_DATA = [
     "date": "Dec 07, 2026",
     "image": "assets/ecr/ecr-enhanced-cover.webp",
     "desc": "BepInEx 6 (Unity.Mono) enhancement suite for Eiyuden Chronicle: Rising featuring an 11-language live F1/L3+R3 overlay, up to 100 save slots, 999M Baqua cap, custom button prompts & textures, URP performance tuning, and restored developer debug menus.",
-    "badge": "Nexus Mods (#2)"
+    "badge": "Nexus Mods"
   },
   {
     "id": "kupo-records",
@@ -2339,7 +2350,7 @@ const ALL_MODS_DATA = [
     "date": "Nov 27, 2026",
     "image": "assets/mods/6-1770657087-1226613141.png",
     "desc": "Comprehensive BepInEx 6 (IL2CPP) modding framework & visual overhaul for Suikoden I & II HD Remaster — featuring Save General Kiba, Bright Shield Rune enhancements, Live Cook-Off Score Helper, Battle Camera Zoom, Memory Auto-Battle, and Smart After-Battle Healing.",
-    "badge": "Nexus Mods (#6)"
+    "badge": "Nexus Mods"
   },
   {
     "id": 1267,
@@ -2350,18 +2361,7 @@ const ALL_MODS_DATA = [
     "date": "Nov 26, 2026",
     "image": "assets/mods/1267-1744934907-675657779.png",
     "desc": "Adds Basic Vortex Mod Manager for Suikoden I&II HD Remaster",
-    "badge": "Nexus Mods (#1267)"
-  },
-  {
-    "id": 17,
-    "title": "Open Paths Mod",
-    "url": "https://www.nexusmods.com/suikoden1and2hdremaster/mods/17",
-    "game": "Suikoden I&II HD Remaster",
-    "category": "suikoden",
-    "date": "Nov 26, 2026",
-    "image": "assets/mods/17-1745535249-663424833.png",
-    "desc": "Now converted to a BepInEx plugin! Opens Tinto Mines shortcuts, solves the Cave of the Wind boulders automatically, and unlocks the Forest Village Armor Shop door early.",
-    "badge": "Nexus Mods (#17)"
+    "badge": "Nexus Mods"
   },
   {
     "id": 14,
@@ -2372,7 +2372,7 @@ const ALL_MODS_DATA = [
     "date": "Nov 24, 2026",
     "image": "assets/mods/14-1793786019-1111914935.png",
     "desc": "Now converted to a BepInEx plugin! Recreates the classic PS1 Matilda border gate glitch so you can actually see yourself pushing the gate/wall (or set it to stay open).",
-    "badge": "Nexus Mods (#14)"
+    "badge": "Nexus Mods"
   },
   {
     "id": 38,
@@ -2383,7 +2383,7 @@ const ALL_MODS_DATA = [
     "date": "Nov 12, 2026",
     "image": "assets/mods/38-1793028178-661169028.png",
     "desc": "A BepInEx 6 (IL2CPP) mod for Suikoden I & II HD Remaster (Steam) that gives Jean in Suikoden 1 her rune shop and gives access to the Sajah Village Runes Shop on Suikoden 2.",
-    "badge": "Nexus Mods (#38)"
+    "badge": "Nexus Mods"
   },
   {
     "id": 37,
@@ -2394,7 +2394,7 @@ const ALL_MODS_DATA = [
     "date": "Oct 26, 2026",
     "image": "assets/mods/37-1792953695-1236505018.png",
     "desc": "A BepInEx 6 (IL2CPP) mod for Suikoden I & II HD Remaster (Steam) that enables remote, instant access to Rock's Toran Castle Vault from anywhere across towns, dungeons, and the world map.",
-    "badge": "Nexus Mods (#37)"
+    "badge": "Nexus Mods"
   },
   {
     "id": 36,
@@ -2405,7 +2405,7 @@ const ALL_MODS_DATA = [
     "date": "Oct 26, 2026",
     "image": "assets/mods/36-1792952016-523926006.png",
     "desc": "A BepInEx 6 (IL2CPP) mod for Suikoden I & II HD Remaster (Steam) that restores the missing Chimera monster encounters and rare Cyclone Rune drops in Tenzan Pass (va11).",
-    "badge": "Nexus Mods (#36)"
+    "badge": "Nexus Mods"
   },
   {
     "id": "saga-button-prompts",
@@ -2427,7 +2427,7 @@ const ALL_MODS_DATA = [
     "date": "Oct 13, 2026",
     "image": "assets/mods/96-1747010569-245924055.png",
     "desc": "A collection of custom visual launcher themes for the Memoria Engine, giving your game launch window a tailored aesthetic.",
-    "badge": "Nexus Mods (#96)"
+    "badge": "Nexus Mods"
   },
   {
     "id": 75,
@@ -2438,7 +2438,7 @@ const ALL_MODS_DATA = [
     "date": "Oct 12, 2026",
     "image": "assets/mods/75-1730462988-281935920.png",
     "desc": "A set of clean, scaled-down high-definition cursors for the PC version replacing the oversized default pointer with responsive retro variants.",
-    "badge": "Nexus Mods (#75)"
+    "badge": "Nexus Mods"
   },
   {
     "id": 88,
@@ -2449,7 +2449,7 @@ const ALL_MODS_DATA = [
     "date": "Oct 11, 2026",
     "image": "assets/mods/88-1736790461-1074394076.png",
     "desc": "The original 1-gem and halved-cost support ability modifier. Easy to use and simple to install — compatible with all major mod setups with no overwrites.",
-    "badge": "Nexus Mods (#88)"
+    "badge": "Nexus Mods"
   },
   {
     "id": 80,
@@ -2460,7 +2460,7 @@ const ALL_MODS_DATA = [
     "date": "Oct 10, 2026",
     "image": "assets/mods/80-1791255451-606293076.png",
     "desc": "High-detail character portrait presets for all playable heroes: Default Extended Cast (adding Kuja, Fratley, and Lani), PSX Upscaled portraits, and Dissidia Opera Omnia style.",
-    "badge": "Nexus Mods (#80)"
+    "badge": "Nexus Mods"
   },
   {
     "id": 81,
@@ -2471,7 +2471,7 @@ const ALL_MODS_DATA = [
     "date": "Oct 09, 2026",
     "image": "assets/mods/81-1730815997-1860871365.png",
     "desc": "One of the first COMPLETE controller button mods for FF9 with 6 distinct presets: DualSense PS5, PS Gloss (DS4), Simple PS (PSX), Pixels (PSX), Default Xbox, and SNES.",
-    "badge": "Nexus Mods (#81)"
+    "badge": "Nexus Mods"
   },
   {
     "id": 35,
@@ -2614,7 +2614,7 @@ const ALL_MODS_DATA = [
     "date": "Oct 11, 2026",
     "image": "assets/mods/31-1730825135-2097256402.png",
     "desc": "An extensive UI overhaul for Final Fantasy IX: modular dialogue boxes (Classic, Darker, Flat, Pixel Remaster), custom menu backgrounds (Pure Black, Tantalus, Chocobo), and title screen recreations.",
-    "badge": "Nexus Mods (#31)"
+    "badge": "Nexus Mods"
   },
   {
     "id": 78,
@@ -2625,7 +2625,7 @@ const ALL_MODS_DATA = [
     "date": "Sep 21, 2026",
     "image": "assets/mods/78-1730460284-1844633571.png",
     "desc": "Party character specialization overhaul: adds Zombie/Virus resistances, replaces Auto-Potion with HP/MP+5%, 3x High Jump for Freya, Save the Queen for Steiner, and expanded spell tiers for Vivi.",
-    "badge": "Nexus Mods (#78)"
+    "badge": "Nexus Mods"
   },
   {
     "id": 74,
@@ -2636,7 +2636,7 @@ const ALL_MODS_DATA = [
     "date": "Aug 15, 2026",
     "image": "assets/mods/74-1730462893-1442620178.png",
     "desc": "Modernized high-legibility interface typography, refreshed menu text labels, and clean item, spell, and command nomenclature across all game menus.",
-    "badge": "Nexus Mods (#74)"
+    "badge": "Nexus Mods"
   },
   {
     "id": 12,
@@ -2647,7 +2647,7 @@ const ALL_MODS_DATA = [
     "date": "Dec 14, 2025",
     "image": "assets/mods/12-1692553607-451120380.png",
     "desc": "An addon Ui mod that transforms sections of the game's UI to have a set much darker colors. Features: Darker user interface for Battle (full revamp), Pokedex, Pokemon and Box viewsSwapped Window frame 1 and window frame 18 style making it",
-    "badge": "Nexus Mods (#12)"
+    "badge": "Nexus Mods"
   },
   {
     "id": 5,
@@ -2658,7 +2658,7 @@ const ALL_MODS_DATA = [
     "date": "Nov 20, 2025",
     "image": "assets/mods/5-1746111158-488394244.png",
     "desc": "A partial retranslation of the game text combining old and new terminologies plus personal choices for the English Text. The mod also has some bonus text hints that will help with certain things in game.",
-    "badge": "Nexus Mods (#5)"
+    "badge": "Nexus Mods"
   },
   {
     "id": 79,
@@ -2669,7 +2669,7 @@ const ALL_MODS_DATA = [
     "date": "Nov 07, 2025",
     "image": "assets/mods/79-1730465189-884409757.png",
     "desc": "Flexible challenge mode modifier: choose between No EXP/AP gain, No EXP but gain AP (classic Level 1 challenge run), doubled EXP, or 8x EXP curve for hardcore progression.",
-    "badge": "Nexus Mods (#79)"
+    "badge": "Nexus Mods"
   },
   {
     "id": 2,
@@ -2680,7 +2680,7 @@ const ALL_MODS_DATA = [
     "date": "May 03, 2025",
     "image": "assets/mods/2-1741528640-827324825.png",
     "desc": "Forces PSX prompts to show while using Xinput controllers",
-    "badge": "Nexus Mods (#2)"
+    "badge": "Nexus Mods"
   },
   {
     "id": 20,
@@ -2691,7 +2691,7 @@ const ALL_MODS_DATA = [
     "date": "Feb 28, 2025",
     "image": "assets/mods/20-1740734062-811123298.png",
     "desc": "Retextures for the Monuments/ landmark you built on your castle , Available options: Colored/ Painted, Iron Cast , and Gold-ish",
-    "badge": "Nexus Mods (#20)"
+    "badge": "Nexus Mods"
   },
   {
     "id": 3,
@@ -2702,7 +2702,7 @@ const ALL_MODS_DATA = [
     "date": "Feb 14, 2025",
     "image": "assets/mods/3-1739554737-163432188.png",
     "desc": "Force PSX buttons when using X-input controllers",
-    "badge": "Nexus Mods (#3)"
+    "badge": "Nexus Mods"
   },
   {
     "id": 87,
@@ -2713,7 +2713,7 @@ const ALL_MODS_DATA = [
     "date": "Jan 14, 2025",
     "image": "assets/mods/87-1736789445-1316131728.png",
     "desc": "Quality-of-life progression and reward tuning: configurable 2x/4x/99x AP gain, 2x/4x/8x EXP gain, 2x/4x/8x Gil, and double item drops after battle.",
-    "badge": "Nexus Mods (#87)"
+    "badge": "Nexus Mods"
   },
   {
     "id": 32,
@@ -2724,7 +2724,7 @@ const ALL_MODS_DATA = [
     "date": "Jan 14, 2025",
     "image": "assets/mods/32-1736879178-221967451.png",
     "desc": "what was thought to be just theoretically possible is now officially can be done for this version: Full restoration of the original recruitment scene of Celes",
-    "badge": "Nexus Mods (#32)"
+    "badge": "Nexus Mods"
   },
   {
     "id": 1045,
@@ -2735,7 +2735,7 @@ const ALL_MODS_DATA = [
     "date": "Sep 21, 2024",
     "image": "assets/mods/1045-1726915126-1534042977.png",
     "desc": "Basic support for Eiyuden Chronicle: Hundred Heroes",
-    "badge": "Nexus Mods (#1045)"
+    "badge": "Nexus Mods"
   },
   {
     "id": 19,
@@ -2746,7 +2746,7 @@ const ALL_MODS_DATA = [
     "date": "Jun 01, 2024",
     "image": "assets/mods/19-1701241722-2005955359.png",
     "desc": "An alternative UI for ffvi Old version",
-    "badge": "Nexus Mods (#19)"
+    "badge": "Nexus Mods"
   },
   {
     "id": 27,
@@ -2757,7 +2757,7 @@ const ALL_MODS_DATA = [
     "date": "Apr 13, 2024",
     "image": "assets/mods/27-1713028584-1662905657.png",
     "desc": "This mod does the ff: - removes the graphics filtering/shimmering upon camera movement - removes black borders in windowed mode - forces correct Pixel rendering by using the game's native 3:2 aspect ratio resulting in improved Visuals",
-    "badge": "Nexus Mods (#27)"
+    "badge": "Nexus Mods"
   },
   {
     "id": 17,
@@ -2768,7 +2768,7 @@ const ALL_MODS_DATA = [
     "date": "Mar 26, 2024",
     "image": "assets/mods/17-1710759560-1918595346.png",
     "desc": "fixes the highlighter green color of the grass in the game (all are in world of balance)",
-    "badge": "Nexus Mods (#17)"
+    "badge": "Nexus Mods"
   },
   {
     "id": 21,

@@ -30,7 +30,7 @@
   </script>
 
   <!-- Pure Web-Safe Stylesheet (Classic Retro RPG Design System) -->
-  <link rel="stylesheet" href="assets/obsidian.min.css?v=20261214-2">
+  <link rel="stylesheet" href="assets/obsidian.min.css?v=20261214-4">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-BMED35LCVS"></script>
   <script>
@@ -52,7 +52,7 @@
     }
   </script>
   <!-- Native Web Components -->
-  <script src="components.min.js?v=20261214-2"></script>
+  <script src="components.min.js?v=20261214-4"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -181,10 +181,18 @@
 
         <div class="reader-nav-actions">
           <button type="button" class="reader-btn-icon" onclick="navigateReader(-1)" title="Previous Article">
-            &larr; Prev
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>Prev</span>
           </button>
           <button type="button" class="reader-btn-icon" onclick="navigateReader(1)" title="Next Article">
-            Next &rarr;
+            <span>Next</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
           </button>
         </div>
       </div>
@@ -210,10 +218,18 @@
         </button>
         <div class="reader-nav-actions">
           <button type="button" class="reader-btn-icon" onclick="navigateReader(-1)" title="Previous Article">
-            &larr; Prev
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>Prev</span>
           </button>
           <button type="button" class="reader-btn-icon" onclick="navigateReader(1)" title="Next Article">
-            Next &rarr;
+            <span>Next</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
           </button>
         </div>
       </footer>
@@ -228,7 +244,7 @@
 
 
   <!-- Data Script -->
-  <script src="assets/blog/blog_data.js?v=20261214-2"></script>
+  <script src="assets/blog/blog_data.js?v=20261214-4"></script>
 
   <!-- Blog Logic Script -->
   <script>
