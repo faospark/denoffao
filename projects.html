@@ -30,7 +30,7 @@
   </script>
 
   <!-- Pure Web-Safe Stylesheet -->
-  <link rel="stylesheet" href="assets/obsidian.min.css?v=20261214-4">
+  <link rel="stylesheet" href="assets/obsidian.min.css?v=20261214-8">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-BMED35LCVS"></script>
   <script>
@@ -52,7 +52,7 @@
     }
   </script>
   <!-- Native Web Components -->
-  <script src="components.min.js?v=20261214-4"></script>
+  <script src="components.min.js?v=20261214-8"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -73,9 +73,10 @@
   <!-- Obsidian Vault Topbar Component -->
   <vault-navbar breadcrumb="special-projects.md" active="projects"></vault-navbar>
 
-  <!-- Main Container: Single Unified Card Body -->
-  <main class="container vault-single-card" itemscope itemtype="https://schema.org/CollectionPage">
-      
+  <!-- Main Container: Hero Card + Individual Project Cards -->
+  <main class="container projects-page-main" itemscope itemtype="https://schema.org/CollectionPage">
+
+      <section class="vault-single-card projects-hero-card">
       <!-- Top Bar inside Card -->
       <div class="card-top-bar">
         <a href="index.html" class="back-home-link" style="margin-bottom: 0;">
@@ -189,16 +190,15 @@
           </div>
         </aside>
       </div>
-
-      <hr class="rpg-divider">
+      </section>
 
       <!-- PROJECT 0: ECR Enhanced (Eiyuden Chronicle: Rising) -->
-      <section class="project-entry" id="ecr-enhanced" itemscope itemtype="https://schema.org/SoftwareApplication">
+      <section class="project-entry vault-single-card" id="ecr-enhanced" itemscope itemtype="https://schema.org/SoftwareApplication">
         <a href="project-ecr-enhanced.html" class="project-preview" aria-label="Explore ECR Enhanced for Eiyuden Chronicle: Rising">
           <img src="assets/ecr/ecr-enhanced-cover.webp" alt="ECR Enhanced key art featuring Isha, CJ, and Garoo from Eiyuden Chronicle: Rising" style="object-fit: cover; width: 100%; height: 100%;" loading="eager" fetchpriority="high" width="1280" height="720" decoding="async">
           <div class="preview-badge-overlay">
-            <span class="tag tag-emerald">BepInEx 6 &bull; Unity.Mono</span>
-            <span class="tag tag-amber">Eiyuden Chronicle: Rising</span>
+            <span class="preview-tag">BepInEx 6 &bull; Unity.Mono</span>
+            <span class="preview-tag">Eiyuden Chronicle: Rising</span>
           </div>
         </a>
 
@@ -238,15 +238,13 @@
         </div>
       </section>
 
-      <hr class="rpg-divider">
-
       <!-- PROJECT 1: Kupo Engine 6 (Final Fantasy VI 2015 Steam Enhancement Engine) -->
-      <section class="project-entry" id="kupo-engine-6" itemscope itemtype="https://schema.org/SoftwareApplication">
+      <section class="project-entry vault-single-card" id="kupo-engine-6" itemscope itemtype="https://schema.org/SoftwareApplication">
         <a href="project-kupo-engine-6.html" class="project-preview" aria-label="Explore Kupo Engine 6 (KupoEngine6)">
           <img src="assets/mods/kupo-engine-6.webp" alt="Kupo Engine 6 Enhancement Engine and Presentation Suite" style="object-fit: cover; width: 100%; height: 100%;" loading="lazy" width="1024" height="576" decoding="async">
           <div class="preview-badge-overlay">
-            <span class="tag tag-emerald">C++17 &bull; DirectX 11 Interop</span>
-            <span class="tag tag-purple">Final Fantasy VI (2015)</span>
+            <span class="preview-tag">C++17 &bull; DirectX 11 Interop</span>
+            <span class="preview-tag">Final Fantasy VI (2015)</span>
           </div>
         </a>
 
@@ -286,15 +284,13 @@
         </div>
       </section>
 
-      <hr class="rpg-divider">
-
       <!-- PROJECT 1: The PROJECT KYARO Suite (Suikoden I & II HD Remaster PC) -->
-      <section class="project-entry" id="project-kyaro-pc" itemscope itemtype="https://schema.org/SoftwareApplication">
+      <section class="project-entry vault-single-card" id="project-kyaro-pc" itemscope itemtype="https://schema.org/SoftwareApplication">
         <a href="project-kyaro-pc.html" class="project-preview" aria-label="Explore The PROJECT KYARO Suite (PC)">
           <img src="assets/kyaro/project-kyaro-suite.webp" alt="The PROJECT KYARO Suite Key Art" style="object-fit: cover; width: 100%; height: 100%;" loading="lazy" width="1024" height="576" decoding="async">
           <div class="preview-badge-overlay">
-            <span class="tag tag-emerald">Updated: Oct 2026</span>
-            <span class="tag tag-amber">Suikoden I&amp;II Remaster</span>
+            <span class="preview-tag">Updated: Oct 2026</span>
+            <span class="preview-tag">Suikoden I&amp;II Remaster</span>
           </div>
           </a>
 
@@ -345,15 +341,13 @@
         </div>
       </section>
 
-      <hr class="rpg-divider">
-
       <!-- PROJECT 2: Kupo-UI.PR Framework (FF1–FF6 Pixel Remasters) -->
-      <section class="project-entry" id="kupo-ui-pr" itemscope itemtype="https://schema.org/SoftwareApplication">
+      <section class="project-entry vault-single-card" id="kupo-ui-pr" itemscope itemtype="https://schema.org/SoftwareApplication">
         <a href="project-kupo-ui-pr.html" class="project-preview" aria-label="Explore Kupo-UI.PR (Pixel Remaster UI Framework)">
           <img src="assets/mods/kupo-ui-framework.png" alt="Preview Handbook for Kupo Ui Framework" style="object-fit: cover; width: 100%; height: 100%;" loading="lazy" width="829" height="753" decoding="async">
           <div class="preview-badge-overlay">
-            <span class="tag tag-emerald">Universal Framework</span>
-            <span class="tag tag-cyan">FF1–FF6 PR</span>
+            <span class="preview-tag">Universal Framework</span>
+            <span class="preview-tag">FF1–FF6 PR</span>
           </div>
           </a>
 
@@ -394,15 +388,13 @@
         </div>
       </section>
 
-      <hr class="rpg-divider">
-
       <!-- PROJECT 3: Final Fantasy VI (Old Ver.) Mods & Sane UI Suite -->
-      <section class="project-entry" id="ffvi-old-ver" itemscope itemtype="https://schema.org/SoftwareApplication">
+      <section class="project-entry vault-single-card" id="ffvi-old-ver" itemscope itemtype="https://schema.org/SoftwareApplication">
         <a href="project-ffvi-old-ver-mods.html" class="project-preview" aria-label="Explore FFVI Old Ver Mods">
           <img src="assets/mods/ffvi-old-ver-showcase.webp" alt="FFVI Old Ver Mods and Sane UI Showcase" style="object-fit: cover; width: 100%; height: 100%;" loading="lazy" width="1024" height="578" decoding="async">
           <div class="preview-badge-overlay">
-            <span class="tag tag-emerald">10 Released Mods</span>
-            <span class="tag tag-purple">Final Fantasy VI (Old Ver.)</span>
+            <span class="preview-tag">10 Released Mods</span>
+            <span class="preview-tag">Final Fantasy VI (Old Ver.)</span>
           </div>
           </a>
 
@@ -445,15 +437,13 @@
         </div>
       </section>
 
-      <hr class="rpg-divider">
-
       <!-- PROJECT 4: Chrono Cross Mod Collection -->
-      <section class="project-entry" id="chrono-cross-collection" itemscope itemtype="https://schema.org/SoftwareApplication">
+      <section class="project-entry vault-single-card" id="chrono-cross-collection" itemscope itemtype="https://schema.org/SoftwareApplication">
         <a href="project-chrono-cross.html" class="project-preview" aria-label="Explore Chrono Cross Mod Collection">
           <img src="assets/mods/chrono-cross-collection.webp" alt="Chrono Cross Mod Collection Thumbnail" style="object-fit: contain; width: 100%; height: 100%; padding: 0.75rem;" loading="lazy" width="1024" height="576" decoding="async">
           <div class="preview-badge-overlay">
-            <span class="tag tag-emerald">13 Released Mods</span>
-            <span class="tag tag-cyan">Chrono Cross: RDE</span>
+            <span class="preview-tag">13 Released Mods</span>
+            <span class="preview-tag">Chrono Cross: RDE</span>
           </div>
           </a>
 
@@ -496,15 +486,13 @@
         </div>
       </section>
 
-      <hr class="rpg-divider">
-
       <!-- PROJECT 5: Project Kyaro (PSX Classic) -->
-      <section class="project-entry" id="project-kyaro-psx" itemscope itemtype="https://schema.org/SoftwareApplication">
+      <section class="project-entry vault-single-card" id="project-kyaro-psx" itemscope itemtype="https://schema.org/SoftwareApplication">
         <a href="project-kyaro.html" class="project-preview" aria-label="Explore Project Kyaro (PSX)">
           <img src="assets/kyaro/kyaro-showcase-collage.webp" alt="Project Kyaro Showcase" style="object-fit: cover; width: 100%; height: 100%;" loading="lazy" width="1203" height="900" decoding="async">
           <div class="preview-badge-overlay">
-            <span class="tag tag-emerald">Featured by LibRetro</span>
-            <span class="tag tag-amber">Suikoden II (PSX)</span>
+            <span class="preview-tag">Featured by LibRetro</span>
+            <span class="preview-tag">Suikoden II (PSX)</span>
           </div>
           </a>
 
@@ -547,15 +535,13 @@
         </div>
       </section>
 
-      <hr class="rpg-divider">
-
       <!-- PROJECT: SaGa Frontier Remastered - SagaButtonPrompts -->
-      <section class="project-entry" id="saga-frontier" itemscope itemtype="https://schema.org/SoftwareApplication">
+      <section class="project-entry vault-single-card" id="saga-frontier" itemscope itemtype="https://schema.org/SoftwareApplication">
         <a href="project-saga-frontier.html" class="project-preview" aria-label="Explore SagaButtonPrompts">
           <img src="assets/mods/saga-frontier-remastered.jpg" alt="SagaButtonPrompts Key Art" style="object-fit: contain; width: 100%; height: 100%; padding: 0.85rem;" loading="lazy" width="1024" height="695" decoding="async">
           <div class="preview-badge-overlay">
-            <span class="tag tag-emerald">GitHub Release</span>
-            <span class="tag tag-purple">SaGa Frontier</span>
+            <span class="preview-tag">GitHub Release</span>
+            <span class="preview-tag">SaGa Frontier</span>
           </div>
           </a>
 
@@ -599,15 +585,13 @@
         </div>
       </section>
 
-      <hr class="rpg-divider">
-
       <!-- PROJECT 6: FFVI Old Tile Tool (ffvi_tileConverter) -->
-      <section class="project-entry" id="ffvi-old-ver-tile-tool" itemscope itemtype="https://schema.org/SoftwareApplication">
+      <section class="project-entry vault-single-card" id="ffvi-old-ver-tile-tool" itemscope itemtype="https://schema.org/SoftwareApplication">
         <a href="project-ffvi-old-ver-tile-tool.html" class="project-preview" aria-label="Explore FFVI Old Tile Tool (ffvi_tileConverter)">
           <img src="assets/mods/ffvi-old-tile-tool.webp" alt="FFVI Old Tile Tool GUI Preview" style="object-fit: cover; width: 100%; height: 100%;" loading="lazy" width="1024" height="576" decoding="async">
           <div class="preview-badge-overlay">
-            <span class="tag tag-emerald">Version 2026.5.2</span>
-            <span class="tag tag-purple">Final Fantasy VI (Old Ver.)</span>
+            <span class="preview-tag">Version 2026.5.2</span>
+            <span class="preview-tag">Final Fantasy VI (Old Ver.)</span>
           </div>
           </a>
 
@@ -651,15 +635,13 @@
         </div>
       </section>
 
-      <hr class="rpg-divider">
-
       <!-- PROJECT 7: Bright Shield & Soul Eater Save Editors -->
-      <section class="project-entry" id="suisaveeditor" itemscope itemtype="https://schema.org/SoftwareApplication">
+      <section class="project-entry vault-single-card" id="suisaveeditor" itemscope itemtype="https://schema.org/SoftwareApplication">
         <a href="project-suisaveeditor.html" class="project-preview" aria-label="Explore Bright Shield &amp; Soul Eater (Suikoden I &amp; II HD Save Editors)">
           <img src="assets/mods/suisaveeditor-banner.png" alt="Bright Shield &amp; Soul Eater Save Editors GUI for Suikoden I &amp; II HD Remaster" style="object-fit: cover; width: 100%; height: 100%;" loading="lazy" width="1024" height="679" decoding="async">
           <div class="preview-badge-overlay">
-            <span class="tag tag-amber">Bright Shield v2.1.2</span>
-            <span class="tag tag-cyan">Soul Eater v0.2.0</span>
+            <span class="preview-tag">Bright Shield v2.1.2</span>
+            <span class="preview-tag">Soul Eater v0.2.0</span>
           </div>
           </a>
 
@@ -699,15 +681,13 @@
         </div>
       </section>
 
-      <hr class="rpg-divider">
-
       <!-- PROJECT 8: Kupo Mods Library -->
-      <section class="project-entry" id="kupo-library" itemscope itemtype="https://schema.org/SoftwareApplication">
+      <section class="project-entry vault-single-card" id="kupo-library" itemscope itemtype="https://schema.org/SoftwareApplication">
         <a href="project-kupo-library.html" class="project-preview" aria-label="Explore Kupo Mods Library">
           <img src="assets/mods/kupo-mods-library.png" alt="Kupo Mods Library Key Art" style="object-fit: contain; width: 100%; height: 100%;" loading="lazy" width="1024" height="576" decoding="async">
           <div class="preview-badge-overlay">
-            <span class="tag tag-emerald">Flagship Ecosystem</span>
-            <span class="tag tag-purple">Final Fantasy IX</span>
+            <span class="preview-tag">Flagship Ecosystem</span>
+            <span class="preview-tag">Final Fantasy IX</span>
           </div>
           </a>
 
@@ -750,15 +730,13 @@
         </div>
       </section>
 
-      <hr class="rpg-divider">
-
       <!-- PROJECT 9: KupoRecords (Final Fantasy IX Save Editor — GitHub Personal Tool) -->
-      <section class="project-entry" id="kupo-records" itemscope itemtype="https://schema.org/SoftwareApplication">
+      <section class="project-entry vault-single-card" id="kupo-records" itemscope itemtype="https://schema.org/SoftwareApplication">
         <a href="project-kupo-records.html" class="project-preview" aria-label="Explore KupoRecords Final Fantasy IX Save Editor">
           <img src="assets/mods/kupo-records.webp" alt="KupoRecords Final Fantasy IX Native Rust Save Editor Interface" style="object-fit: cover; width: 100%; height: 100%;" loading="lazy" width="1024" height="677" decoding="async">
           <div class="preview-badge-overlay">
-            <span class="tag tag-amber">Rust &bull; GitHub Exclusive</span>
-            <span class="tag tag-purple">Final Fantasy IX</span>
+            <span class="preview-tag">Rust &bull; GitHub Exclusive</span>
+            <span class="preview-tag">Final Fantasy IX</span>
           </div>
         </a>
 

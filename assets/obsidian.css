@@ -472,7 +472,7 @@ body::after {
 /* Container */
 .container {
   width: 100%;
-  max-width: 1400px;
+  max-width: 1300px;
   margin-left: auto;
   margin-right: auto;
   padding-left: 1.5rem;
@@ -2054,8 +2054,26 @@ a.project-preview {
   top: 1rem;
   left: 1rem;
   display: flex;
-  gap: 0.5rem;
+  flex-wrap: wrap;
+  gap: 0.45rem;
   z-index: 2;
+}
+
+.preview-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.58rem;
+  font-size: 0.72rem;
+  font-family: ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-weight: 600;
+  border-radius: 5px;
+  background: var(--bg-glass);
+  border: 1px solid var(--btn-secondary-border);
+  color: var(--text-off-white) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
 }
 
 .preview-zoom-hint {
@@ -2495,7 +2513,7 @@ mods-catalog {
 }
 
 main.container.vault-single-card {
-  width: min(1352px, calc(100% - 3rem));
+  width: min(1252px, calc(100% - 3rem));
   padding: 2.75rem 3.25rem;
   margin: 3rem auto 4rem;
 }
@@ -2583,6 +2601,34 @@ main.container.vault-single-card {
   grid-template-columns: 1fr 1fr;
   gap: 2.25rem;
   align-items: stretch;
+}
+
+.projects-page-main {
+  padding-top: 3rem;
+  padding-bottom: 4rem;
+}
+
+.projects-hero-card {
+  margin: 0 auto 2.75rem;
+}
+
+.project-entry.vault-single-card {
+  margin: 0 auto 2.75rem;
+}
+
+.project-entry.vault-single-card:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 860px) {
+  .projects-page-main {
+    padding-top: 1.75rem;
+    padding-bottom: 2.5rem;
+  }
+  .projects-hero-card,
+  .project-entry.vault-single-card {
+    margin: 0 auto 2rem;
+  }
 }
 
 .project-entry:hover .project-preview img {
