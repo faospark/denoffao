@@ -1558,8 +1558,14 @@ a.btn:focus-visible {
   text-shadow: 0 0 8px rgba(52, 211, 153, 0.7), 1px 1px 2px rgba(0, 0, 0, 0.95) !important;
 }
 
-/* Badges & Tags (Subtle, Low-Noise Metadata Pills) */
-.tag {
+/* Badges & Tags (Subtle, Theme-Adaptive Metadata Pills) */
+.tag,
+.tag-blue,
+.tag-purple,
+.tag-cyan,
+.tag-emerald,
+.tag-amber,
+.tag-red {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
@@ -1568,40 +1574,10 @@ a.btn:focus-visible {
   font-family: ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   font-weight: 600;
   border-radius: 5px;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: var(--bg-glass);
+  border: 1px solid var(--btn-secondary-border);
   color: var(--text-off-white) !important;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7) !important;
-}
-
-.tag-blue {
-  background: rgba(37, 99, 235, 0.18);
-  border-color: rgba(96, 165, 250, 0.32);
-  color: #dbeafe !important;
-}
-
-.tag-purple {
-  background: rgba(147, 51, 234, 0.18);
-  border-color: rgba(192, 132, 252, 0.32);
-  color: #f3e8ff !important;
-}
-
-.tag-cyan {
-  background: rgba(56, 189, 248, 0.14);
-  border-color: rgba(56, 189, 248, 0.32);
-  color: #e0f2fe !important;
-}
-
-.tag-emerald {
-  background: rgba(16, 185, 129, 0.16);
-  border-color: rgba(52, 211, 153, 0.34);
-  color: #d1fae5 !important;
-}
-
-.tag-amber {
-  background: rgba(245, 158, 11, 0.16);
-  border-color: rgba(251, 191, 36, 0.34);
-  color: #fef3c7 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8) !important;
 }
 
 .blog-card-category {
@@ -2059,7 +2035,9 @@ a.project-preview {
   z-index: 2;
 }
 
-.preview-tag {
+.preview-tag,
+.preview-badge-overlay .tag,
+.banner-overlay-badge .tag {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
@@ -2068,8 +2046,8 @@ a.project-preview {
   font-family: ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   font-weight: 600;
   border-radius: 5px;
-  background: var(--bg-glass);
-  border: 1px solid var(--btn-secondary-border);
+  background: var(--bg-glass) !important;
+  border: 1px solid var(--btn-secondary-border) !important;
   color: var(--text-off-white) !important;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
   backdrop-filter: blur(6px);
