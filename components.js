@@ -1835,9 +1835,6 @@ function initRetroCounter(container) {
 if (!customElements.get('vault-footer')) {
   customElements.define('vault-footer', VaultFooter);
 }
-if (!customElements.get('site-footer')) {
-  customElements.define('site-footer', class extends VaultFooter {});
-}
 
 /**
  * FF9_MODS_DATA — Catalog of all 11 Final Fantasy IX Kupo Mods & Tools
@@ -2031,210 +2028,6 @@ customElements.define('ff9-mods', FF9Mods);
 
 if (!customElements.get('kupo-mods')) {
   customElements.define('kupo-mods', class extends FF9Mods {});
-}
-
-/**
- * FF6_MODS_DATA — Catalog of all 10 Final Fantasy VI Old Ver. Apocalypse / Sane Library Mods
- */
-const FF6_MODS_DATA = [
-  {
-    id: 35,
-    title: "Better Airship Sky Deck",
-    url: "https://www.nexusmods.com/finalfantasy6/mods/35",
-    game: "Final Fantasy VI (Old Ver.)",
-    category: "Visuals",
-    date: "Jun 05, 2026",
-    image: "assets/mods/35-1780641967-1134773491.png",
-    desc: "Improves the overall colors, textures, and shading of the Sky Deck on both the Blackjack and The Falcon airships, removing dull washed-out palettes.",
-    badge: "Nexus Mods",
-    endorsements: "1",
-    downloads: "22/24"
-  },
-  {
-    id: 32,
-    title: "Celes Scene Restoration for FF VI old ver",
-    url: "https://www.nexusmods.com/finalfantasy6/mods/32",
-    game: "Final Fantasy VI (Old Ver.)",
-    category: "Gameplay",
-    date: "Apr 19, 2026",
-    image: "assets/mods/32-1736879178-221967451.png",
-    desc: "Restores the dramatic, uncut, and uncensored interrogation sequence with Celes in South Figaro for Final Fantasy VI Old Version.",
-    badge: "Nexus Mods",
-    endorsements: "21",
-    downloads: "355/413"
-  },
-  {
-    id: 27,
-    title: "Launcher Resolution Fix and Remove Black Borders",
-    url: "https://www.nexusmods.com/finalfantasy6/mods/27",
-    game: "Final Fantasy VI (Old Ver.)",
-    category: "Miscellaneous",
-    date: "Apr 30, 2026",
-    image: "assets/mods/27-1713028584-1662905657.png",
-    desc: "Eliminates pillarbox black borders, unlocks proper aspect ratios, and configures launcher resolutions cleanly for modern widescreen PC monitors.",
-    badge: "Nexus Mods",
-    endorsements: "33",
-    downloads: "1k/1.2k"
-  },
-  {
-    id: 26,
-    title: "Sane World and Battle Bgs",
-    url: "https://www.nexusmods.com/finalfantasy6/mods/26",
-    game: "Final Fantasy VI (Old Ver.)",
-    category: "Visuals",
-    date: "Apr 19, 2024",
-    image: "assets/mods/26-1712151337-2077179522.png",
-    desc: "The 2nd full world map overhaul for FFVI Old Ver. Restores cohesive, authentic battle backgrounds and overworld tilesets, eliminating bilinear blur in favor of crisp pixel fidelity.",
-    badge: "Nexus Mods",
-    endorsements: "37",
-    downloads: "992/2.3k"
-  },
-  {
-    id: 24,
-    title: "Brave Steel Sane Alts and Fixes",
-    url: "https://www.nexusmods.com/finalfantasy6/mods/24",
-    game: "Final Fantasy VI (Old Ver.)",
-    category: "Visuals",
-    date: "Mar 02, 2026",
-    image: "assets/mods/24-1780765830-1770695584.png",
-    desc: "Curated extension of the Brave Steel sprite overhaul, restoring sane character alternate outfits, color balances, and sprite alignments for Sabin, Shadow, and Terra.",
-    badge: "Nexus Mods",
-    endorsements: "35",
-    downloads: "760/2.7k"
-  },
-  {
-    id: 21,
-    title: "Alternate Title Screen",
-    url: "https://www.nexusmods.com/finalfantasy6/mods/21",
-    game: "Final Fantasy VI (Old Ver.)",
-    category: "User Interface",
-    date: "Feb 04, 2025",
-    image: "assets/mods/21-1687160962-1921886212.png",
-    desc: "Replaces the sterile default mobile port screen with Yoshitaka Amano's ethereal concept artwork, custom typography, and atmospheric title music cues.",
-    badge: "Nexus Mods",
-    endorsements: "22",
-    downloads: "476/765"
-  },
-  {
-    id: 19,
-    title: "Sane Ui",
-    url: "https://www.nexusmods.com/finalfantasy6/mods/19",
-    game: "Final Fantasy VI (Old Ver.)",
-    category: "User Interface",
-    date: "Sep 23, 2026",
-    image: "assets/mods/19-1701241722-2005955359.png",
-    desc: "The foundational Sane UI mod. Follows the principle of mobile UI removal while preserving modern crisp touches by Square, banishing oversized mobile touchscreen elements.",
-    badge: "Nexus Mods",
-    endorsements: "54",
-    downloads: "1.4k/1.9k"
-  },
-  {
-    id: 18,
-    title: "Scaled Down Fonts",
-    url: "https://www.nexusmods.com/finalfantasy6/mods/18",
-    game: "Final Fantasy VI (Old Ver.)",
-    category: "Miscellaneous",
-    date: "May 21, 2023",
-    image: "assets/mods/18-1684653834-439638615.png",
-    desc: "Proportional, crisp scaled-down font choices replacing oversized mobile lettering, restoring proper dialogue density and clean menu aesthetics.",
-    badge: "Nexus Mods",
-    endorsements: "18",
-    downloads: "426/509"
-  },
-  {
-    id: 17,
-    title: "Grass or Green FIx FFVI Old ver",
-    url: "https://www.nexusmods.com/finalfantasy6/mods/17",
-    game: "Final Fantasy VI (Old Ver.)",
-    category: "Visuals",
-    date: "May 06, 2023",
-    image: "assets/mods/17-1710759560-1918595346.png",
-    desc: "Corrects the infamous radioactive neon-green grass and oversaturated overworld field palettes, restoring natural earthen tones true to the SNES original.",
-    badge: "Nexus Mods",
-    endorsements: "22",
-    downloads: "459/766"
-  },
-  {
-    id: 14,
-    title: "Opera Omnia Style Portraits",
-    url: "https://www.nexusmods.com/finalfantasy6/mods/14",
-    game: "Final Fantasy VI (Old Ver.)",
-    category: "User Interface",
-    date: "Oct 28, 2022",
-    image: "assets/mods/14-1701435488-1857475830.png",
-    desc: "Complete character portrait overhaul inspired by Dissidia Final Fantasy Opera Omnia (DFFOO). 2 presets (A World Reborn & Remastered) with custom-curated chibi portraits for characters lacking official art.",
-    badge: "Nexus Mods",
-    endorsements: "25",
-    downloads: "541/887"
-  }
-];
-
-/**
- * ApocalypseMods / FF6Mods — Native Web Component (<apocalypse-mods>, <ff6-mods>)
- */
-class ApocalypseMods extends HTMLElement {
-  connectedCallback() {
-    const hideHeader = this.hasAttribute('no-header');
-    const title = this.getAttribute('title') || 'Apocalypse Library — FFVI Old Ver. (10 Mods)';
-    const eyebrow = this.getAttribute('eyebrow') || 'The Sane Library of Mods';
-    const desc = this.getAttribute('desc') || 'Browse and download all 10 curated modules of the Apocalypse Library for Final Fantasy VI Old Version on PC.';
-
-    const headerHtml = hideHeader ? '' : `
-      <div class="section-header" style="margin-bottom: 1.5rem; text-align: left;">
-        <span class="section-eyebrow">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-          </svg>
-          ${eyebrow}
-        </span>
-        <h2 class="section-title" style="font-size: 1.75rem; margin-top: 0.25rem;">${title}</h2>
-        <p class="section-desc">${desc}</p>
-      </div>
-    `;
-
-    const cardsHtml = FF6_MODS_DATA.map(mod => {
-      return `
-      <article class="mod-tile-card" data-category="ffvi" data-mod-id="${mod.id}" itemscope itemtype="https://schema.org/SoftwareApplication">
-        <meta itemprop="applicationCategory" content="GameApplication">
-        <meta itemprop="operatingSystem" content="Windows">
-        <a href="${mod.url}" target="_blank" rel="noopener noreferrer" class="mod-tile-thumb" aria-label="View ${mod.title}">
-          <img src="${mod.image || 'assets/thumb-placeholder.svg'}" alt="${mod.title}" itemprop="image" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/thumb-placeholder.svg'">
-          <div class="mod-tile-overlay-tags">
-            <span class="tag tag-purple">${mod.category}</span>
-            <span class="tag tag-emerald">${ICONS.star} ${mod.endorsements} | ${ICONS.download} ${mod.downloads}</span>
-          </div>
-        </a>
-        <div class="mod-tile-body">
-          <div class="blog-meta-row" style="margin-bottom: 0.45rem;">
-            <span>${ICONS.calendar} ${mod.date}</span>
-          </div>
-          <div class="mod-tile-game">${mod.game}</div>
-          <h3 class="mod-tile-title"><a href="${mod.url}" target="_blank" rel="noopener noreferrer" itemprop="url"><span itemprop="name">${mod.title}</span></a></h3>
-          <p class="mod-tile-desc" itemprop="description">${mod.desc}</p>
-          <div class="mod-tile-footer">
-            <a href="${mod.url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-              <span>View &amp; Download</span>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
-            </a>
-          </div>
-        </div>
-      </article>`;
-    }).join('\n');
-
-    this.innerHTML = `
-      <div class="apocalypse-mods-component" style="margin-top: 1.5rem;">
-        ${headerHtml}
-        <div class="mods-grid-catalog">
-          ${cardsHtml}
-        </div>
-      </div>
-    `;
-  }
-}
-
-customElements.define('apocalypse-mods', ApocalypseMods);
-if (!customElements.get('ff6-mods')) {
-  customElements.define('ff6-mods', class extends ApocalypseMods {});
 }
 
 /**
@@ -3320,9 +3113,6 @@ class ModsCatalog extends HTMLElement {
 }
 
 customElements.define('mods-catalog', ModsCatalog);
-if (!customElements.get('all-mods')) {
-  customElements.define('all-mods', class extends ModsCatalog {});
-}
 
 /**
  * BackToTop Component (<back-to-top>)
@@ -4324,7 +4114,6 @@ if (typeof document !== 'undefined') {
 
     currentNav.querySelectorAll('#vaultNavLinks a.nav-link').forEach((a) => {
       const href = (a.getAttribute('href') || '').toLowerCase();
-      a.classList.toggle('active', Boolean(activeHref) && href === activeHref);
       const isCurrent = Boolean(activeHref) && href === activeHref;
       a.classList.toggle('active', isCurrent);
       if (isCurrent) {
@@ -4334,7 +4123,7 @@ if (typeof document !== 'undefined') {
       }
     });
 
-    // Close mobile menu & search overlay if open
+    // Close mobile menu & search dialog if open
     const navLinks = currentNav.querySelector('#vaultNavLinks');
     const menuBtn = currentNav.querySelector('#vaultMobileNavToggle');
     if (navLinks) navLinks.classList.remove('mobile-open', 'open');
@@ -4343,10 +4132,9 @@ if (typeof document !== 'undefined') {
       menuBtn.setAttribute('aria-expanded', 'false');
     }
 
-    const searchOverlay = document.getElementById('vaultSearchOverlay');
-    if (searchOverlay && searchOverlay.classList.contains('open')) {
-      searchOverlay.classList.remove('open');
-      searchOverlay.setAttribute('aria-hidden', 'true');
+    const searchDialog = document.getElementById('vaultSearchDialog');
+    if (searchDialog && searchDialog.open) {
+      searchDialog.close();
     }
   }
 

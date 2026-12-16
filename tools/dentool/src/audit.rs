@@ -273,11 +273,12 @@ pub fn run(root: &PathBuf, args: AuditArgs) -> Result<(), u8> {
 
         // 6. .card-top-bar .card-top-tags clutter
         if fname != "guestbook.html" {
-            if let Some(caps) = card_top_re.captures(&raw) {
+            for caps in card_top_re.captures_iter(&raw) {
                 if caps[1].contains("<span") {
                     issues.push(format!(
                         r#"{fname}: Contains <span class="tag"> clutter inside .card-top-bar .card-top-tags"#
                     ));
+                    break;
                 }
             }
         }
@@ -306,7 +307,9 @@ pub fn run(root: &PathBuf, args: AuditArgs) -> Result<(), u8> {
         }
 
         if raw != orig {
-            let _ = fs::write(p, raw.as_bytes());
+            if let Err(e) = fs::write(p, raw.as_bytes()) {
+                issues.push(format!("{fname}: Failed to write file: {e}"));
+            }
         }
     }
 
@@ -346,7 +349,9 @@ pub fn run(root: &PathBuf, args: AuditArgs) -> Result<(), u8> {
         }
 
         if jraw != jorig {
-            let _ = fs::write(&jp, jraw.as_bytes());
+            if let Err(e) = fs::write(&jp, jraw.as_bytes()) {
+                issues.push(format!("{js_rel}: Failed to write file: {e}"));
+            }
         }
     }
 
@@ -367,4 +372,19 @@ pub fn run(root: &PathBuf, args: AuditArgs) -> Result<(), u8> {
         html_files.len()
     );
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn microdata_injection_adds_missing_attributes_and_is_idempotent() {
+        let html = r#"<main class="page"><h1 class="hero-title">Kyaro</h1><article class="project-card"><h2 class="project-title">Mod</h2></article></main>"#;
+        let once = inject_html_microdata("project-kyaro.html", html);
+        assert!(once.contains(r#"itemscope itemtype="https://schema.org/SoftwareApplication""#));
+        assert!(once.contains(r#"<h1 class="hero-title" itemprop="name">"#));
+        assert!(once.contains(r#"<h2 class="project-title" itemprop="name">"#));
+        assert_eq!(inject_html_microdata("project-kyaro.html", &once), once);
+    }
 }

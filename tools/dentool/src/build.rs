@@ -45,7 +45,7 @@ fn compute_next_version(root: &Path, explicit: Option<&str>) -> String {
     today
 }
 
-fn update_html_cache_versions(html_files: &[PathBuf], version_str: &str) -> usize {
+fn update_html_cache_versions(html_files: &[PathBuf], version_str: &str) -> Result<usize, String> {
     let mut updated = 0;
     let css_pat = Regex::new(r"(obsidian\.min\.css\?v=)[0-9A-Za-z._-]+").unwrap();
     let js_pat = Regex::new(r"(components\.min\.js\?v=)[0-9A-Za-z._-]+").unwrap();
@@ -63,17 +63,23 @@ fn update_html_cache_versions(html_files: &[PathBuf], version_str: &str) -> usiz
         let step2 = js_pat.replace_all(&step1, format!("${{1}}{version_str}"));
         let new_text = blog_pat.replace_all(&step2, format!("${{1}}?v={version_str}"));
         if new_text != orig {
-            if fs::write(p, new_text.as_bytes()).is_ok() {
-                updated += 1;
-            }
+            fs::write(p, new_text.as_bytes())
+                .map_err(|e| format!("Failed to write {}: {e}", p.display()))?;
+            updated += 1;
         }
     }
-    updated
+    Ok(updated)
 }
 
-fn sync_service_worker(root: &Path, html_files: &[PathBuf], bump_sw: bool) -> Option<String> {
+fn sync_service_worker(
+    root: &Path,
+    html_files: &[PathBuf],
+    bump_sw: bool,
+) -> Result<Option<String>, String> {
     let sw_path = root.join("sw.js");
-    let orig = fs::read_to_string(&sw_path).ok()?;
+    let Ok(orig) = fs::read_to_string(&sw_path) else {
+        return Ok(None);
+    };
     let mut new_text = orig.clone();
 
     for p in html_files {
@@ -105,15 +111,16 @@ fn sync_service_worker(root: &Path, html_files: &[PathBuf], bump_sw: bool) -> Op
     }
 
     if new_text != orig {
-        let _ = fs::write(&sw_path, new_text.as_bytes());
+        fs::write(&sw_path, new_text.as_bytes())
+            .map_err(|e| format!("Failed to write {}: {e}", sw_path.display()))?;
     }
-    current_cache
+    Ok(current_cache)
 }
 
-fn sync_sitemap(root: &Path, html_files: &[PathBuf]) -> usize {
+fn sync_sitemap(root: &Path, html_files: &[PathBuf]) -> Result<usize, String> {
     let sitemap_path = root.join("sitemap.xml");
     let Ok(orig) = fs::read_to_string(&sitemap_path) else {
-        return 0;
+        return Ok(0);
     };
     let mut new_text = orig.clone();
     let today_iso = Local::now().format("%Y-%m-%d").to_string();
@@ -135,18 +142,28 @@ fn sync_sitemap(root: &Path, html_files: &[PathBuf]) -> usize {
     }
 
     if new_text != orig {
-        let _ = fs::write(&sitemap_path, new_text.as_bytes());
+        fs::write(&sitemap_path, new_text.as_bytes())
+            .map_err(|e| format!("Failed to write {}: {e}", sitemap_path.display()))?;
     }
-    added
+    Ok(added)
 }
 
 pub fn run(root: &PathBuf, args: BuildArgs) -> Result<(), u8> {
     let html_files = get_active_html_files(root);
     let version_str = compute_next_version(root, args.version.as_deref());
 
-    let updated_html = update_html_cache_versions(&html_files, &version_str);
-    let sw_cache = sync_service_worker(root, &html_files, args.bump_sw);
-    let added_sitemap = sync_sitemap(root, &html_files);
+    let updated_html = update_html_cache_versions(&html_files, &version_str).map_err(|e| {
+        eprintln!("[dentool build] Error: {e}");
+        1u8
+    })?;
+    let sw_cache = sync_service_worker(root, &html_files, args.bump_sw).map_err(|e| {
+        eprintln!("[dentool build] Error: {e}");
+        1u8
+    })?;
+    let added_sitemap = sync_sitemap(root, &html_files).map_err(|e| {
+        eprintln!("[dentool build] Error: {e}");
+        1u8
+    })?;
 
     println!(
         "[dentool build] Cache query string: ?v={version_str} ({updated_html} HTML files updated)"
@@ -175,4 +192,26 @@ pub fn run(root: &PathBuf, args: BuildArgs) -> Result<(), u8> {
     }
 
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn compute_next_version_increments_same_day_suffix() {
+        let dir = std::env::temp_dir().join("dentool_test_build_ver");
+        let _ = fs::create_dir_all(&dir);
+        let today = Local::now().format("%Y%m%d").to_string();
+        let idx = dir.join("index.html");
+
+        fs::write(&idx, format!(r#"<link href="assets/obsidian.min.css?v={today}">"#)).unwrap();
+        assert_eq!(compute_next_version(&dir, None), format!("{today}-2"));
+
+        fs::write(&idx, format!(r#"<link href="assets/obsidian.min.css?v={today}-4">"#)).unwrap();
+        assert_eq!(compute_next_version(&dir, None), format!("{today}-5"));
+        assert_eq!(compute_next_version(&dir, Some("custom-1")), "custom-1");
+
+        let _ = fs::remove_dir_all(&dir);
+    }
 }

@@ -102,7 +102,7 @@ fn update_html_references(
     height: u32,
     replace_src: Option<&str>,
     update_og: bool,
-) {
+) -> Result<(), String> {
     let rel_clean = rel_output.replace('\\', "/");
     let rel_clean = rel_clean.trim_start_matches("./");
     let replace_clean = replace_src.map(|s| s.replace('\\', "/"));
@@ -177,10 +177,12 @@ fn update_html_references(
         }
 
         if text != orig {
-            let _ = fs::write(&p, text.as_bytes());
+            fs::write(&p, text.as_bytes())
+                .map_err(|e| format!("Failed to write {}: {e}", p.display()))?;
             println!("[dentool asset] Updated {fname} -> {rel_clean} ({width}x{height})");
         }
     }
+    Ok(())
 }
 
 pub fn run(root: &PathBuf, args: AssetArgs) -> Result<(), u8> {
@@ -226,7 +228,7 @@ pub fn run(root: &PathBuf, args: AssetArgs) -> Result<(), u8> {
     );
 
     if !args.html.is_empty() {
-        update_html_references(
+        if let Err(e) = update_html_references(
             root,
             &args.html,
             &rel_out,
@@ -234,8 +236,45 @@ pub fn run(root: &PathBuf, args: AssetArgs) -> Result<(), u8> {
             h,
             args.replace_src.as_deref(),
             args.update_og,
-        );
+        ) {
+            eprintln!("[dentool asset] Error: {e}");
+            return Err(1);
+        }
     }
 
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn update_html_references_syncs_dimensions_and_og_tags() {
+        let dir = std::env::temp_dir().join("dentool_test_asset_refs");
+        let _ = fs::create_dir_all(&dir);
+        let page = dir.join("sample.html");
+        fs::write(
+            &page,
+            r#"<meta property="og:image" content="https://denoffao.me/old.png"><img src="old.png" width="100" height="50">"#,
+        )
+        .unwrap();
+
+        update_html_references(
+            &dir,
+            &["sample.html".to_string()],
+            "assets/new.webp",
+            1200,
+            630,
+            Some("old.png"),
+            true,
+        )
+        .unwrap();
+
+        let updated = fs::read_to_string(&page).unwrap();
+        assert!(updated.contains(r#"https://denoffao.me/assets/new.webp"#));
+        assert!(updated.contains(r#"src="assets/new.webp" width="1200" height="630""#));
+
+        let _ = fs::remove_dir_all(&dir);
+    }
 }

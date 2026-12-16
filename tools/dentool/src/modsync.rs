@@ -331,3 +331,29 @@ pub fn run(root: &PathBuf, args: ModsyncArgs) -> Result<(), u8> {
 
     Ok(())
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn parse_nexus_html_handles_modern_mod_tiles() {
+        let dir = std::env::temp_dir().join("dentool_test_modsync");
+        let _ = fs::create_dir_all(&dir);
+        let html_path = dir.join("nexus.html");
+        fs::write(
+            &html_path,
+            r#"<div data-e2eid="mod-tile"><a href="https://www.nexusmods.com/suikoden1and2hdremaster/mods/17" data-e2eid="mod-tile-title">Open Paths &amp; Fixes</a><img src="thumbs/17.png"><div data-e2eid="mod-tile-updated"><time datetime="2026-12-14">Dec 14</time></div><span data-e2eid="mod-tile-endorsements">42</span><span data-e2eid="mod-tile-downloads">1.2k</span></div>"#,
+        )
+        .unwrap();
+
+        let entries = parse_nexus_html(&html_path);
+        assert_eq!(entries.len(), 1);
+        assert_eq!(entries[0].id, "17");
+        assert_eq!(entries[0].title, "Open Paths & Fixes");
+        assert_eq!(entries[0].updated, "2026-12-14");
+        assert_eq!(entries[0].img_name, "17.png");
+
+        let _ = fs::remove_dir_all(&dir);
+    }
+}
