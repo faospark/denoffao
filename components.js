@@ -3340,6 +3340,9 @@ if (typeof document !== 'undefined') {
 (function() {
   if (typeof window === 'undefined') return;
 
+  let lightboxGallery = [];
+  let lightboxIndex = -1;
+
   function ensureLightboxModal() {
     let modal = document.getElementById('lightboxModal') || document.getElementById('imageModal');
     if (!modal) {
@@ -3348,10 +3351,25 @@ if (typeof document !== 'undefined') {
       modal.className = 'lightbox-modal';
       modal.innerHTML = `
         <button type="button" class="lightbox-close" aria-label="Close image preview">&times;</button>
+        <button type="button" class="lightbox-nav lightbox-prev" aria-label="Previous image">&#8249;</button>
         <img id="lightboxImg" src="" alt="Enlarged Preview">
+        <button type="button" class="lightbox-nav lightbox-next" aria-label="Next image">&#8250;</button>
         <p id="lightboxCaption" class="lightbox-caption"></p>
       `;
       document.body.appendChild(modal);
+    } else if (!modal.querySelector('.lightbox-prev')) {
+      const prevBtn = document.createElement('button');
+      prevBtn.type = 'button';
+      prevBtn.className = 'lightbox-nav lightbox-prev';
+      prevBtn.setAttribute('aria-label', 'Previous image');
+      prevBtn.innerHTML = '&#8249;';
+      const nextBtn = document.createElement('button');
+      nextBtn.type = 'button';
+      nextBtn.className = 'lightbox-nav lightbox-next';
+      nextBtn.setAttribute('aria-label', 'Next image');
+      nextBtn.innerHTML = '&#8250;';
+      modal.appendChild(prevBtn);
+      modal.appendChild(nextBtn);
     }
     return modal;
   }
@@ -3361,20 +3379,87 @@ if (typeof document !== 'undefined') {
     const img = modal.querySelector('img') || document.getElementById('lightboxImg') || document.getElementById('modalImage');
     const caption = modal.querySelector('.lightbox-caption, .image-modal-caption') || document.getElementById('lightboxCaption') || document.getElementById('modalCaption');
     const closeBtn = modal.querySelector('.lightbox-close, .image-modal-close');
-    return { modal, img, caption, closeBtn };
+    const prevBtn = modal.querySelector('.lightbox-prev');
+    const nextBtn = modal.querySelector('.lightbox-next');
+    return { modal, img, caption, closeBtn, prevBtn, nextBtn };
   }
 
-  function openLightbox(src, captionText) {
-    if (!src) return;
-    const { modal, img, caption } = getLightboxElements();
+  function isLightboxOpen() {
+    const modal = document.getElementById('lightboxModal') || document.getElementById('imageModal');
+    if (!modal) return false;
+    return (modal.tagName === 'DIALOG' && modal.open) || modal.classList.contains('active');
+  }
+
+  function parseLightboxOnclick(el) {
+    const attr = el.getAttribute('onclick') || '';
+    const m = attr.match(/open(?:Lightbox|Modal)\(\s*(['"])((?:\\.|(?!\1).)*)\1(?:\s*,\s*(['"])((?:\\.|(?!\3).)*)\3)?/);
+    if (!m) return null;
+    const src = m[2].replace(/\\'/g, "'").replace(/\\"/g, '"');
+    const caption = m[4] ? m[4].replace(/\\'/g, "'").replace(/\\"/g, '"') : '';
+    const innerImg = el.tagName === 'IMG' ? el : el.querySelector('img');
+    const pixelated =
+      el.hasAttribute('data-pixelated') ||
+      (innerImg && (innerImg.hasAttribute('data-pixelated') || (innerImg.style && innerImg.style.imageRendering === 'pixelated'))) ||
+      src.indexOf('bath-atlases/') !== -1;
+    return { src, caption, pixelated };
+  }
+
+  function collectLightboxGallery(currentSrc) {
+    const triggers = Array.from(document.querySelectorAll('[onclick*="openLightbox"], [onclick*="openModal"]'))
+      .filter((el) => el.offsetParent !== null);
+    const items = [];
+    let matchedIdx = -1;
+    triggers.forEach((el) => {
+      const parsed = parseLightboxOnclick(el);
+      if (!parsed || !parsed.src) return;
+      if (parsed.src === currentSrc && matchedIdx === -1) {
+        matchedIdx = items.length;
+      }
+      items.push(parsed);
+    });
+    return { items, index: matchedIdx };
+  }
+
+  function renderLightboxSlide(src, captionText, pixelated) {
+    const { img, caption, prevBtn, nextBtn } = getLightboxElements();
     if (img) {
       img.src = src;
       img.alt = captionText || 'Preview';
+      const usePixelated = Boolean(pixelated) || src.indexOf('bath-atlases/') !== -1;
+      img.classList.toggle('lightbox-pixelated', usePixelated);
     }
+    const hasGallery = lightboxGallery.length > 1 && lightboxIndex >= 0;
+    if (prevBtn) prevBtn.style.display = hasGallery ? '' : 'none';
+    if (nextBtn) nextBtn.style.display = hasGallery ? '' : 'none';
     if (caption) {
-      caption.textContent = captionText || '';
-      caption.style.display = captionText ? '' : 'none';
+      const counter = hasGallery ? ` (${lightboxIndex + 1} / ${lightboxGallery.length})` : '';
+      const text = (captionText || '') + counter;
+      caption.textContent = text;
+      caption.style.display = text ? '' : 'none';
     }
+  }
+
+  function stepLightbox(delta) {
+    if (!lightboxGallery.length || lightboxIndex < 0) return;
+    lightboxIndex = (lightboxIndex + delta + lightboxGallery.length) % lightboxGallery.length;
+    const item = lightboxGallery[lightboxIndex];
+    renderLightboxSlide(item.src, item.caption, item.pixelated);
+  }
+
+  function openLightbox(src, captionText, options) {
+    if (!src) return;
+    const { modal } = getLightboxElements();
+    const collected = collectLightboxGallery(src);
+    if (collected.items.length > 1 && collected.index >= 0) {
+      lightboxGallery = collected.items;
+      lightboxIndex = collected.index;
+    } else {
+      lightboxGallery = [];
+      lightboxIndex = -1;
+    }
+    const currentItem = lightboxIndex >= 0 ? lightboxGallery[lightboxIndex] : null;
+    const pixelated = (options && options.pixelated) || (currentItem && currentItem.pixelated) || src.indexOf('bath-atlases/') !== -1;
+    renderLightboxSlide(src, captionText, pixelated);
     if (modal.tagName === 'DIALOG' && typeof modal.showModal === 'function') {
       if (!modal.open) modal.showModal();
     } else {
@@ -3414,7 +3499,7 @@ if (typeof document !== 'undefined') {
     modal.addEventListener('click', (e) => {
       const img = modal.querySelector('img') || document.getElementById('lightboxImg') || document.getElementById('modalImage');
       const caption = modal.querySelector('.lightbox-caption, .image-modal-caption') || document.getElementById('lightboxCaption') || document.getElementById('modalCaption');
-      if (e.target === img || e.target === caption) return;
+      if (e.target === img || e.target === caption || (e.target && e.target.closest && e.target.closest('.lightbox-nav'))) return;
       closeLightboxDirect();
     });
 
@@ -3423,6 +3508,22 @@ if (typeof document !== 'undefined') {
       closeBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         closeLightboxDirect();
+      });
+    }
+
+    const prevBtn = modal.querySelector('.lightbox-prev');
+    if (prevBtn) {
+      prevBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        stepLightbox(-1);
+      });
+    }
+
+    const nextBtn = modal.querySelector('.lightbox-next');
+    if (nextBtn) {
+      nextBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        stepLightbox(1);
       });
     }
 
@@ -3469,13 +3570,20 @@ if (typeof document !== 'undefined') {
     });
   }
 
-  // Global Escape key support
+  // Global Escape & Arrow key support for lightbox
   document.addEventListener('keydown', (e) => {
+    if (!isLightboxOpen()) return;
     if (e.key === 'Escape') {
       const modal = document.getElementById('lightboxModal') || document.getElementById('imageModal');
       if (modal && modal.classList.contains('active')) {
         closeLightboxDirect();
       }
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      stepLightbox(-1);
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      stepLightbox(1);
     }
   });
 
