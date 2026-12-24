@@ -173,7 +173,7 @@
             </a>
             <a href="#changelog" class="jump-box-link">
               <span class="jump-box-dot"></span>
-              <span class="jump-box-label">Changelog &amp; Patch Notes <span class="jump-box-sub">Version 2026-11-27</span></span>
+              <span class="jump-box-label">Changelog &amp; Patch Notes <span class="jump-box-sub">Version 2026-12-24</span></span>
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="jump-box-arrow"><polyline points="9 18 15 12 9 6"></polyline></svg>
             </a>
             <a href="#features-list" class="jump-box-link">
@@ -236,96 +236,172 @@
               Log file output location: <code>{gameroot}\PKCore\Logs\ChangeLog.txt</code>
             </p>
           </div>
-          <span class="tag tag-emerald">Version: 2026-11-27</span>
+          <span class="tag tag-emerald">Version: 2026-12-24</span>
         </div>
 
-        <pre class="changelog-prebox"><code><span class="hl-gold">=========================================================================================================</span>
+        <pre class="changelog-prebox"><code><span class="hl-gold">======================================================================================================</span>
 - Change log file location : {gameroot}\PKCore\Logs\ChangeLog.txt
 <span class="hl-gold">++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
-<span class="hl-cyan">Patch Notes - Version: 2026-11-27 (2026-10-14 to 2026-11-27)</span>
+<span class="hl-cyan">Patch Notes - Version: 2026-12-24 (2026-11-25 to 2026-12-24)</span>
 <span class="hl-gold">++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
 * <span style="color: #f87171; font-weight: bold;">MAKE SURE to delete existing PKCore Folder for this update before you install the new one.</span>
-  Stand-alone PKBattlePatch, PKButtonPrompts, and PKReplayPlus DLLs have been consolidated directly
-  into PKCore.dll (PKCore automatically skips duplicate legacy standalone DLLs if detected).
-* This update introduces the Save General Kiba 108-Stars story expansion &amp; L'Renouille War Unit,
-  Bright Shield Rune enhancements, the Live Cook-Off Score Helper &amp; infinite circuit loop, Clive
-  &amp; Final Boss Gauntlet replay loops, Battle Camera Zoom, Enemy HP/Level display, Memory
-  Auto-Battle, Smart After-Battle Auto-Healing, and persistent Save Slot Portrait disk caching.
+  There are new configuration options and internal patch updates.
+* This is a Major Update with new features and fixes. Please read the release notes carefully.
 
-----------------------
-: Release Highlights :
-----------------------
-- <span class="hl-cyan">[Save General Kiba &amp; L'Renouille War Unit (Suikoden II)]</span> Added EnableSaveKiba under
-  [05 Game : Suikoden 2] (enabled by default). When all 108 Stars of Destiny are recruited (Forgiver
-  Sign unlocked), Kiba survives the Mercenary Fortress trap (vb10) alongside Leon Silverberg's
-  reinforcements:
-    * <strong>Dunan Castle HQ Restoration</strong>: Restores Kiba to the War Council Room (vk07), Castle Hall
-      strategy cutscene (vk06), and Klaus's study (vk13), with custom post-Rockaxe dialogue and an
-      updated epilogue card ("Dedicated his life to guarding the borders of the Dunan Republic.").
-    * <strong>War Battle 16 Deployment</strong>: Deploys Kiba as a standalone general unit (+2 ATK / +1 DEF infantry
-      cavalry with Charge) during The Conquest of L'Renouille, complete with custom war room entry
-      dialogue and Apple's War Formation Menu (Arrange Units) sync.
+---------------------------
+: Release Highlights      :
+---------------------------
+- <span class="hl-cyan">[Native New Game+ (S1 &amp; S2)]</span> When a cleared save exists, a "NEW GAME+" option appears above NEW
+  GAME on the Title Screen and lets you pick which cleared save to import from. Story flags and
+  recruitments always reset cleanly.
+    * <strong>Suikoden I (NEW)</strong>: Imports Potch, Rock's storage (including appraisal status), levels, EXP,
+      HP/MP, stats, weapon levels/runes, equipped runes, and gear. Strips Soul Eater so Gregminster
+      plays normally.
+    * <strong>Suikoden II (Expanded)</strong>: Imports Potch, warehouse items, character progression, weapons/runes,
+      kill counts, unlocked cooking recipes, and Suggestion Box progress (timers and unread state
+      start fresh). Strips Bright Shield and Black Sword (fixed Rune ID 10 -&gt; 14).
+    * <strong>Title Screen Recovery Fix</strong>: Cancelling out of the NG+ save-slot picker reliably restores the
+      menu and focuses NEW GAME+.
+- <span class="hl-cyan">[Change Settings Live, In-Game]</span> 35+ PKCore options in 9 languages now live inside the game's own
+  Settings menu and apply instantly with no restart required, including Sprite Mode (Smooth / Pixel)
+  and game-exclusive toggles for Suikoden I and Suikoden II.
+    * <strong>Title Screen Settings 2</strong>: Exposes live New Game+ and Sprite Mode toggles on the Title Screen.
+- <span class="hl-cyan">[Live Town Minimaps (Restored Cut Feature, S1 &amp; S2)]</span> Revives Konami's unfinished circular corner
+  minimap for town exploration without touching the regular world map. Fixed free-roam flicker in
+  S2 towns with ambient looping animations.
+- <span class="hl-cyan">[Restored Unused Developer Debug Content (S1 &amp; S2)]</span>
+    * <strong>Suikoden I War Debug Boot Menu</strong> (EnableS1WarDebugBootMenu, off by default): Press F9 to toggle
+      the 9-battle launcher with English titles and a live HD / Classic switch. Exits cleanly back
+      to the Title screen instead of soft-locking.
+    * <strong>Suikoden II Kyaro Town Debug Runes</strong> (EnableKyaroDebugRunes, off by default): Opt-in joke patch
+      restoring Overlay_A12_Debug granting Bright Shield &amp; Black Sword orbs.
+- <span class="hl-cyan">[Expanded Suikoden I Event Viewer (+8 Scenes)]</span> Added 8 chronological story scenes:
+    * Mathiu Joins the Liberation Army
+    * Gremio's Sacrifice at Soniere Prison
+    * Tir's Final Duel with His Father
+    * Ted's Sacrifice at Seek Valley
+    * Futch's Journey to the Floating Garden
+    * Sanchez's Betrayal at Shasarazade
+    * Gremio's Revival (108 Stars)
+    * Joshua Helping Leknaat at the Final Battle
+- <span class="hl-cyan">[Additional Event Effects (S1)]</span> Added new visual effects to the field cutscene with Leknaat and
+  Joshua, and continuous music during the Night Before the Final Battle montage scenes (both in
+  normal gameplay and the Event Viewer).
+- <span class="hl-cyan">[Apple Party Switching (S1)]</span> Apple in Toran Castle HQ can now open the party-switching menu after
+  her normal dialogue (in addition to Mathiu and Sanchez), safely guarded around story cutscenes.
+- <span class="hl-cyan">[Enhanced Save Window]</span> Rebranded from ClassicSaveWindow as new features were added, unifying
+  party portraits and area backdrops under one setting. Includes accurate gold 108/108 star counts,
+  distinct auto-save colors, a circular scrollbar, faster RAM/disk caching, and duplicate portrait
+  cleanup.
+- <span class="hl-cyan">[Auto-Battle &amp; Smart Healing Expanded to S1]</span> Memory Auto-Battle and Smart After-Battle Healing
+  now work in Suikoden I (Antitoxin, Medicine, Mega Medicine from personal inventories) as well as
+  Suikoden II.
+    * <strong>S2 Fixes</strong>: Self-targeted runes/spells stay aimed at the caster, direct-ID spells fall back to
+      Attack when Level 4 MP is empty, and KO'd allies revive to 1 HP without consuming Sacrificial
+      Jizos.
 
-- <span class="hl-cyan">[Bright Shield Rune Enhancement (Suikoden II)]</span> Added EnhanceBrightShieldRune under
-  [05 Game : Suikoden 2] (enabled by default) upgrading Riou's signature rune across its first 3 tiers:
-    * <strong>Great Blessing (Lv1)</strong>: Also applies Clay Guardian (1.5x DEF buff) to all healed allies.
-    * <strong>Shining Light (Lv2)</strong>: Adds 2x current recruit count directly to computed magic damage.
-    * <strong>Battle Oath (Lv3)</strong>: Adds an independent 50% roll per ally to apply Awakened (3 turns) alongside
-      vanilla's 50% Anger roll.
+------------------------------------------------------------------------
+: Suikoden II Side Quests, Story &amp; Minigames ([05 Game : Suikoden 2])  :
+------------------------------------------------------------------------
+- <span class="hl-cyan">[Squirrel Squad Ending Cards]</span> Localized 9-language epilogue cards right after Mukumuku for
+  recruited bonus squirrels (Makumaku, Mikumiku, Mekumeku, Mokumoku) with no Star badge.
+- <span class="hl-cyan">[Save General Kiba Follow-Up Polish]</span> Adds a golden "Sign of Forgiveness" glow at Mercenary
+  Fortress Ruins, more reliable HQ returns, earlier survival dialogue timing, and new 9-language
+  pre-final-battle and epilogue lines.
+- <span class="hl-cyan">[Independent Castle Bathhouse Upgrade]</span> Unlocks Bathhouse remodel tiers (32 / 63 / 101 recruits)
+  independently of Castle HQ level by counting all recruits including non-Stars (IDs 1..125).
+- <span class="hl-cyan">[Rope Climbing Minigame]</span>
+    * Hold R1 to always roll 6 on player turns only.
+    * 1st Place Winner Takes All awards 1st, 2nd, and 3rd league prizes in sequence.
+- <span class="hl-cyan">[Hai Yo's Kitchen All Seasonings]</span> Makes all 5 seasonings available while cooking without
+  consuming items or modifying save data.
+- <span class="hl-cyan">[Cook-Off Suite Polish &amp; Fixes]</span>
+    * New Menu Board cooldown mode ("Today's Special" starts the next match on demand).
+    * Marks all 18 special gamble dishes with "!" in the recipe menu.
+    * Off-course score predictions now match the game's true expected points.
+    * Kept the bottom course summary window clean vanilla.
+    * Fixed Tetsu's bathhouse being deactivated after defeating Jinkai, with automatic save repair.
 
-- <span class="hl-cyan">[Cook-Off Live Score Helper, Infinite Loop &amp; Cooldown Control (Suikoden II)]</span>
-    * <strong>Live Cook-Off Score Helper</strong> (ShowCookOffScoreHelper): Displays a live judge rating card (/20)
-      with color-coded reaction badges while browsing Appetizer, Main Dish, and Dessert menus, plus
-      top-5 optimal menu recommendations across all 240 dishes x 12 tastes (marking gamble dishes
-      with '!'). Fixed two dish score mismatches (Sunomono and Flaming Sea) against the game's
-      built-in table and updated judge taste detection to read directly from active judge data first.
-    * <strong>Infinite Cook-Off Match Loop &amp; Tetsu Fix</strong> (LoopCookOffMatches): Loops the full 12-chef circuit
-      indefinitely after defeating Jinkai, self-heals stuck progression flags, and fixes the vanilla
-      bug where Tetsu's Toasty achievement cleared Hai Yo's restaurant check flag.
-    * <strong>Cooldown Reduction &amp; Menu Board Trigger</strong> (ReduceCookOffCooldown): Configurable as Off, Instant,
-      or MenuBoard (default — examine the "Today's Special" menu board in Hai Yo's restaurant to
-      prime the next challenger on demand).
+---------------------------------------------
+: Battle &amp; Combat ([06 Battle &amp; Combat])    :
+---------------------------------------------
+- <span class="hl-cyan">[Alert Rune Enhancement &amp; Purple Dual Aura (S2)]</span> Works like the Fury Rune, granting Awakened on
+  Turn 1 all battle. Equipping Fury + Alert keeps Berserk and Awakened active together with a
+  purple pulsing battle aura (EnhanceAlertRune).
+- <span class="hl-cyan">[Bright Shield Rune Upgrades (S2)]</span> Rank A affinity (+40% damage/healing), stacked Battle Oath
+  buffs, and updated in-game Rune/Battle menu descriptions across all 8 languages.
+- <span class="hl-cyan">[Large Encounter Mode (S2)]</span> Fight more 5-6 enemy formations (Increased) or always pull the
+  largest formation available in the current area (Highest). Scripted/boss battles are untouched.
+- <span class="hl-cyan">[Female Combatant Growth Boost (S2)]</span> Improves growth curves for all 23 female combatants
+  (Nanami's POW/HP matching Riou, +1 HP tier, minimum DEF tier 4) with upward-only save correction.
+- <span class="hl-cyan">[Low-Tier Character Stat Growth Rebalance (S2)]</span> Improves HP/stat growth curves for the 10 weakest
+  fighters, fixes the vanilla Lv 80+ growth-type-14 bug, and self-corrects existing saves.
+- <span class="hl-cyan">[Medicine Rune + Dragon Incense Synergy (S2)]</span> Auto-triggers equipped Dragon Incense (party-wide,
+  never consumed), prioritizing Dragon Incense &gt; Mega Medicine &gt; Medicine.
+- <span class="hl-cyan">[Hero True Rune Spell Unlock (S1 &amp; S2)]</span> Optional toggle unlocking all 4 spell slots on Tir's Soul
+  Eater and Riou's Bright Shield Rune in memory without modifying save flags.
+- <span class="hl-cyan">[Command Rune Fixes (S2)]</span> Self-Unbalance Removal now blocks only self-inflicted Unbalance (enemies
+  can still Unbalance you). Fixed multi-language ID matching and Oulan's phantom [3] status icon.
+- <span class="hl-cyan">[Character Range ID Fix (S2)]</span> Fixed overlapping IDs so Nina, Oulan, Lo Wen, and Hoi are no longer
+  affected.
 
-- <span class="hl-cyan">[Clive Quest Replay, Final Boss Gauntlet &amp; Epilogue Restoration (Suikoden II)]</span>
-    * <strong>Clive's Pursuit Quest Replay</strong> (LoopCliveQuest): Resets Clive's quest state upon talking to the
-      Lakewest Shipwright after completing the Muse -> Sajah finale while preserving Elza's items.
-    * <strong>Final Boss Gauntlet Replay</strong> (LoopFinalBossGauntlet): Re-fight the L'Renouille final boss sequence
-      with granular per-boss toggles (Highland Guards, Han Cunningham, Lucia, Seed &amp; Culgan, and the
-      2-Headed Beast Rune).
-    * <strong>Post-Final-Boss Epilogue Leona &amp; Minigames</strong> (EnableLeonaPostFinalBoss,
-      EnableCastleMinigamesPostFinalBoss): Restores full party formation at Leona's Tavern and
-      re-enables castle minigames (Hai Yo Cook-Off, Karen Dance, Chin Chinchirorin, Shilo Dice,
-      Georg Card Tone, Gengen Climbing) during the post-final-boss epilogue state. Restricted
-      Leona's epilogue tavern state so it only activates after defeating the Beast Rune, preventing
-      crashes during earlier story scenes (such as solo Riou before L'Renouille).
-    * <strong>Guardian Deity Repeatable Rewards</strong> (EnableRepeatStatueRewards, AlwaysKeepStatueAssembled): Makes
-      Guardian Deity offerings repeatable and keeps the 3D statue model assembled on the pedestal.
+-----------------------------
+: UI, Display &amp; Performance :
+-----------------------------
+- <span class="hl-cyan">[Stats Menu Unite Attack Info Box (S1 &amp; S2)]</span> Displays Unite attacks beneath the party list,
+  highlights active-party partners, deduplicates variants, and shows "None" when unavailable.
+- <span class="hl-cyan">[Elemental Rune Affinities Panel (S2)]</span> Displays a native-styled Rune Affinities panel below the
+  equipped runes box on the Suikoden II Runes menu showing element icons and rank letters for all
+  8 elements (Fire, Water, Wind, Earth, Lightning, Resurrection, Darkness, Bright Shield)
+  (ShowRuneAffinitiesInMenu, enabled by default).
+- <span class="hl-cyan">[Classic PS1 Default Window Sets (S1 &amp; S2)]</span> Non-destructively restores original PS1 default
+  window frames and colors without modifying save files.
+- <span class="hl-cyan">[Built-In Project Kyaro Colors Preset]</span> Applies Clarity, Curves, and Vibrance natively on every
+  screen without needing ReShade installed (ProjectKyaroColors, off by default).
+- <span class="hl-cyan">[Screenshot &amp; Project Kyaro Colors Hotkeys]</span> Press Numpad - to save a native PNG screenshot to
+  Screenshots/ (capturing the post-processed D3D11 backbuffer when Project Kyaro Colors is active),
+  or Numpad * to toggle Project Kyaro Colors live (EnableScreenshotHotkey, enabled by default).
+- <span class="hl-cyan">[Toast Notification System]</span> Added a lightweight top-right uGUI toast notification overlay for
+  hotkey and status feedback.
+- <span class="hl-cyan">[Procedural CRT Filter Overlay]</span> Adds scanlines, subtle RGB aperture grille, and corner vignette
+  (CRTFilter: Off / Subtle / Classic / Heavy, default Off).
+- <span class="hl-cyan">[Enhanced Save Point Glow]</span> Now supports Enhanced (color-matched pulsing halo aura), Vanilla, and
+  Off.
+- <span class="hl-cyan">[Enhanced Gallery Submenu Headers]</span> Native-styled corner title headers on Gallery submenus.
+- <span class="hl-cyan">[Split Colored Intro &amp; Colored Flashbacks (S2)]</span> Colored Intro uses the native 108-battle flag;
+  Colored Flashbacks removes sepia/monotone filters without breaking freeze-frame effects.
+- <span class="hl-cyan">[World-Only Render Scaling with Native UI]</span> Scales only world cameras while keeping UI, menus, and
+  portraits crisp at native resolution. Fixed flashback overlay cameras hiding dialogs or turning
+  the world black.
+- <span class="hl-cyan">[UI Tips, Manual &amp; Borderless Polish]</span>
+    * UI tips stay visible in the in-game Manual and properly re-activate when allowed again.
+    * Manual Controls page matches your selected Button Prompts preset.
+    * Scaled Down Menu counter-scales the Manual back to full-screen and scales S1 Party Change.
+    * Borderless fullscreen windows snap to monitor bounds so Windows auto-hides taskbars.
 
-- <span class="hl-cyan">[Battle Camera Zoom, Enemy HP/Level, Memory Auto-Battle &amp; Smart Healing]</span>
-    * <strong>Battle Camera Zoom-Out</strong> (EnableBattleCameraZoom): Adjustable combat camera FOV (125% default,
-      50%-300% range) for both Suikoden I &amp; II.
-    * <strong>Enemy Level &amp; HP in Battle</strong> (ShowEnemyHpInBattle, ShowEnemyLevelInBattle): Appends live enemy
-      level and current/max HP directly inside the target selection prompt in Suikoden I &amp; II.
-    * <strong>Memory Auto-Battle (S2)</strong> (EnableMemoryAutoBattle): Remembers and repeats each party member's
-      last manually selected battle action (Attack, Defend, or Rune/Magic with spell charges left).
-    * <strong>Smart After-Battle Healing (S2)</strong> (EnableSmartHealing): Automates post-battle revival, poison
-      treatment, and optimal Party Bag healing item consumption.
-
-- <span class="hl-cyan">[Expanded Command Runes, Range Overrides &amp; Soft Reset Crash Fix (Suikoden II)]</span>
-    * Streamlined reusable command runes into unified toggles (RemoveCommandRuneUseLimit for Trick,
-      Groundhog, and Spider Slay; AlwaysAvailableAngryDragon for Angry Dragon).
-    * Upgraded RemoveCommandRuneSelfUnbalance to be 100% language-independent across all 8
-      self-unbalancing physical runes (Swallow, Fire Breath, Mayfly, White Tiger, Blue Drop, Twin
-      Ring, Gozu, Trick).
-    * Added Freed Y (ID 22) and Chuchara (ID 82) to S2CharacterRangeOverrides (Medium 'M' range).
-    * Fixed vanilla BATTLE_WORK.PreRelease NullReferenceException crash when triggering a Soft Reset
-      mid-battle.
-
-- <span class="hl-cyan">[Save Slot Portrait Disk Caching &amp; Floating Borderless Window Mode]</span>
-    * Added persistent disk thumbnail caching (PKCore/Cache/SavePortraits/) and RAM cache preservation
-      for Save/Load menu party member portraits, eliminating scroll stutter.
-    * Added true Win32 Floating Borderless Window Mode (EnableBorderlessWindow) synced with the
-      in-game Display Settings UI, plus live runtime ShowMouseCursor toggling.</code></pre>
+------------------------------------
+: Modding, Localization &amp; Cleanup  :
+------------------------------------
+- <span class="hl-cyan">[Visual Custom Object Insertion (S1)]</span> Added custom object insertion for Suikoden I
+  (EnableS1CustomObjectInsertion, off by default) and split S1/S2 JSON configs.
+- <span class="hl-cyan">[Custom Objects Day/Night &amp; Submap Support]</span> Added NightTexture and TimeOfDay transitions, submap-
+  specific injection, and reload duplicate guards.
+- <span class="hl-cyan">[Suikoden II HD Magic &amp; Summon Effect Textures Restored]</span> Custom summon and HD magic effect textures
+  work again cleanly on load without the old stutter or crashes.
+- <span class="hl-cyan">[Community Custom Language Packs &amp; Text Dumper]</span> Drop UTF-8 JSON packs (and optional .ttf/.otf
+  fonts) into PKCore/Languages/ with automatic language matching and an in-game Language Pack
+  setting. Includes a one-shot text dumper and updated translator guide.
+- <span class="hl-cyan">[Zero-Overhead Portrait &amp; Dialog JSON Hot-Reload]</span> Editing dialog, speaker, mapping, variant, or
+  alias JSON files in PKCore/Config/ or PKCore/00-Mods/ reloads live in-game without restarting.
+- <span class="hl-cyan">[Multi-Language Custom NPC Portrait System (All 8 Languages)]</span> Language-agnostic text ID
+  normalization, built-in 8-language name aliases, speaker name dictionaries, decoupled @ / #&lt;id&gt;@
+  syntax, S1 expression variants, and path-keyed sprite caching.
+- <span class="hl-cyan">[Event-Driven Modernization &amp; Config Cleanup]</span>
+    * Eliminated 10 per-frame polling loops in favor of native Harmony hooks (fixing a gallery
+      sprite leak).
+    * Streamlined [zz - Diagnostics] from 11 entries down to 4.
+    * Moved EnablePortraitSystem to [03 General] and fixed [Utilty] -&gt; [Utility].
+    * Transferred Rockaxe Castle Dungeon Escape Talisman (vi06) out of PKCore into PKOpenPaths.</code></pre>
       </section>
 
       <hr class="rpg-divider">
@@ -344,60 +420,83 @@
 
         <pre class="changelog-prebox"><code><strong style="color: #38bdf8; font-size: 0.95rem;">Features General</strong>
 - Retexture Framework (PNG, JPG, TGA, and compressed DDS with BC1/BC3/BC7 support)
-- Comprehensive Portraits Framework
+- Comprehensive Portraits Framework (Multi-language 8-language support, name aliases, S1 expression variants, live JSON hot-reload) [Updated]
+- Community Custom Language Packs &amp; Text Dumper (UTF-8 JSON packs + optional .ttf/.otf fonts in PKCore/Languages/) [New]
 - Texture Variant Support
 - YOU can create mods on top of this mod as base
 - Sound Swap Feature
 - SpriteAtlas Loose File Interception Framework
 
-<strong style="color: #34d399; font-size: 0.95rem;">Toggleable Options (Change them via "{gameroot}\BepInEx\config\faospark.pkcore.cfg")</strong>
-- Upscaled Smooth Sprites AKA Project Kyaro Sprites (can be toggled off)
+<strong style="color: #34d399; font-size: 0.95rem;">Toggleable Options (Change them live in-game via Settings, or via "{gameroot}\BepInEx\config\faospark.pkcore.cfg")</strong>
+- In-Game Settings Menu Integration (35+ PKCore options in 9 languages, instant live apply, plus Title Screen Settings 2) [New]
+- Native New Game+ (Suikoden I &amp; II) [New]
+- Live Town Minimaps (Restored Cut Feature, Suikoden I &amp; II) [New]
+- Upscaled Smooth Sprites AKA Project Kyaro Sprites (can be toggled live in-game)
+- Built-In Project Kyaro Colors Preset (Clarity, Curves, and Vibrance natively without ReShade) [New]
+- Procedural CRT Filter Overlay (Off / Subtle / Classic / Heavy) [New]
+- Screenshot &amp; Project Kyaro Colors Hotkeys (Numpad - / Numpad * with Toast Notifications) [New]
 - Disable Sprite Post-Processing (Prevents white outlines and sprite seams)
-- Save Slot Party Member Portraits with Disk Thumbnail Caching (Suikoden I &amp; II) [Updated]
-- Show Battle Party Max HP (Suikoden I &amp; II) [New]
-- Show Enemy Level &amp; HP in Battle (Suikoden I &amp; II) [New]
-- Battle Camera FOV / Zoom-Out (Suikoden I &amp; II) [New]
+- Enhanced Save Window (Unified party portraits, area backdrops, accurate 108/108 gold star counts, auto-save colors, circular scrollbar) [Updated]
+- Stats Menu Unite Attack Info Box (Suikoden I &amp; II) [New]
+- Elemental Rune Affinities Panel on Runes Menu (Suikoden II) [New]
+- Classic PS1 Default Window Sets (Suikoden I &amp; II) [New]
+- Show Battle Party Max HP (Suikoden I &amp; II)
+- Show Enemy Level &amp; HP in Battle (Suikoden I &amp; II)
+- Battle Camera FOV / Zoom-Out (Suikoden I &amp; II)
 - Battle Position Adjustments (Suikoden II)
 - Character Battle Range Overrides (Suikoden II)
-- Memory Auto-Battle (Suikoden II) [New]
-- Smart After-Battle Healing (Suikoden II) [New]
-- Remove 1-Time Use Limit on Certain Command Runes (Trick, Groundhog, Spider Slay, Angry Dragon) (Suikoden II) [New]
-- Remove Mandatory Self-Unbalance on Certain Command Runes (Swallow, Fire Breath, Mayfly, White Tiger, Blue Drop, Twin Ring, Gozu, Trick) (Suikoden II) [New]
-- Bright Shield Rune Enhancement (Great Blessing Clay Guardian DEF buff, Shining Light 2x recruit-count bonus damage, Battle Oath Anger + Awakened) (Suikoden II) [New]
-- Infinite Cook-Off Match Loop &amp; Cooldown Bypass (Suikoden II) [New]
-- Live Cook-Off Score Helper &amp; Optimal Menu Recommendations (Suikoden II) [New]
-- Clive's Pursuit Quest Replay Loop (Suikoden II) [New]
-- Final Boss Gauntlet Replay with Per-Boss Toggles (Suikoden II) [New]
-- Epilogue Leona &amp; Castle Minigames Restoration (Suikoden II) [New]
-- Guardian Deity Repeatable Rewards &amp; Assembled 3D Statue Fix (Suikoden II) [New]
-- Save General Kiba (108 Stars / Forgiver Sign) with HQ Restoration, Custom Epilogue &amp; L'Renouille Standalone War Unit (Suikoden II) [New]
+- Memory Auto-Battle (Suikoden I &amp; II) [Updated]
+- Smart After-Battle Healing (Suikoden I &amp; II) [Updated]
+- Alert Rune Enhancement &amp; Purple Dual Aura with Fury Rune (Suikoden II) [New]
+- Large Encounter Mode (Increased / Highest enemy formations, Suikoden II) [New]
+- Female Combatant Growth Boost (Suikoden II) [New]
+- Low-Tier Character Stat Growth Rebalance (Suikoden II) [New]
+- Medicine Rune + Dragon Incense Synergy (Suikoden II) [New]
+- Hero True Rune Spell Unlock (Soul Eater &amp; Bright Shield, Suikoden I &amp; II) [New]
+- Remove 1-Time Use Limit on Certain Command Runes (Trick, Groundhog, Spider Slay, Angry Dragon) (Suikoden II)
+- Remove Mandatory Self-Unbalance on Certain Command Runes (Swallow, Fire Breath, Mayfly, White Tiger, Blue Drop, Twin Ring, Gozu, Trick) (Suikoden II)
+- Bright Shield Rune Enhancement (Rank A affinity, Great Blessing Clay Guardian DEF buff, Shining Light recruit-count bonus damage, stacked Battle Oath Anger + Awakened) (Suikoden II) [Updated]
+- Save General Kiba &amp; L'Renouille War Unit (with Sign of Forgiveness glow, earlier dialogue, and 9-language epilogue lines) (Suikoden II) [Updated]
+- Squirrel Squad Ending Cards (Makumaku, Mikumiku, Mekumeku, Mokumoku in 9 languages) (Suikoden II) [New]
+- Independent Castle Bathhouse Upgrade (Suikoden II) [New]
+- Rope Climbing Minigame Enhancements (Hold R1 to roll 6, 1st Place Winner Takes All) (Suikoden II) [New]
+- Hai Yo's Kitchen All Seasonings (Suikoden II) [New]
+- Infinite Cook-Off Match Loop &amp; Cooldown Bypass / Menu Board "Today's Special" (Suikoden II) [Updated]
+- Live Cook-Off Score Helper &amp; Optimal Menu Recommendations (with "!" gamble dish markers) (Suikoden II) [Updated]
+- Clive's Pursuit Quest Replay Loop (Suikoden II)
+- Final Boss Gauntlet Replay with Per-Boss Toggles (Suikoden II)
+- Epilogue Leona &amp; Castle Minigames Restoration (Suikoden II)
+- Guardian Deity Repeatable Rewards &amp; Assembled 3D Statue Fix (Suikoden II)
+- Expanded Suikoden I Event Viewer (+8 Story Scenes &amp; Additional Event Effects) [New]
+- Apple Party Switching at Toran Castle HQ (Suikoden I) [New]
 - Live Configuration Hot-Reloading
-- Colored Intros and Flashbacks
+- Split Colored Intro &amp; Colored Flashbacks (Suikoden II) [Updated]
 - Boosted War Battles with Apple Formation Menu Sync (Suikoden II)
-- Button Controller Prompt Support (now uses native PS4, PS5, Generic, Switch, Xbox, and Custom controllers)
+- Button Controller Prompt Support (PS4, PS5, Generic, Switch, Xbox, and Custom controllers; synced with Manual Controls page) [Updated]
 - Alternative Launcher (based on unused/Beta in-game assets)
 - PSP Launcher (Based on PSP version title screen)
 - Better Launcher BGM
 - Minimal UI
-- Enhanced Gallery UI
-- Classic-style Save Menu UI
+- Enhanced Gallery UI (with native-styled submenu corner headers) [Updated]
 - Disable Dialog Portrait Mask
-- Disable UITips Control Overlay [New]
-- Scaled-Down Menus and Dialog Box
+- Disable UITips Control Overlay
+- Scaled-Down Menus and Dialog Box (with full-screen Manual &amp; S1 Party Change scaling) [Updated]
 - Customizable Save Point Crystal Color
-- Disable White Save Point Glow (reduces washed-out look of the crystal)
+- Enhanced Save Point Glow (Enhanced pulsing halo aura / Vanilla / Off) [Updated]
 - Disable World Map Clouds and Map Sun Rays
 - Scaled-Down Mini-World Map (Suikoden I)
 - Alternative Run Animation for Tir (Project Kyaro Sprites)
 - Restore Bamboo Fence at Mercenary Fortress
 - Anti-Aliasing (SMAA)
 - Sprite Filtering
+- Restored Unused Developer Debug Content (S1 War Debug Boot Menu F9 &amp; S2 Kyaro Town Debug Runes, off by default) [New]
 
 <strong style="color: #f59e0b; font-size: 0.95rem;">Performance Features</strong>
 - Smart Texture Memory Caching (Keeps RAM usage low)
-- Resolution Scaling (Use when you are playing in lower end machines)
+- World-Only Resolution Scaling with Native UI (Scales world cameras while keeping UI, menus, and portraits crisp) [Updated]
 - Texture Manifest Cache (Only use when you are experiencing slow game boot up)
 - Native DDS Texture Compression (BC1 / BC3 / BC7 for lower VRAM and fast loading)
+- Event-Driven Modernization (Eliminated per-frame polling loops in favor of native Harmony hooks) [New]
 
 <strong style="color: #eab308; font-size: 0.95rem;">Baked-In Enhancements</strong>
 - Automatic Text Placeholder Replacement (Protagonist &amp; HQ names auto-synced from save files)
@@ -405,7 +504,7 @@
 - Retranslated/Reworded Menus
 - Additional NPC Portraits for Both Games (80+ characters now)
 - Additional Dialogs especially on Flashbacks
-- Soft Reset Battle Crash Fix (Suikoden II BATTLE_WORK.PreRelease NullReferenceException guard) [New]
+- Soft Reset Battle Crash Fix (Suikoden II BATTLE_WORK.PreRelease NullReferenceException guard)
 - Revamped foliage on Magician's Island (Suikoden I)
 - Removed unnecessary Mask on the Last Area on Dragon's Den (Suikoden I)
 - Fixed/Closed open Windows on Baths for Both Games (with custom background support)
@@ -415,21 +514,22 @@
 - Fixed Inconsistent Telescope Graphic at HQ (Suikoden II)
 - Added HQ Signages and Decorations (Suikoden II)
 - Replaced Low-Quality Upscaled Doors in the Inn Area (Suikoden II)
-- War Room Custom Background Support (Suikoden II) [New]
+- War Room Custom Background Support (Suikoden II)
 - Added Portrait for [Cook-Off] Announcer Chen &amp; Covert Mission Portraits (Suikoden II)
 - Calligraphic Font Used for [Cook-Off] Results
-- Suikoden II Summon Effect Texture System
+- Suikoden II HD Magic &amp; Summon Effect Texture System Restored [Updated]
 - Additional fixes and enhancements
 
 <strong style="color: #a855f7; font-size: 0.95rem;">Utility</strong>
-- Floating Borderless Window Mode (EnableBorderlessWindow) with In-Game Display Settings UI Sync &amp; Fullscreen Borderless via Unity's -popupwindow launch option [Updated]
-- Show Mouse Cursor (Live Runtime Toggle) [Updated]
+- Floating Borderless Window Mode (EnableBorderlessWindow) &amp; Fullscreen Borderless via Unity's -popupwindow launch option (with monitor-bounds taskbar auto-hide snap)
+- Show Mouse Cursor
 - Clean Exit on ALT+F4
-- Modder &amp; Developer Diagnostics (Text ID logging, TextDB dumping, JSON asset overrides, Battle/Tavern/Guardian Deity diagnostics) [Updated]
+- Modder &amp; Developer Diagnostics (Streamlined diagnostics, Text ID logging, TextDB dumping, JSON asset overrides)
+- Visual Custom Object Insertion Framework (Suikoden I &amp; II, with Day/Night &amp; Submap support) [Updated]
 - DebugMenu2 Toggle (Experimental)
 
 <strong style="color: #ec4899; font-size: 0.95rem;">Extras (from Nexus Bundle)</strong>
-- Restored the Dash in the Letter “Z” via custom font, Must be activated via suikoden fix
+- Restored the Dash in the Letter "Z" via custom font, Must be activated via suikoden fix
 - Alternate CRC Bypass for version 1.0.4</code></pre>
       </section>
 
