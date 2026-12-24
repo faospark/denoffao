@@ -12,11 +12,11 @@
   <meta property="og:type" content="article"/>
   <meta property="og:title" content="Recent Updates — Latest Mod Releases &amp; Patches — Faospark"/>
   <meta property="og:description" content="Latest mod releases, patches, and development updates from Faospark's Den of Mods."/>
-  <meta property="og:image" content="https://denoffao.me/assets/mods/recruitment-patch-banner.jpg" />
+  <meta property="og:image" content="https://denoffao.me/assets/mods/december-2026-update-banner.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Recent Updates — Latest Mod Releases &amp; Patches | Faospark" />
   <meta name="twitter:description" content="Latest mod releases, patches, and development updates from Faospark's Den of Mods." />
-  <meta name="twitter:image" content="https://denoffao.me/assets/mods/recruitment-patch-banner.jpg" />
+  <meta name="twitter:image" content="https://denoffao.me/assets/mods/december-2026-update-banner.jpg" />
 
   <link rel="icon" type="image/png" href="favicon-96x96.png" sizes="96x96" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
@@ -29,7 +29,7 @@
     (function(){try{var t=localStorage.getItem('denoffao_theme')||'blue';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
   </script>
 
-  <link rel="stylesheet" href="assets/obsidian.min.css?v=20261223">
+  <link rel="stylesheet" href="assets/obsidian.min.css?v=20261224-3">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-BMED35LCVS"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -49,7 +49,7 @@
       gtag('config', 'G-BMED35LCVS', { anonymize_ip: true });
     }
   </script>
-  <script src="components.min.js?v=20261223"></script>
+  <script src="components.min.js?v=20261224-3"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -57,9 +57,9 @@
     "headline": "Recent Updates — Latest Mod Releases & Patches",
     "description": "Latest mod releases, patches, and development updates from Faospark's Den of Mods.",
     "url": "https://denoffao.me/recent-updates.html",
-    "image": "https://denoffao.me/assets/mods/recruitment-patch-banner.jpg",
+    "image": "https://denoffao.me/assets/mods/december-2026-update-banner.jpg",
     "datePublished": "2026-11-26",
-    "dateModified": "2026-12-14",
+    "dateModified": "2026-12-24",
     "author": {
       "@type": "Person",
       "name": "Faospark",
@@ -97,115 +97,337 @@
 
       <hr class="rpg-divider">
 
-      <!-- SECTION 1: EARLY RECRUITMENT PATCH (PKRecruitmentPatch v5 / v2026.12.13) -->
-      <section id="recruitment-patch-update" style="margin-bottom: 2.25rem;">
+      <!-- SECTION 1: PKCORE (NOV 25 - DEC 24, 2026) -->
+      <section id="pkcore-dec-2026-update" style="margin-bottom: 2.25rem;">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
-          <h2 style="color: var(--text-pure-white); font-size: 1.5rem; margin: 0;">Early Recruitment Patch (PKRecruitmentPatch) &mdash; v5 Overhaul (2026.12.13)</h2>
+          <h2 style="color: var(--text-pure-white); font-size: 1.5rem; margin: 0;">PKCore &mdash; Project Update &amp; Changelog Roundup (Nov 25 &ndash; Dec 24, 2026)</h2>
           <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
-            <span class="tag tag-emerald">v5 Major Overhaul</span>
+            <span class="tag tag-emerald">Major Update</span>
             <span class="tag tag-cyan">BepInEx 6 Plugin</span>
-            <span class="tag font-mono">Dec 13, 2026</span>
+            <span class="tag font-mono">Dec 24, 2026</span>
           </div>
         </div>
 
-        <div class="hero-banner-container" style="margin: 0 auto 1.25rem;" onclick="openLightbox('assets/mods/recruitment-patch-banner.jpg', 'Early Recruitment Patch (PKRecruitmentPatch v5 / 2026.12.13)')">
-          <img src="assets/mods/recruitment-patch-banner.jpg" alt="Early Recruitment Patch Banner" class="hero-banner-img" itemprop="image" fetchpriority="high" width="1024" height="576" decoding="async">
+        <div class="hero-banner-container" style="margin: 0 auto 1.25rem;" onclick="openLightbox('assets/mods/december-2026-update-banner.jpg', 'PKCore December 2026 Update Banner')">
+          <img src="assets/mods/december-2026-update-banner.jpg" alt="PKCore December 2026 Update Banner" class="hero-banner-img" itemprop="image" fetchpriority="high" width="1024" height="576" decoding="async">
         </div>
 
-        <p style="color: var(--text-secondary); line-height: 1.65; font-size: 0.95rem; margin: 0 0 1rem;">
-          <strong>Version 5 is a ground-up rebuild</strong>&mdash;migrating <em>Early Recruitment Patch</em> from the old asset-bundle replacements (v1&ndash;v4) into a pure in-memory <strong>BepInEx 6 (IL2CPP)</strong> plugin with zero file conflicts alongside <code>PKCore</code>, <code>Suikoden-Fix</code>, <code>SquidFam</code>, and <code>PKOpenPaths</code>. Every recruitment tweak, transplant, bugfix, and threshold is individually toggleable in <code>faospark.pkrecruitmentpatch.cfg</code>.
+        <p style="color: var(--text-off-white); line-height: 1.7; font-size: 0.98rem; margin: 0 0 1.15rem;">
+          <strong>Happy Holidays to everyone!</strong> Thank you for supporting <strong>Project Kyaro</strong> throughout the past year and following its progress. A year ago, I made a commitment to deliver a monthly update for the mod &mdash; and I kept that promise, so here we are. I also wanted to time this release with the anniversary of <em>Suikoden I</em>. Once again, this is a big release &mdash; I hope you guys enjoy it. Maraming maraming salamat po, at Happy Holidays!
         </p>
 
-        <ul style="color: var(--text-secondary); line-height: 1.7; font-size: 0.95rem; padding-left: 1.25rem; margin: 0 0 1.25rem; list-style: disc;">
-          <li><strong>25+ Early Star Recruitments (21 New in v5):</strong> On top of the v1&ndash;v4 roster (<em>Tessai, Gantetsu, Genshu, Long Chan-Chan, Alberto, Chuchara, Pesmerga, Mazus, Vincent, Killey, Hoi, Max, Annallee, Karen</em>), v5 adds early unlocks for <strong>Viki, McDohl</strong> (no S1 clear save required, full Banner Village quest flow), <strong>Wakaba, Connell, Tony, Jude, Lebrante, Simone, Jeane, Yuzu, Pico, Badeaux, Tomo, Stallion, Shilo</strong>, and more&mdash;while keeping each character's signature item, party, or mini-quest check intact.</li>
-          <li><strong>HQ Facility Transplants &amp; Flying Squirrels at Castle HQ:</strong> Places <strong>Tenkou</strong> (HQ Terrace), <strong>Raura</strong> (HQ Reservoir), <strong>Alberto</strong> (HQ Stage), <strong>Mazus</strong> (HQ Library), and all 4 bonus Flying Squirrels (<strong>Makumaku, Mikumiku, Mekumeku, Mokumoku</strong> in HQ Grounds <code>vk11</code>) directly in Dunan Castle HQ so Window, Scroll, Concert Stage, Library, Appraisal, Rune Shop, Sculptor, Pasture, and Squirrel Squad recruitments unlock cleanly with tailored HQ dialogue, fanfare, and town despawn sync.</li>
-          <li><strong>Cascading Early Unlocks (No Matilda Glitch Required):</strong> Relaxing the Greenhill-side Forest Path guards alongside early Badeaux and accelerated Star counts legitimately unlocks <strong>Humphrey &amp; Futch</strong> (Highway Village / Mt. Rakutei), <strong>Feather &amp; Ayda</strong> (via Badeaux's Listening Crystals), and <strong>Bob</strong> (80+ Stars) much earlier in the story.</li>
-          <li><strong>Story-Independent Castle Upgrades &amp; Safeguards:</strong> Expands Castle HQ to Levels 2, 3, and 4 purely at <code>32+</code>, <code>63+</code>, and <code>101+</code> human recruits&mdash;complete with a <strong>Pre-Kiba Quarters &amp; Elevator Guard</strong> (keeping upper quarters at Level 2 and capping Adlai's elevator at 4F until Kiba joins), a <strong>Level 4 Lucia Night-Attack Safeguard</strong>, and Pilika / Matilda night-scene compatibility fixes.</li>
-          <li><strong>Luc's Sealed True Wind Rune, Custom Scenes &amp; Bugfixes:</strong> Upgrades Luc's Right Hand to a permanently sealed Cyclone Rune that awakens into the localized <strong>True Wind Rune</strong> (all 8 languages + custom battle casting crest) after the Luca Blight / Sasarai war battle; adds a 7-language <strong>Pesmerga vs. Yuber</strong> Greenhill confrontation; restores missing Star of Destiny fanfare &amp; join banners for <strong>Gabotcha</strong> and <strong>Emilia</strong>; adds timeline-aware dialogue for <strong>Max &amp; Hoi</strong>; fixes Long Chan-Chan's party bug and Max's permanent refusal lockout; and unlocks <strong>9 extra companions</strong> for the Greenhill infiltration.</li>
-          <li><strong>Upgrading from v1&ndash;v4 Bundle Releases:</strong> Verify game files in Steam first to restore vanilla asset bundles, then extract <code>PKRecruitmentPatch.dll</code> into <code>BepInEx/plugins/</code>. Existing saves remain fully compatible.</li>
+        <p style="color: var(--text-secondary); line-height: 1.65; font-size: 0.95rem; margin: 0 0 1.25rem;">
+          Everything new since the <strong>2026-11-24</strong> PKCore release across <strong>Suikoden I &amp; II HD Remaster</strong>, companion plugins, save editors, experimental tools, and site updates.
+        </p>
+
+        <h3 style="color: var(--accent-cyan, #38bdf8); font-size: 1.15rem; margin: 0 0 0.75rem;">December Release Highlights</h3>
+        <ul style="color: var(--text-secondary); line-height: 1.7; font-size: 0.95rem; padding-left: 1.25rem; margin: 0 0 1.5rem; list-style: disc;">
+          <li><strong>New Game+ for Both Games:</strong> Suikoden I now has a native <strong>New Game+</strong> (brand new), and Suikoden II's has been expanded. Pick any cleared save from the title screen and carry over your Potch, storage, and character progression. Suikoden II also carries over cooking recipes, kill counts, and Suggestion Box progress.</li>
+          <li><strong>Change Settings Live, In-Game:</strong> PKCore's options now live inside the game's own Settings menu &mdash; <strong>35+ options in 9 languages</strong> that apply instantly with no restart needed, including a one-switch <strong>Sprite Mode</strong> (<code>Smooth</code> / <code>Pixel</code>) and game-exclusive toggles tailored to <strong>Suikoden I</strong> and <strong>Suikoden II</strong>.</li>
+          <li><strong>Live Town Minimaps (Restored Cut Feature):</strong> Konami left an unfinished circular corner minimap buried in the game files that was never enabled in the retail release. PKCore finishes and revives it for both Suikoden I &amp; II during town exploration &mdash; without touching the regular world map &mdash; and lets you toggle it live in Settings.</li>
+          <li><strong>Restored Unused Developer Debug Content (S1 &amp; S2):</strong> Revives two developer leftovers that were partially stripped from the retail release &mdash; <strong>Suikoden I's War Debug Boot Menu</strong> (<code>F9</code> 9-battle launcher with live HD/Classic toggle and English titles) and <strong>Suikoden II's Kyaro Town <code>Overlay_A12_Debug</code></strong> (opt-in joke patch granting the Bright Shield &amp; Black Sword rune orbs).</li>
+          <li><strong>Expanded Suikoden I Event Viewer (with New Effects &amp; Fixed Music):</strong> Added <strong>8 extra chronological story scenes</strong> to the Gallery Event Viewer &mdash; not just more scenes, but <strong>new visual effects</strong> (pulsing Gate Rune &amp; Dragon Rune auras, floating True Rune emblems, and light-dissolve effects during the pre-finale field cutscene with the Liberation Army, Leknaat, and Joshua) and <strong>Fixed Background Music</strong> that no longer fades out and restarts between montage / vignette scenes. Both the effects and music fix apply in normal gameplay and inside the Event Viewer.</li>
+          <li><strong>Apple Party Switching (Suikoden I):</strong> <strong>Apple can now switch your party</strong> in Toran Castle HQ, so you no longer have to rely on Sanchez as the party organizer.</li>
+          <li><strong>Enhanced Save Menu:</strong> Area thumbnails behind each save, an accurate Stars of Destiny count (with a gold <code>108/108</code>), distinct auto-save colors, and a much faster, smoother Save/Load screen.</li>
+          <li><strong>Auto-Battle &amp; Smart Healing Expanded to Suikoden I:</strong> <strong>Memory Auto-Battle</strong> and <strong>Smart Healing</strong> (previously S2-only) now work in <strong>Suikoden I</strong> as well &mdash; plus S2 fixes so self-targeted spells stay on the caster and Sacrificial Jizos aren't wasted.</li>
+          <li><strong>New Visual &amp; Menu Touches (S1 &amp; S2):</strong> <strong>Enhanced Save Point Glow</strong> (color-matched pulsing halo aura), <strong>Enhanced Gallery submenu headers</strong>, classic PS1 default window sets, a Unite attack box on the Stats menu, and world-only resolution scaling that keeps menus crisp.</li>
+          <li><strong>For Modders &amp; Translators:</strong> <strong>Custom summon &amp; HD magic effect textures are back</strong> in Suikoden II (without the old stutter/crashes), zero-overhead portrait/dialog JSON hot-reload, community language packs (including custom fonts), custom object insertion for both games with day/night support, and lighter overlay-based texture fixes.</li>
         </ul>
 
-        <a href="https://www.nexusmods.com/suikoden1and2hdremaster/mods/16" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-          <span>Download PKRecruitmentPatch v5 on Nexus Mods &rarr;</span>
+        <h3 style="color: var(--accent-cyan, #38bdf8); font-size: 1.15rem; margin: 0 0 0.75rem;">UI, Save/Load &amp; In-Game Settings (S1 &amp; S2)</h3>
+        <ul style="color: var(--text-secondary); line-height: 1.7; font-size: 0.94rem; padding-left: 1.25rem; margin: 0 0 1.5rem; list-style: disc;">
+          <li><strong>Unified Live Sprite Mode (<code>SpriteMode</code>: <code>Smooth</code> / <code>Pixel</code>)</strong> <em>(Dec 16&ndash;17)</em>: Consolidated the 4 separate Project Kyaro sprite/filtering/SMAA/post-processing options into a single live <strong>Sprite Mode</strong> toggle at the top of both the in-game Settings menu and Title Screen Settings 2 (localized in all 9 languages).</li>
+          <li><strong>3-Way Live Launcher Switcher (<code>Default</code> / <code>Beta</code> / <code>PSP</code>)</strong> <em>(Dec 13&ndash;18)</em>: Added <code>BetaLauncherPatch</code> restoring the 5 unused beta launcher sprites from the game files (<code>PKCore/Textures/BetaLauncher/</code>), and moved <strong>Launcher</strong> into the regular Settings menu so you can switch live without restarting (plus <code>PSPLaucherPatch</code> hover/glow fixes).</li>
+          <li><strong>35+ Live In-Game Options (<code>InGameSettingsUiPatch</code>)</strong>: Localized in 9 languages directly inside <code>UIConfigWindow</code> with instant runtime re-apply:
+            <ul style="margin: 0.35rem 0 0.35rem; padding-left: 1.25rem; list-style: circle;">
+              <li><strong>UI, Visuals &amp; World:</strong> Sprite Mode, Launcher (<code>Default</code> / <code>Beta</code> / <code>PSP</code>), Button Prompts, Save Point Color (incl. <code>Continuous</code> &amp; <code>Random</code>), Save Point Glow (<code>Enhanced</code>, <code>Vanilla</code>, <code>Off</code>), Enhanced Save Window, Minimal UI, Language Pack, Classic Window Set, Colored Intro &amp; Colored Flashbacks, Stats Unite Box, Dialog Box Size, Scaled Down Menu.</li>
+              <li><strong>World Map:</strong> World Map LUT, World Map Clouds, World Map Sunrays, Live Mini-Map, Resolution Scale.</li>
+              <li><strong>Battle:</strong> Battle Max HP, Enemy Level, Enemy HP, Memory Auto-Battle (S1 &amp; S2), Smart Healing (S1 &amp; S2), Large Encounter Mode (S2), Battle UI Tips, Battle Camera Zoom, Battle Position.</li>
+              <li><strong>Suikoden I:</strong> Apple Party Switch, Extra Event Viewer, Additional Event Effects (<code>EnableS1AdditionalEventEffects</code>).</li>
+              <li><strong>Suikoden II:</strong> Loop Cook-Off Matches, Cook-Off Cooldown (<code>Off</code> / <code>Instant</code> / <code>Menu Board</code>), Hai Yo All Seasonings, Rope Climb: Hold R1 = 6, Rope Climb: Winner Takes All, Independent Bath Upgrade, Repeat Statue Rewards, Keep Statue Assembled, Loop Clive's Quest, Loop Final Boss Gauntlet, Post-Game Leona, Post-Game Castle Minigames, plus companion rows for NPC Bath Visitors (<code>PKS2BathNPCPatch</code>) and Kraken Family Dialogue (<code>SquidFam</code>).</li>
+            </ul>
+            <div class="hero-banner-container" style="margin: 0.85rem 0 0.35rem;" onclick="openLightbox('assets/mods/live-in-game-settings.jpg', 'Live In-Game PKCore Settings Menu (35+ Options in 9 Languages)')">
+              <img src="assets/mods/live-in-game-settings.jpg" alt="Live in-game PKCore Settings menu showing Project Kyaro Colors, Launcher, Language Pack, Classic Window Set, and Enhanced Save Window" class="hero-banner-img" loading="lazy" width="1024" height="576" decoding="async">
+            </div>
+          </li>
+          <li><strong>Title Screen Settings 2 (<code>LauncherSettings2UiPatch</code>):</strong> Refactored <code>UIConfig2Window</code> to expose <strong>New Game+</strong> (<code>EnableNewGamePlus</code>) and <strong>Sprite Mode</strong> (<code>Smooth</code> / <code>Pixel</code>) directly on the Title Screen.</li>
+          <li><strong>Stats Menu Unite Attack Info Box (<code>ShowStatsMenuUniteInfo</code>)</strong> <em>(Dec 15)</em>: Native-styled <strong>Unite</strong> window beneath the party list on <code>UIMainStrengthMenu</code> for both S1 &amp; S2, highlighting active party partners and toggling live in Settings.</li>
+          <li><strong>Enhanced Save Menu (<code>Enhanced Save Window</code>)</strong> <em>(Nov 20 &ndash; Dec 16)</em>: Area thumbnails behind each slot (Dec 8), accurate Star Count with gold <code>&#9733; 108/108</code> (Dec 12&ndash;14), distinct auto-save header colors (Dec 14), circular scrollbar (Dec 16), re-optimized disk-cached party portraits (Builds on Nov 24, fixed Dec 23), and faster save/load caching (<code>BepInEx/cache/PKCore/SaveCache</code>).
+            <div class="hero-banner-container" style="margin: 0.85rem 0 0.35rem;" onclick="openLightbox('assets/mods/save-window-overhaul.jpg', 'Enhanced Save Window Overhaul — S1 & S2 (Area Thumbnails, Party Portraits, Star Count)')">
+              <img src="assets/mods/save-window-overhaul.jpg" alt="Enhanced Save Window Overhaul showing Suikoden I and II save slots with party portraits, gold 108/108 Star Count, and area thumbnails" class="hero-banner-img" loading="lazy" width="1024" height="338" decoding="async">
+            </div>
+          </li>
+          <li><strong>Live Circular Corner Minimap</strong> <em>(Dec 13&ndash;15, fixed Dec 23)</em>: Revives Konami's unused <code>Set01</code> inside <code>UI_Com_MiniMap</code> during town exploration for both games while leaving WholeMap untouched; fixed free-roam flicker.</li>
+          <li><strong>Classic PS1 Default Window Sets</strong> <em>(Dec 12, Dec 15)</em>: Non-destructively restores original PS1 default window frames and colors without mutating saves.</li>
+          <li><strong>Elemental Rune Affinities Panel (S2)</strong> <em>(Dec 24)</em>: Shows element icons and rank letters for all 8 elements below the equipped runes box on S2's Runes menu.</li>
+          <li><strong>Screenshot &amp; Project Kyaro Colors Hotkeys + Built-In Preset</strong> <em>(Dec 24)</em>: <code>Numpad -</code> for native PNG screenshots to <code>Screenshots/</code>, <code>Numpad *</code> to toggle <code>ProjectKyaroColors</code> (off by default, no ReShade required), with top-right toast notifications.</li>
+          <li><strong>Procedural CRT Filter Overlay (<code>CRTFilter</code>)</strong> <em>(Dec 24)</em>: Live-switchable scanlines, subtle RGB aperture grille, and corner vignette (<code>Off</code> / <code>Subtle</code> / <code>Classic</code> / <code>Heavy</code>).</li>
+          <li><strong>Enhanced Gallery Submenu Headers (<code>PSPGalleryEnhanced</code>)</strong> <em>(Dec 24)</em>: Native-styled corner title headers on Gallery submenus.
+            <div class="feature-grid" style="margin: 0.85rem 0 0.35rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
+              <div class="hero-banner-container" style="margin: 0;" onclick="openLightbox('assets/mods/gallery-event-viewer-header.jpg', 'Enhanced Gallery Submenu Header — Event Viewer')">
+                <img src="assets/mods/gallery-event-viewer-header.jpg" alt="Event Viewer with enhanced native-styled corner title header" class="hero-banner-img" loading="lazy" width="1024" height="576" decoding="async">
+              </div>
+              <div class="hero-banner-container" style="margin: 0;" onclick="openLightbox('assets/mods/gallery-sound-mode-header.jpg', 'Enhanced Gallery Submenu Header — Sound Mode')">
+                <img src="assets/mods/gallery-sound-mode-header.jpg" alt="Sound Mode with enhanced native-styled corner title header" class="hero-banner-img" loading="lazy" width="1024" height="576" decoding="async">
+              </div>
+            </div>
+          </li>
+          <li><strong>Manual &amp; UI Tips Polish:</strong> Battle-scoped <code>DisableUITips</code> (fixed Dec 24), Manual Controls page synced to chosen <strong>Button Prompts</strong> (<code>GlobalControllerPromptPatch</code>), and <code>ScaledDownMenu</code> counter-scaling for <code>UIManual</code> &amp; S1 Party Change windows.</li>
+        </ul>
+
+        <h3 style="color: var(--accent-cyan, #38bdf8); font-size: 1.15rem; margin: 0 0 0.75rem;">Suikoden I Quality of Life, Story &amp; Gallery Expansion</h3>
+        <ul style="color: var(--text-secondary); line-height: 1.7; font-size: 0.94rem; padding-left: 1.25rem; margin: 0 0 1.5rem; list-style: disc;">
+          <li><strong>Suikoden I Native Title Screen New Game+</strong> <em>(Dec 15, unified Dec 18)</em>: Adds localized <code>NEW GAME+</code> above <code>NEW GAME</code>, lets you choose which clear save to import, and carries over Potch, Rock's storage (incl. appraisal status), and character progression.</li>
+          <li><strong>Gallery Event Viewer Expansion (8 Added Scenes)</strong> <em>(Dec 16&ndash;18)</em>: Slots #4&ndash;#11 in chronological order: <em>Mathiu Joins the Liberation Army</em>, <em>Gremio's Sacrifice at Soniere Prison</em>, <em>Tir's Final Duel with His Father</em>, <em>Ted's Sacrifice at Seek Valley</em>, <em>Futch's Journey to the Floating Garden</em>, <em>Sanchez's Betrayal at Shasarazade</em>, <em>Gremio's Revival (108 Stars)</em>, and <em>Joshua Helping Leknaat at the Final Battle</em>.</li>
+          <li><strong>Leknaat &amp; Joshua Cutscene Visual Enhancement (<code>S1VaadBanishEffectPatch</code>)</strong> <em>(Dec 16&ndash;18)</em>: Pulsing Gate Rune &amp; Dragon Rune auras, floating True Rune emblems, light-dissolve effects on Windy's monsters, and fixed submap transitions.
+            <div class="hero-banner-container" style="margin: 0.75rem 0 0.35rem;" onclick="openLightbox('assets/mods/s1-leknaat-gremio-revival.jpg', 'Leknaat Cutscene Visual Enhancement — Gremio\'s Revival (Suikoden I)')">
+              <img src="assets/mods/s1-leknaat-gremio-revival.jpg" alt="Leknaat casting enhanced pulsing Gate Rune aura during Gremio's Revival scene in Suikoden I" class="hero-banner-img" loading="lazy" width="1024" height="576" decoding="async">
+            </div>
+          </li>
+          <li><strong>Fixed Background Music for Montages / Vignettes (<code>S1NightMontageBgmPatch</code>)</strong> <em>(Dec 18)</em>: BGM plays continuously across transitions instead of fading out and restarting.</li>
+          <li><strong>Apple Party Switching (<code>EnableS1ApplePartySwitch</code>)</strong> <em>(Dec 16)</em>: Apple in Toran Castle HQ opens the native party-switching menu after her normal dialogue.</li>
+          <li><strong>Unused War Debug Boot Menu (<code>EnableS1WarDebugBootMenu</code>, off by default)</strong> <em>(Dec 23)</em>: <code>F9</code> toggles S1's unused 9-battle War Debug Boot Menu with live HD/Classic switch, English titles, and clean Title return.
+            <div class="hero-banner-container" style="margin: 0.75rem 0 0.35rem;" onclick="openLightbox('assets/mods/s1-war-debug-menu.jpg', 'Suikoden I Unused War Debug Boot Menu (F9)')">
+              <img src="assets/mods/s1-war-debug-menu.jpg" alt="Suikoden I unused 9-battle War Debug Boot Menu with HD/Classic toggle" class="hero-banner-img" loading="lazy" width="1024" height="576" decoding="async">
+            </div>
+          </li>
+        </ul>
+
+        <h3 style="color: var(--accent-cyan, #38bdf8); font-size: 1.15rem; margin: 0 0 0.75rem;">Battle, Runes &amp; Character Rebalancing (S1 &amp; S2)</h3>
+        <ul style="color: var(--text-secondary); line-height: 1.7; font-size: 0.94rem; padding-left: 1.25rem; margin: 0 0 1.5rem; list-style: disc;">
+          <li><strong>Character Stat Growth Rebalancing (S2)</strong> <em>(Dec 11)</em>: Female combatant growth boost across 23 fighters (Nanami POW/HP on par with Riou, +1 HP tier, min DEF tier 4) and low-tier rebalance for 10 weakest fighters (Chuchara, Tuta, 5 Flying Squirrels, Hai Yo, Hoi, Gabocha), plus Lv 80+ growth-type-14 bug fix and save self-correction.</li>
+          <li><strong>Alert Rune Enhancement &amp; Purple Dual Aura (S2)</strong> <em>(Dec 24)</em>: Grants <strong>Awakened</strong> immediately on Turn 1; equipping both <strong>Fury and Alert</strong> keeps Berserk &amp; Awakened active together with a purple pulsing battle aura.</li>
+          <li><strong>Bright Shield Rune Enhancement (S2)</strong> <em>(Dec 10, fixed Dec 13, descriptions updated Dec 24)</em>: Rank A affinity (+40% damage/healing), stacked Battle Oath buffs, and updated descriptions across all 8 languages.</li>
+          <li><strong>Medicine Rune + Dragon Incense Synergy (S2)</strong> <em>(Dec 14)</em>: Auto-triggers equipped Dragon Incense (party-wide, unlimited, never consumed), prioritizing <code>Dragon Incense &gt; Mega Medicine &gt; Medicine</code>.</li>
+          <li><strong>Hero True Rune Spell Unlock (S1 &amp; S2)</strong> <em>(Dec 10)</em>: Optional toggle (off by default) unlocking all 4 spell slots on Tir's Soul Eater and Riou's Bright Shield Rune in memory.</li>
+          <li><strong>Command Rune Fixes (S2)</strong> <em>(Dec 13, 15, 23)</em>: Multi-language reusable/self-unbalance fixes, Oulan phantom <code>[3]</code> icon removed, and enemy-inflicted Unbalance preserved.</li>
+          <li><strong>Memory Auto-Battle &amp; Smart Healing Expanded to S1</strong> <em>(Dec 23)</em>: Both now work in S1 as well as S2; S2 self-targeted runes stay on caster, direct-ID spells fall back when Lv 4 MP is empty, and Sacrificial Jizos are never consumed.</li>
+          <li><strong>Large Encounter Mode (S2)</strong> <em>(Dec 23&ndash;24)</em>: Live toggle (<code>Normal</code> / <code>Increased</code> 75% for 5&ndash;6 enemies / <code>Highest</code>) without touching scripted/boss battles.</li>
+          <li><strong>Character Range Fix (S2)</strong> <em>(Dec 13)</em>: Fixed overlapping IDs in Medium-range overrides (Nina, Oulan, Lo Wen, Hoi unaffected).</li>
+        </ul>
+
+        <h3 style="color: var(--accent-cyan, #38bdf8); font-size: 1.15rem; margin: 0 0 0.75rem;">Suikoden II Story, Castle HQ &amp; Minigames</h3>
+        <ul style="color: var(--text-secondary); line-height: 1.7; font-size: 0.94rem; padding-left: 1.25rem; margin: 0 0 1.5rem; list-style: disc;">
+          <li><strong>Save General Kiba &mdash; Follow-up Fixes &amp; Polish</strong> <em>(Nov 26 &ndash; Dec 1)</em>: Golden glow effect at Mercenary Fortress Ruins, more reliable HQ return (4F War Room / 3F HQ), survival dialogue synced at 108 Stars, new epilogue dialogue in all 9 languages, and re-wrapped text polish.</li>
+          <li><strong>Squirrel Squad Ending Cards</strong> <em>(Dec 2)</em>: Epilogue ending cards for recruited bonus squirrels (Makumaku, Mikumiku, Mekumeku, Mokumoku) across all 9 languages.</li>
+          <li><strong>Independent Castle Bathhouse Upgrade</strong> <em>(Dec 14)</em>: Computes remodel tiers (<code>32</code> / <code>63</code> / <code>101</code>, preserving 21-visit 5th secret bath) independently of HQ level.</li>
+          <li><strong>Rope Climbing Minigame Enhancements</strong> <em>(Dec 12)</em>: Hold <code>R1</code> to always roll 6 and 1st Place Winner Takes All (1st, 2nd &amp; 3rd prizes).</li>
+          <li><strong>Cook-Off Suite Improvements</strong> <em>(Nov 27&ndash;29, fixed Dec 23)</em>: Marks 18 special gamble dishes with <code>!</code>, applies off-course penalty on internal <code>x20</code> scale, new <code>Menu Board</code> cooldown mode, All Seasonings in Memory, and automatic repair for Tetsu's bathhouse after Jinkai.</li>
+          <li><strong>Kyaro Town Developer Debug Runes Joke Patch (<code>EnableKyaroDebugRunes</code>, off by default)</strong> <em>(Dec 14)</em>: Opt-in restoration of <code>Overlay_A12_Debug</code> in Kyaro Town (<code>va12</code>), granting both the Bright Shield Orb and Dark Sword Orb at Genkaku's kitchen counter.
+            <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin: 0.65rem 0 0.25rem;">
+              <figure style="margin: 0; flex: 1 1 260px; max-width: 360px; cursor: pointer;" onclick="openLightbox('assets/blog/s2-overlay-a12-bright-shield.jpg', 'Obtained Bright Shield Orb — Overlay_A12_Debug in Genkaku\'s Kitchen')">
+                <img src="assets/blog/s2-overlay-a12-bright-shield.jpg" alt="Obtained Bright Shield Orb in Genkaku's Kitchen" loading="lazy" width="360" height="203" style="width: 100%; height: auto; border-radius: 6px; border: 1px solid rgba(56,189,248,0.28); display: block;">
+              </figure>
+              <figure style="margin: 0; flex: 1 1 260px; max-width: 360px; cursor: pointer;" onclick="openLightbox('assets/blog/s2-overlay-a12-dark-sword.jpg', 'Obtained Dark Sword Orb — Overlay_A12_Debug in Genkaku\'s Kitchen')">
+                <img src="assets/blog/s2-overlay-a12-dark-sword.jpg" alt="Obtained Dark Sword Orb in Genkaku's Kitchen" loading="lazy" width="360" height="203" style="width: 100%; height: auto; border-radius: 6px; border: 1px solid rgba(56,189,248,0.28); display: block;">
+              </figure>
+            </div>
+          </li>
+        </ul>
+
+        <h3 style="color: var(--accent-cyan, #38bdf8); font-size: 1.15rem; margin: 0 0 0.75rem;">New Game+ (S1 vs. S2)</h3>
+        <div class="hero-banner-container" style="margin: 0 auto 1rem;" onclick="openLightbox('assets/mods/new-game-plus-s1-s2.jpg', 'Native Title Screen New Game+ — Suikoden I & II HD Remaster')">
+          <img src="assets/mods/new-game-plus-s1-s2.jpg" alt="Native Title Screen New Game+ for Suikoden I and Suikoden II HD Remaster" class="hero-banner-img" loading="lazy" width="1024" height="576" decoding="async">
+        </div>
+        <p style="color: var(--text-secondary); line-height: 1.65; font-size: 0.94rem; margin: 0 0 0.85rem;">
+          A single <strong>New Game+</strong> toggle on Title Screen Settings 2 covers both games. Once you have a cleared save, a localized <strong>NEW GAME+</strong> option appears right above <code>NEW GAME</code> and opens the Save/Load screen (works with Suikoden Fix decrypted saves and standard saves). Cancelling restores the Title Screen and focuses <strong>NEW GAME+</strong>; S2's Black Sword Rune ID was corrected (<code>10 &rarr; 14</code>). Story progress, event flags, and recruitments always reset.
+        </p>
+        <div style="overflow-x: auto; margin-bottom: 1.5rem;">
+          <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem; color: var(--text-secondary);">
+            <thead>
+              <tr style="border-bottom: 1px solid rgba(56, 189, 248, 0.3); text-align: left; color: var(--text-pure-white);">
+                <th style="padding: 0.55rem 0.75rem;">What Carries Over</th>
+                <th style="padding: 0.55rem 0.75rem;">Suikoden I</th>
+                <th style="padding: 0.55rem 0.75rem;">Suikoden II</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
+                <td style="padding: 0.5rem 0.75rem; color: var(--text-off-white);">Potch (Money)</td>
+                <td style="padding: 0.5rem 0.75rem;">Yes</td>
+                <td style="padding: 0.5rem 0.75rem;">Yes</td>
+              </tr>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
+                <td style="padding: 0.5rem 0.75rem; color: var(--text-off-white);">Storage / Warehouse</td>
+                <td style="padding: 0.5rem 0.75rem;">Yes &mdash; Rock's storage <strong>plus appraisal status</strong></td>
+                <td style="padding: 0.5rem 0.75rem;">Yes &mdash; Castle warehouse items &amp; remaining uses</td>
+              </tr>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
+                <td style="padding: 0.5rem 0.75rem; color: var(--text-off-white);">Character Progression</td>
+                <td style="padding: 0.5rem 0.75rem;">Yes &mdash; levels, EXP, HP/MP, stats, personal gear (KO'd restored to full HP)</td>
+                <td style="padding: 0.5rem 0.75rem;">Yes &mdash; levels, EXP, HP/MP, stats, armor, held items</td>
+              </tr>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
+                <td style="padding: 0.5rem 0.75rem; color: var(--text-off-white);">Weapons &amp; Runes</td>
+                <td style="padding: 0.5rem 0.75rem;">Yes &mdash; weapon level, socketed rune pieces, equipped rune &amp; XP</td>
+                <td style="padding: 0.5rem 0.75rem;">Yes &mdash; weapon level, attached weapon rune, equipped runes</td>
+              </tr>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
+                <td style="padding: 0.5rem 0.75rem; color: var(--text-off-white);">Kill Count</td>
+                <td style="padding: 0.5rem 0.75rem;">Not transferred</td>
+                <td style="padding: 0.5rem 0.75rem;"><strong>Yes</strong> &mdash; carried over per character</td>
+              </tr>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
+                <td style="padding: 0.5rem 0.75rem; color: var(--text-off-white);">Cooking Recipes</td>
+                <td style="padding: 0.5rem 0.75rem;">N/A</td>
+                <td style="padding: 0.5rem 0.75rem;"><strong>Yes</strong> &mdash; unlocked recipes carry over</td>
+              </tr>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
+                <td style="padding: 0.5rem 0.75rem; color: var(--text-off-white);">Suggestion Box Letters</td>
+                <td style="padding: 0.5rem 0.75rem;">N/A</td>
+                <td style="padding: 0.5rem 0.75rem;"><strong>Yes</strong> &mdash; letter progress carries over (timers/unread reset)</td>
+              </tr>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
+                <td style="padding: 0.5rem 0.75rem; color: var(--text-off-white);">Story-Granted True Runes</td>
+                <td style="padding: 0.5rem 0.75rem;"><strong>Soul Eater</strong> removed from Tir for Gregminster scene</td>
+                <td style="padding: 0.5rem 0.75rem;"><strong>Bright Shield &amp; Black Sword</strong> removed</td>
+              </tr>
+              <tr>
+                <td style="padding: 0.5rem 0.75rem; color: var(--text-off-white);">DLC Prompts on New Game</td>
+                <td style="padding: 0.5rem 0.75rem;">Skipped during New Game+ startup</td>
+                <td style="padding: 0.5rem 0.75rem;">Skipped during New Game+ startup</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="color: var(--accent-cyan, #38bdf8); font-size: 1.15rem; margin: 0 0 0.75rem;">Localization, Custom Objects, Portraits, Display &amp; Performance (S1 &amp; S2)</h3>
+        <ul style="color: var(--text-secondary); line-height: 1.7; font-size: 0.94rem; padding-left: 1.25rem; margin: 0 0 1.5rem; list-style: disc;">
+          <li><strong>Community Custom Language Packs (<code>CustomLanguagePackPatch</code> &amp; <code>LanguageTextDumpPatch</code>)</strong> <em>(Dec 18, 23&ndash;24)</em>: Zero-overhead loader (<code>PKCore/Languages/{packFolder}/</code>) with custom <code>.ttf</code>/<code>.otf</code> fonts, auto-matching, live Settings row, one-shot <code>DumpAllLanguageTexts</code> dumper, and guide.</li>
+          <li><strong>Suikoden I &amp; II Visual Custom Object Insertion</strong> <em>(Dec 16&ndash;17)</em>: Per-game JSON configs (<code>S1CustomObjectTexture.json</code> / <code>S2</code>), <code>NightTexture</code> &amp; <code>TimeOfDay</code> live transitions, submap injection, and duplicate guards.</li>
+          <li><strong>Lighter Texture Fixes via Custom Object Insertion</strong> <em>(Nov 25 &ndash; Dec 18)</em>: Replaces huge full-map textures with small targeted overlay textures wherever possible.</li>
+          <li><strong>Multi-Language Custom NPC Portrait System &amp; JSON Hot-Reload</strong> <em>(Dec 14, updated Dec 24)</em>: All 8 languages, embedded <code>PortraitNameAliases.json</code>, S1 expression variants, path-keyed caching, and zero-overhead <code>FileSystemWatcher</code> hot-reload.</li>
+          <li><strong>Suikoden II HD Magic &amp; Summon Effect Textures Are Back (<code>S2MagicEffectTexturePatch</code>)</strong> <em>(Dec 24)</em>: Custom summon textures (e.g. <code>Eff_tex_Summon_*</code>) supported again without stutter or crashes.</li>
+          <li><strong>World-Only Render Scaling (<code>ResolutionScale</code>) &amp; Borderless Taskbar Fix</strong> <em>(Dec 13, fixed Dec 23)</em>: Scales 3D/world cameras (<code>0.5</code>&ndash;<code>2.0</code>) while keeping UI/menus/portraits 100% native; full-monitor borderless windows allow taskbar auto-hide.</li>
+        </ul>
+
+        <h3 style="color: var(--accent-cyan, #38bdf8); font-size: 1.15rem; margin: 0 0 0.75rem;">Architecture, Consolidation &amp; Bug Fixes</h3>
+        <ul style="color: var(--text-secondary); line-height: 1.7; font-size: 0.94rem; padding-left: 1.25rem; margin: 0 0 1.25rem; list-style: disc;">
+          <li><strong>Event-Driven Patch Modernization &amp; Zero-Reflection</strong> <em>(Dec 13)</em>: Eliminated 10 per-frame polling loops, de-reflected <code>WarAbilityPatch</code> &amp; <code>S2CustomObjectInsertionPatch</code>, fixed <code>UIGallery02</code> sprite leak, hooked <code>TextMasterData.CurrentLanguage</code>, and upgraded <code>EnableDebugMenu2</code>.</li>
+          <li><strong>Diagnostics Cleanup</strong> <em>(Dec 18)</em>: Streamlined <code>[zz - Diagnostics]</code> from 11 entries to 4 (<code>DetailedLogs</code>, <code>LogReplaceableTextures</code>, <code>LogTextIDs</code>, <code>DumpAllLanguageTexts</code>) and removed legacy <code>cimgui</code> artifacts.</li>
+          <li><strong>Plugin Consolidation &amp; Migrations</strong> <em>(Nov 20, Dec 14)</em>: Folded <code>PKBattlePatch</code>, <code>PKButtonPrompts</code>, and <code>PKReplayPlus</code> into <code>PKCore</code>, and moved Rockaxe Escape Talisman (<code>vi06</code>) into <code>PKOpenPaths</code>.</li>
+        </ul>
+
+        <a href="project-kyaro-pc.html" class="btn btn-primary btn-sm">
+          <span>Explore Project Kyaro (PKCore) &rarr;</span>
         </a>
       </section>
 
       <hr class="rpg-divider">
 
-      <!-- SECTION 2: SUIKODEN II COMPANION PLUGIN UPDATES (PKOpenPaths, SquidFam & Bath Patch) -->
-      <section id="suikoden-companion-updates" style="margin-bottom: 2.25rem;">
+      <!-- SECTION 2: COMPANION SUIKODEN MODS -->
+      <section id="companion-and-editors-dec-2026" style="margin-bottom: 2.25rem;">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
-          <h2 style="color: var(--text-pure-white); font-size: 1.5rem; margin: 0;">Suikoden II Companion Plugin Updates</h2>
-          <span class="tag tag-cyan">BepInEx 6 Plugins</span>
+          <h2 style="color: var(--text-pure-white); font-size: 1.5rem; margin: 0;">Companion Suikoden Mods</h2>
+          <span class="tag tag-cyan">Dec 2026 Follow-Ups</span>
         </div>
 
         <div class="feature-grid">
-          <!-- Open Paths Mod (PKOpenPaths v1.1.0) -->
+          <!-- PKRecruitmentPatch -->
+          <article class="feature-card" style="display: flex; flex-direction: column;">
+            <a href="https://www.nexusmods.com/suikoden1and2hdremaster/mods/16" target="_blank" rel="noopener noreferrer" style="display: block; border-radius: 6px; overflow: hidden; margin-bottom: 0.85rem; border: 1px solid rgba(255,255,255,0.12);">
+              <img src="assets/mods/recruitment-patch-banner.jpg" alt="Early Recruitment Patch (PKRecruitmentPatch)" loading="lazy" width="600" height="338" style="width: 100%; height: auto; display: block;">
+            </a>
+            <div class="feature-card-header" style="justify-content: space-between;">
+              <span class="tag tag-emerald">Dec 15 &amp; 23&ndash;24</span>
+              <span class="tag font-mono">Nexus Mods</span>
+            </div>
+            <h3 class="feature-card-title" style="font-size: 1.15rem; margin: 0.4rem 0; color: #fff;">Early Recruitment Patch</h3>
+            <p class="feature-card-desc" style="flex-grow: 1; margin-bottom: 1rem;">
+              Recruit the other Toran General (Kasumi or Valeria) at the Castle HQ Dojo (<code>vk03_00</code>) with full fanfare and <code>BetterLeonaPatch</code> compatibility, plus authentic Riou spin/jump fanfares for the Flying Squirrels and Gabocha, Lebrante's shop fix, and a unified <code>MapEventPatchDispatcher</code>.
+            </p>
+            <a href="https://www.nexusmods.com/suikoden1and2hdremaster/mods/16" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="width: 100%; justify-content: center;">
+              <span>Download on Nexus Mods &rarr;</span>
+            </a>
+          </article>
+
+          <!-- PKOpenPaths v1.1.0 -->
           <article class="feature-card" style="display: flex; flex-direction: column;">
             <a href="https://www.nexusmods.com/suikoden1and2hdremaster/mods/17" target="_blank" rel="noopener noreferrer" style="display: block; border-radius: 6px; overflow: hidden; margin-bottom: 0.85rem; border: 1px solid rgba(255,255,255,0.12);">
               <img src="assets/mods/17-1745535249-663424833.png" alt="Open Paths Mod (PKOpenPaths v1.1.0)" loading="lazy" width="600" height="338" style="width: 100%; height: auto; display: block;">
             </a>
             <div class="feature-card-header" style="justify-content: space-between;">
-              <span class="tag tag-emerald">v1.1.0 &bull; Dec 14</span>
+              <span class="tag tag-emerald">v1.1.0 &bull; Dec 14&ndash;16</span>
               <span class="tag font-mono">Nexus Mods</span>
             </div>
-            <h3 class="feature-card-title" style="font-size: 1.15rem; margin: 0.4rem 0; color: #fff;">Open Paths Mod (PKOpenPaths)</h3>
-            <p class="feature-card-desc" style="margin-bottom: 0.75rem;">
-              In-memory <code>MACHICON.EventInit</code> shortcut &amp; obstacle solver expanded with two new standalone unlocks (individually toggleable in <code>faospark.pkopenpaths.cfg</code>):
+            <h3 class="feature-card-title" style="font-size: 1.15rem; margin: 0.4rem 0; color: #fff;">Open Paths Mod</h3>
+            <p class="feature-card-desc" style="flex-grow: 1; margin-bottom: 1rem;">
+              Lets you claim the hidden treasure behind Kyaro's Big Tree early without the post-final-boss flag, and adds the standalone Rockaxe Castle Escape Talisman (supporting both <code>vi06</code> and <code>vi08</code>) transferred out of PKCore.
             </p>
-            <ul style="color: var(--text-secondary); line-height: 1.6; font-size: 0.9rem; padding-left: 1.15rem; margin: 0 0 1rem; list-style: disc; flex-grow: 1;">
-              <li><strong>Kyaro Big Tree Early Treasure &amp; Overlook (<code>va05</code>/<code>va13</code>):</strong> Unlocks the <strong>Hunter Orb</strong>, <strong>Trio Painting</strong>, <strong>80 Potch</strong>, and Tenzan Pass scenic overlook without the post-final-boss flag&mdash;while keeping early-game Mukumuku recruitment and the <code>va13</code> prologue cutscene intact.</li>
-              <li><strong>Rockaxe Castle Dungeon Escape Talisman (<code>vi06</code>):</strong> Transferred from <code>PKCore</code> as a standalone patch allowing Escape Talisman exit to <code>vi06_00</code> after Rockaxe liberation.</li>
-              <li><strong>Existing Shortcuts Included:</strong> Auto-solved Cave of the Wind boulders (<code>vd06</code>), Tinto Mines shortcuts (<code>vg02</code>/<code>vg15</code>), and early Forest Village Armor Shop door unlock (<code>ve02</code>).</li>
-            </ul>
             <a href="https://www.nexusmods.com/suikoden1and2hdremaster/mods/17" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="width: 100%; justify-content: center;">
-              <span>Download PKOpenPaths v1.1.0 &rarr;</span>
+              <span>Download on Nexus Mods &rarr;</span>
             </a>
           </article>
 
-          <!-- SquidFam (Kraken Patch v1.3.0) -->
+          <!-- SquidFam -->
           <article class="feature-card" style="display: flex; flex-direction: column;">
             <a href="https://www.nexusmods.com/suikoden1and2hdremaster/mods/18" target="_blank" rel="noopener noreferrer" style="display: block; border-radius: 6px; overflow: hidden; margin-bottom: 0.85rem; border: 1px solid rgba(255,255,255,0.12);">
-              <img src="assets/mods/kraken-patch-banner.jpg" alt="SquidFam Kraken Patch v1.3.0" loading="lazy" width="600" height="338" style="width: 100%; height: auto; display: block;">
+              <img src="assets/mods/kraken-patch-banner.jpg" alt="SquidFam Kraken Patch" loading="lazy" width="600" height="338" style="width: 100%; height: auto; display: block;">
             </a>
             <div class="feature-card-header" style="justify-content: space-between;">
-              <span class="tag tag-emerald">v1.3.0</span>
+              <span class="tag tag-emerald">Dec 17&ndash;18</span>
               <span class="tag font-mono">Nexus Mods</span>
             </div>
-            <h3 class="feature-card-title" style="font-size: 1.15rem; margin: 0.4rem 0; color: #fff;">Kraken Patch (SquidFam)</h3>
-            <p class="feature-card-desc" style="margin-bottom: 0.75rem;">
-              Major overhaul introducing <strong>Genuine Non-Star Family Recruitment</strong> at Castle HQ Docks (<code>vk22</code>)&mdash;replacing the old legacy spoof mode:
+            <h3 class="feature-card-title" style="font-size: 1.15rem; margin: 0.4rem 0; color: #fff;">Kraken Patch</h3>
+            <p class="feature-card-desc" style="flex-grow: 1; margin-bottom: 1rem;">
+              Adds 8-language epilogue ending cards for Abizboah, Rulodia, and Chuchara alongside PKCore's Squirrel Squad cards, fixes the end-of-credits crash, and adds automatic beast-star self-healing on map load.
             </p>
-            <ul style="color: var(--text-secondary); line-height: 1.6; font-size: 0.9rem; padding-left: 1.15rem; margin: 0 0 1rem; list-style: disc; flex-grow: 1;">
-              <li><strong>Triple Jump Fanfare:</strong> Abizboah (Lv 46), Rulodia (Lv 40), and Chuchara (Lv 40) each get their own Riou spin/jump fanfare, native join banner, and vanilla levels without consuming Listening Crystals.</li>
-              <li><strong>Rewritten 8-Language Dialogue:</strong> Updated HQ Docks recruitment cutscene and all 3 phases of ambient dialogue, plus optional Bright Shield Rune translated kraken lines and Tinto Mines routes.</li>
-              <li><strong>Auto-Sync &amp; Fixes:</strong> Auto-sets Tinto Mines flags, self-heals existing saves, caps beast Star credit cleanly at 2 Stars, and fixes early Chuchara map-init trigger timing.</li>
-            </ul>
             <a href="https://www.nexusmods.com/suikoden1and2hdremaster/mods/18" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="width: 100%; justify-content: center;">
-              <span>Download SquidFam v1.3.0 &rarr;</span>
+              <span>Download on Nexus Mods &rarr;</span>
             </a>
           </article>
 
-          <!-- S2 NPC Bath Patch (PKS2BathNPCPatch v1.0.5) -->
+          <!-- PKS2BathNPCPatch -->
           <article class="feature-card" style="display: flex; flex-direction: column;">
             <a href="https://www.nexusmods.com/suikoden1and2hdremaster/mods/44" target="_blank" rel="noopener noreferrer" style="display: block; border-radius: 6px; overflow: hidden; margin-bottom: 0.85rem; border: 1px solid rgba(255,255,255,0.12);">
-              <img src="assets/mods/npc-bath-patch-banner.jpg" alt="S2 NPC Bath Patch v1.0.5" loading="lazy" width="600" height="338" style="width: 100%; height: auto; display: block;">
+              <img src="assets/mods/npc-bath-patch-banner.jpg" alt="S2 NPC Bath Patch (PKS2BathNPCPatch)" loading="lazy" width="600" height="338" style="width: 100%; height: auto; display: block;">
             </a>
             <div class="feature-card-header" style="justify-content: space-between;">
-              <span class="tag tag-emerald">v1.0.5</span>
+              <span class="tag tag-emerald">Dec 17&ndash;18</span>
               <span class="tag font-mono">Nexus Mods</span>
             </div>
-            <h3 class="feature-card-title" style="font-size: 1.15rem; margin: 0.4rem 0; color: #fff;">S2 NPC Bath Patch (PKS2BathNPCPatch)</h3>
-            <p class="feature-card-desc" style="margin-bottom: 0.75rem;">
-              Stability, sprite-integrity, and native vignette protection updates for non-combatant Castle NPC bathhouse visitors:
+            <h3 class="feature-card-title" style="font-size: 1.15rem; margin: 0.4rem 0; color: #fff;">S2 NPC Bath Patch</h3>
+            <p class="feature-card-desc" style="flex-grow: 1; margin-bottom: 1rem;">
+              Fixes crashes when visiting the bathhouse with non-combatant NPC guests, cleanly restores your combat party before <code>FuroEnd</code>, and adds a live toggle right inside PKCore's in-game Settings menu.
             </p>
-            <ul style="color: var(--text-secondary); line-height: 1.6; font-size: 0.9rem; padding-left: 1.15rem; margin: 0 0 1rem; list-style: disc; flex-grow: 1;">
-              <li><strong><code>FuroEnd</code> Non-Combatant HP Guard (v1.0.5):</strong> Guards <code>G2_SYS.G2_chara_hp</code> against Castle NPC IDs (<code>&gt;= 83</code>) and 8-bather <code>G2_hoka</code> slots, preventing <code>IndexOutOfRangeException</code> errors after bathing.</li>
-              <li><strong>Forensic Sprite Audit (v1.0.2&ndash;v1.0.4):</strong> Audited all bathhouse atlases and purged unfinished/placeholder Konami sprites (Tony, Marlowe, Gilbert, Boris, Gremio, Yam Koo, Hans, Jude, Maximillian) while keeping Pilika intact.</li>
-              <li><strong>Native Vignette &amp; Gender Routing:</strong> Protects all 4 vanilla bathhouse cutscenes (Flik/Viktor/Nina/Muscle Men) and scopes gender routing strictly to Castle NPCs.</li>
-            </ul>
             <a href="https://www.nexusmods.com/suikoden1and2hdremaster/mods/44" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="width: 100%; justify-content: center;">
-              <span>Download Bath Patch v1.0.5 &rarr;</span>
+              <span>Download on Nexus Mods &rarr;</span>
+            </a>
+          </article>
+
+          <!-- PKTenzanPassPatch -->
+          <article class="feature-card" style="display: flex; flex-direction: column;">
+            <a href="https://www.nexusmods.com/suikoden1and2hdremaster/mods/36" target="_blank" rel="noopener noreferrer" style="display: block; border-radius: 6px; overflow: hidden; margin-bottom: 0.85rem; border: 1px solid rgba(255,255,255,0.12);">
+              <img src="assets/mods/36-1792952016-523926006.png" alt="Tenzan Pass Patch (PKTenzanPassPatch)" loading="lazy" width="600" height="338" style="width: 100%; height: auto; display: block;">
+            </a>
+            <div class="feature-card-header" style="justify-content: space-between;">
+              <span class="tag tag-emerald">v1.0.2 &bull; Dec 18&ndash;19</span>
+              <span class="tag font-mono">Nexus Mods</span>
+            </div>
+            <h3 class="feature-card-title" style="font-size: 1.15rem; margin: 0.4rem 0; color: #fff;">PKTenzanPassPatch</h3>
+            <p class="feature-card-desc" style="flex-grow: 1; margin-bottom: 1rem;">
+              Enemies in Tenzan Pass no longer lose their regular drops when the Cyclone Rune drops from battle. Updated map transition and Cyclone Rune drop handling in <code>TenzanPassEncounterPatch</code>.
+            </p>
+            <a href="https://www.nexusmods.com/suikoden1and2hdremaster/mods/36" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="width: 100%; justify-content: center;">
+              <span>Download on Nexus Mods &rarr;</span>
+            </a>
+          </article>
+
+          <!-- PKRuneSagePlus -->
+          <article class="feature-card" style="display: flex; flex-direction: column;">
+            <a href="https://www.nexusmods.com/suikoden1and2hdremaster/mods/38" target="_blank" rel="noopener noreferrer" style="display: block; border-radius: 6px; overflow: hidden; margin-bottom: 0.85rem; border: 1px solid rgba(255,255,255,0.12);">
+              <img src="assets/mods/38-1793028178-661169028.png" alt="Rune Sage Plus (PKRuneSagePlus)" loading="lazy" width="600" height="338" style="width: 100%; height: auto; display: block;">
+            </a>
+            <div class="feature-card-header" style="justify-content: space-between;">
+              <span class="tag tag-cyan">v1.1.0 &bull; Nov 12</span>
+              <span class="tag font-mono">Nexus Mods</span>
+            </div>
+            <h3 class="feature-card-title" style="font-size: 1.15rem; margin: 0.4rem 0; color: #fff;">PKRuneSagePlus</h3>
+            <p class="feature-card-desc" style="flex-grow: 1; margin-bottom: 1rem;">
+              Adds Remote Castle Rune Master access in Suikoden I (<code>Right Stick Down</code> / <code>F7</code>, migrated from PKCore) and stocks all 5 socketable Elemental Weapon Pieces in Jeane's Level 1 shop.
+            </p>
+            <a href="https://www.nexusmods.com/suikoden1and2hdremaster/mods/38" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="width: 100%; justify-content: center;">
+              <span>Download on Nexus Mods &rarr;</span>
             </a>
           </article>
         </div>
@@ -213,74 +435,24 @@
 
       <hr class="rpg-divider">
 
-      <!-- SECTION 3: SUIKODEN I & II SAVE EDITORS (Bright Shield v2.1.2 & Soul Eater v0.2.0) -->
-      <section id="save-editors-update" style="margin-bottom: 2.25rem;">
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
-          <h2 style="color: var(--text-pure-white); font-size: 1.5rem; margin: 0;">Suikoden I &amp; II Save Editors &mdash; Bright Shield v2.1.2 &amp; Soul Eater v0.2.0</h2>
-          <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
-            <span class="tag tag-emerald">New Release + Update</span>
-            <span class="tag font-mono">Native Rust Desktop</span>
+      <!-- COMPACT ARCHIVE LINK BLOCK: DEC 14, 2026 -->
+      <section id="december-updates-archive" style="margin-bottom: 1.25rem;">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding: 1.1rem 1.35rem; background: rgba(13, 23, 40, 0.75); border: 1px solid rgba(56, 189, 248, 0.25); border-left: 4px solid var(--accent-cyan, #38bdf8); border-radius: 8px;">
+          <div>
+            <div style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); font-weight: 600; margin-bottom: 0.2rem;">
+              Previous Updates Archive &bull; Dec 14, 2026
+            </div>
+            <div style="color: var(--text-pure-white); font-weight: 600; font-size: 0.98rem;">
+              PKRecruitmentPatch v5, Companion Plugins, Save Editors &amp; ECR Enhanced
+            </div>
           </div>
-        </div>
-
-        <div class="feature-grid" style="margin-bottom: 1.15rem;">
-          <div class="hero-banner-container" style="margin: 0;" onclick="openLightbox('assets/mods/suisaveeditor-banner.png', 'Bright Shield Save Editor (Suikoden II — v2.1.2)')">
-            <img src="assets/mods/suisaveeditor-banner.png" alt="Bright Shield Save Editor Banner" class="hero-banner-img" loading="lazy" width="600" height="338" decoding="async">
-          </div>
-          <div class="hero-banner-container" style="margin: 0;" onclick="openLightbox('assets/mods/souleater-banner.webp', 'Soul Eater Save Editor (Suikoden I — v0.2.0)')">
-            <img src="assets/mods/souleater-banner.webp" alt="Soul Eater Save Editor Banner" class="hero-banner-img" loading="lazy" width="600" height="338" decoding="async">
-          </div>
-        </div>
-
-        <ul style="color: var(--text-secondary); line-height: 1.7; font-size: 0.95rem; padding-left: 1.25rem; margin: 0 0 1.25rem; list-style: disc;">
-          <li><strong>New &mdash; Soul Eater Save Editor (Suikoden I, v0.1.0 &rarr; v0.2.0):</strong> Brand-new native Rust desktop save editor (<code>SoulEater.exe</code>) built in the shared workspace with all 130 embedded S1 portraits, silent immutable <code>backups/*.bak</code> diff/restore &amp; <code>.zip</code> snapshots, full General / Recruits / Combatants / Weapon Rune Pieces / Key Items &amp; Rock's Warehouse / Castle HQ (with exact collectible locations) / Event Flags editing, <strong>9-language localization</strong>, BrightShield-parity themes &amp; keyboard shortcuts, and 18 corrected character IDs.</li>
-          <li><strong>Bright Shield Save Editor (Suikoden II, v2.1.1 &rarr; v2.1.2):</strong> Fixed <strong>Unappraised Inventory Item decoding</strong> (<code>use_cnt</code> bit 7 / <code>0x80</code>) so unappraised antiques and base items display under their true category instead of Food, corrected <strong>Guardian Deity blueprint &amp; statue bit mapping</strong> (<code>parts_no</code> segments and swapped Rabbit/Turtle nibbles), added <strong>Kraken Family</strong> (Chuchara, Abizboah, Rulodia) and fixed <strong>Feather &amp; Ayda</strong> recruitment story-flag resets, and added the <strong>Clive Quest Event Timer</strong> plus <strong>Tetsu's Bath House Decor &amp; Cutscene Presets</strong>.</li>
-        </ul>
-
-        <a href="project-suisaveeditor.html" class="btn btn-primary btn-sm">
-          <span>Visit Save Editors Project Page &rarr;</span>
-        </a>
-      </section>
-
-      <hr class="rpg-divider">
-
-      <!-- SECTION 4: EIYUDEN CHRONICLE: RISING — ECR ENHANCED -->
-      <section id="ecr-enhanced-update" style="margin-bottom: 2.25rem;">
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
-          <h2 style="color: var(--text-pure-white); font-size: 1.5rem; margin: 0;">Eiyuden Chronicle: Rising &mdash; ECR Enhanced</h2>
-          <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
-            <span class="tag tag-emerald">New Project</span>
-            <span class="tag font-mono">BepInEx 6 (Mono)</span>
-          </div>
-        </div>
-
-        <div class="hero-banner-container" style="margin: 0 auto 1.25rem;" onclick="openLightbox('assets/ecr/ecr-enhanced-cover.webp', 'ECR Enhanced — Eiyuden Chronicle: Rising Mod & Performance Suite')">
-          <img src="assets/ecr/ecr-enhanced-cover.webp" alt="ECR Enhanced Cover Banner" class="hero-banner-img" loading="lazy" width="1024" height="576" decoding="async">
-        </div>
-
-        <p style="color: var(--text-secondary); line-height: 1.65; font-size: 0.95rem; margin: 0 0 1rem;">
-          What started as a simple PlayStation button-prompt mod evolved into a full QoL, gameplay, texture, and URP performance suite for <em>Eiyuden Chronicle: Rising</em>&mdash;with full <strong>Steam Deck / Proton</strong> support and a live <code>F1</code> / <code>L3 + R3</code> overlay menu localized in all <strong>11 in-game languages</strong>:
-        </p>
-
-        <ul style="color: var(--text-secondary); line-height: 1.7; font-size: 0.95rem; padding-left: 1.25rem; margin: 0 0 1.25rem; list-style: disc;">
-          <li><strong>Quality of Life:</strong> Up to <strong>100 scrollable manual save slots</strong> with cleared-save highlights, <strong>Expanded Baqua Limit (999,999,999)</strong>, <strong>Unlimited Resource Bag</strong>, <strong>Title Screen Backgrounds</strong> (<code>Vanilla</code> / rebuilt <code>New Nevaeh</code> / <code>Plain</code>), <strong>Town Party Swap</strong> (<code>L1</code>/<code>LB</code>), <strong>True Pause</strong> across gameplay/cutscenes/dialogue, Auto-Advance Dialogue, Fullscreen Cutscenes, Skip Startup Logos, Easy Fishing, Loot Magnet, and Soft Reset.</li>
-          <li><strong>Optional Gameplay Tweaks &amp; Hotkeys:</strong> Enemy HP, EXP, Baqua, and Loot multipliers, Guaranteed Drops &amp; Rare Drops, Infinite Health, Zero Cooldown Isha, Always Critical, and Stealth Mode&mdash;all off by default and toggleable on the fly via <code>F2</code>&ndash;<code>F12</code> with native sliding HUD notifications.</li>
-          <li><strong>UI, Custom Textures &amp; URP Performance Suite:</strong> PS5 / PS4 / Switch / Xbox / Custom button prompts, custom texture overrides (<code>.dds</code>/<code>.png</code>/<code>.jpg</code>) &amp; one-shot exporter, independent 3D Resolution Scale (keeping 2D UI native), Half-Rate/Off Water Reflections, Nintendo Switch background LODs, Shadow/Light controls, granular Post-Processing &amp; 3D effect toggles (DoF, God Rays, Fog, Vignette, SSAO, Bloom, Blur, HDR), particle cleanup bug fix, plus optional access to the retail build's hidden <strong>Developer Debug Menus</strong>.</li>
-        </ul>
-
-        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
-          <a href="project-ecr-enhanced.html" class="btn btn-primary btn-sm">
-            <span>View ECR Enhanced Project Page &rarr;</span>
-          </a>
-          <a href="https://www.nexusmods.com/eiyudenchroniclerising/mods/2" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
-            <span>Download on Nexus Mods &rarr;</span>
+          <a href="blog.html#2026-december-suikoden-and-ecr-enhanced-updates" class="btn btn-secondary btn-sm">
+            <span>Read Archived Update &rarr;</span>
           </a>
         </div>
       </section>
 
-      <hr class="rpg-divider">
-
-      <!-- COMPACT ARCHIVE LINK BLOCK -->
+      <!-- COMPACT ARCHIVE LINK BLOCK: NOV 27, 2026 -->
       <section id="previous-updates-archive" style="margin-bottom: 1.25rem;">
         <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding: 1.1rem 1.35rem; background: rgba(13, 23, 40, 0.75); border: 1px solid rgba(56, 189, 248, 0.25); border-left: 4px solid var(--accent-cyan, #38bdf8); border-radius: 8px;">
           <div>
