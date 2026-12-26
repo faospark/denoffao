@@ -151,7 +151,7 @@
               </svg>
               <span class="jump-box-title">Quick Jump Box</span>
             </div>
-            <span class="tag tag-cyan" style="font-size: 0.7rem; padding: 0.2rem 0.5rem; text-shadow: none;">11 Links</span>
+            <span class="tag tag-cyan" style="font-size: 0.7rem; padding: 0.2rem 0.5rem; text-shadow: none;">12 Links</span>
           </div>
 
           <div class="jump-box-links">
@@ -178,6 +178,11 @@
             <a href="#known-bugs" class="jump-box-link">
               <span class="jump-box-dot"></span>
               <span class="jump-box-label">Known Bugs &amp; Fixes <span class="jump-box-sub">Troubleshooting Notes</span></span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="jump-box-arrow"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </a>
+            <a href="#faq" class="jump-box-link">
+              <span class="jump-box-dot" style="background: #38bdf8; box-shadow: 0 0 6px #38bdf8;"></span>
+              <span class="jump-box-label">FAQ <span class="jump-box-sub">25 Common Questions</span></span>
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="jump-box-arrow"><polyline points="9 18 15 12 9 6"></polyline></svg>
             </a>
             <a href="#disclosures" class="jump-box-link">
@@ -410,57 +415,34 @@
         <pre class="changelog-prebox"><code><strong style="color: #38bdf8; font-size: 0.95rem;">Features General</strong>
 - Retexture Framework (PNG, JPG, TGA, and compressed DDS with BC1/BC3/BC7 support)
 - Comprehensive Portraits Framework (Multi-language 8-language support, name aliases, S1 expression variants, live JSON hot-reload) [Updated]
-- Community Custom Language Packs &amp; Text Dumper (UTF-8 JSON packs + optional .ttf/.otf fonts in PKCore/Languages/) [New]
+- Community Custom Language Packs &amp; Text Dumper (UTF-8 JSON packs + optional .ttf/.otf fonts in PKCore/Languages/) <span style="color: #fb923c; font-weight: 600;">[New]</span>
 - Texture Variant Support
 - YOU can create mods on top of this mod as base
 - Sound Swap Feature
 - SpriteAtlas Loose File Interception Framework
 
 <strong style="color: #34d399; font-size: 0.95rem;">Toggleable Options (Change them live in-game via Settings, or via "{gameroot}\BepInEx\config\faospark.pkcore.cfg")</strong>
-- In-Game Settings Menu Integration (35+ PKCore options in 9 languages, instant live apply, plus Title Screen Settings 2) [New]
-- Native New Game+ (Suikoden I &amp; II) [New]
-- Live Town Minimaps (Restored Cut Feature, Suikoden I &amp; II) [New]
+
+<strong style="color: #93c5fd; font-size: 0.9rem;">[Both Games — Suikoden I &amp; II]</strong>
+- In-Game Settings Menu Integration (35+ PKCore options in 9 languages, instant live apply, plus Title Screen Settings 2) <span style="color: #fb923c; font-weight: 600;">[New]</span>
+- Native New Game+ (Suikoden I &amp; II) <span style="color: #fb923c; font-weight: 600;">[New]</span>
+- Live Town Minimaps (Restored Cut Feature, Suikoden I &amp; II) <span style="color: #fb923c; font-weight: 600;">[New]</span>
 - Upscaled Smooth Sprites AKA Project Kyaro Sprites (can be toggled live in-game)
-- Built-In Project Kyaro Colors Preset (Clarity, Curves, and Vibrance natively without ReShade) [New]
-- Procedural CRT Filter Overlay (Off / Subtle / Classic / Heavy) [New]
-- Screenshot &amp; Project Kyaro Colors Hotkeys (Numpad - / Numpad * with Toast Notifications) [New]
+- Built-In Project Kyaro Colors Preset (Clarity, Curves, and Vibrance natively without ReShade) <span style="color: #fb923c; font-weight: 600;">[New]</span>
+- Procedural CRT Filter Overlay (Off / Subtle / Classic / Heavy) <span style="color: #fb923c; font-weight: 600;">[New]</span>
+- Screenshot &amp; Project Kyaro Colors Hotkeys (Numpad - / Numpad * with Toast Notifications) <span style="color: #fb923c; font-weight: 600;">[New]</span>
 - Disable Sprite Post-Processing (Prevents white outlines and sprite seams)
 - Enhanced Save Window (Unified party portraits, area backdrops, accurate 108/108 gold star counts, auto-save colors, circular scrollbar) [Updated]
-- Stats Menu Unite Attack Info Box (Suikoden I &amp; II) [New]
-- Elemental Rune Affinities Panel on Runes Menu (Suikoden II) [New]
-- Classic PS1 Default Window Sets (Suikoden I &amp; II) [New]
+- Stats Menu Unite Attack Info Box (Suikoden I &amp; II) <span style="color: #fb923c; font-weight: 600;">[New]</span>
+- Classic PS1 Default Window Sets (Suikoden I &amp; II) <span style="color: #fb923c; font-weight: 600;">[New]</span>
 - Show Battle Party Max HP (Suikoden I &amp; II)
 - Show Enemy Level &amp; HP in Battle (Suikoden I &amp; II)
 - Battle Camera FOV / Zoom-Out (Suikoden I &amp; II)
-- Battle Position Adjustments (Suikoden II)
-- Character Battle Range Overrides (Suikoden II)
+- Battle Position Adjustments (Suikoden I &amp; II)
 - Memory Auto-Battle (Suikoden I &amp; II) [Updated]
 - Smart After-Battle Healing (Suikoden I &amp; II) [Updated]
-- Alert Rune Enhancement &amp; Purple Dual Aura with Fury Rune (Suikoden II) [New]
-- Large Encounter Mode (Increased / Highest enemy formations, Suikoden II) [New]
-- Female Combatant Growth Boost (Suikoden II) [New]
-- Low-Tier Character Stat Growth Rebalance (Suikoden II) [New]
-- Medicine Rune + Dragon Incense Synergy (Suikoden II) [New]
-- Hero True Rune Spell Unlock (Soul Eater &amp; Bright Shield, Suikoden I &amp; II) [New]
-- Remove 1-Time Use Limit on Certain Command Runes (Trick, Groundhog, Spider Slay, Angry Dragon) (Suikoden II)
-- Remove Mandatory Self-Unbalance on Certain Command Runes (Swallow, Fire Breath, Mayfly, White Tiger, Blue Drop, Twin Ring, Gozu, Trick) (Suikoden II)
-- Bright Shield Rune Enhancement (Rank A affinity, Great Blessing Clay Guardian DEF buff, Shining Light recruit-count bonus damage, stacked Battle Oath Anger + Awakened) (Suikoden II) [Updated]
-- Save General Kiba &amp; L'Renouille War Unit (with Sign of Forgiveness glow, earlier dialogue, and 9-language epilogue lines) (Suikoden II) [Updated]
-- Squirrel Squad Ending Cards (Makumaku, Mikumiku, Mekumeku, Mokumoku in 9 languages) (Suikoden II) [New]
-- Independent Castle Bathhouse Upgrade (Suikoden II) [New]
-- Rope Climbing Minigame Enhancements (Hold R1 to roll 6, 1st Place Winner Takes All) (Suikoden II) [New]
-- Hai Yo's Kitchen All Seasonings (Suikoden II) [New]
-- Infinite Cook-Off Match Loop &amp; Cooldown Bypass / Menu Board "Today's Special" (Suikoden II) [Updated]
-- Live Cook-Off Score Helper &amp; Optimal Menu Recommendations (with "!" gamble dish markers) (Suikoden II) [Updated]
-- Clive's Pursuit Quest Replay Loop (Suikoden II)
-- Final Boss Gauntlet Replay with Per-Boss Toggles (Suikoden II)
-- Epilogue Leona &amp; Castle Minigames Restoration (Suikoden II)
-- Guardian Deity Repeatable Rewards &amp; Assembled 3D Statue Fix (Suikoden II)
-- Expanded Suikoden I Event Viewer (+8 Story Scenes &amp; Additional Event Effects) [New]
-- Apple Party Switching at Toran Castle HQ (Suikoden I) [New]
+- Hero True Rune Spell Unlock (Soul Eater &amp; Bright Shield, Suikoden I &amp; II) <span style="color: #fb923c; font-weight: 600;">[New]</span>
 - Live Configuration Hot-Reloading
-- Split Colored Intro &amp; Colored Flashbacks (Suikoden II) [Updated]
-- Boosted War Battles with Apple Formation Menu Sync (Suikoden II)
 - Button Controller Prompt Support (PS4, PS5, Generic, Switch, Xbox, and Custom controllers; synced with Manual Controls page) [Updated]
 - Alternative Launcher (based on unused/Beta in-game assets)
 - PSP Launcher (Based on PSP version title screen)
@@ -473,19 +455,48 @@
 - Customizable Save Point Crystal Color
 - Enhanced Save Point Glow (Enhanced pulsing halo aura / Vanilla / Off) [Updated]
 - Disable World Map Clouds and Map Sun Rays
-- Scaled-Down Mini-World Map (Suikoden I)
-- Alternative Run Animation for Tir (Project Kyaro Sprites)
-- Restore Bamboo Fence at Mercenary Fortress
 - Anti-Aliasing (SMAA)
 - Sprite Filtering
-- Restored Unused Developer Debug Content (S1 War Debug Boot Menu F9 &amp; S2 Kyaro Town Debug Runes, off by default) [New]
+- Restored Unused Developer Debug Content (S1 War Debug Boot Menu F9 &amp; S2 Kyaro Town Debug Runes, off by default) <span style="color: #fb923c; font-weight: 600;">[New]</span>
+
+<strong style="color: #fca5a5; font-size: 0.9rem;">[Suikoden I Only]</strong>
+- Expanded Suikoden I Event Viewer (+8 Story Scenes &amp; Additional Event Effects) <span style="color: #fb923c; font-weight: 600;">[New]</span>
+- Apple Party Switching at Toran Castle HQ (Suikoden I) <span style="color: #fb923c; font-weight: 600;">[New]</span>
+- Scaled-Down Mini-World Map (Suikoden I)
+- Alternative Run Animation for Tir (Project Kyaro Sprites)
+
+<strong style="color: #fcd34d; font-size: 0.9rem;">[Suikoden II Only]</strong>
+- Elemental Rune Affinities Panel on Runes Menu (Suikoden II) <span style="color: #fb923c; font-weight: 600;">[New]</span>
+- Character Battle Range Overrides (Suikoden II)
+- Alert Rune Enhancement &amp; Purple Dual Aura with Fury Rune (Suikoden II) <span style="color: #fb923c; font-weight: 600;">[New]</span>
+- Large Encounter Mode (Increased / Highest enemy formations, Suikoden II) <span style="color: #fb923c; font-weight: 600;">[New]</span>
+- Female Combatant Growth Boost (Suikoden II) <span style="color: #fb923c; font-weight: 600;">[New]</span>
+- Low-Tier Character Stat Growth Rebalance (Suikoden II) <span style="color: #fb923c; font-weight: 600;">[New]</span>
+- Medicine Rune + Dragon Incense Synergy (Suikoden II) <span style="color: #fb923c; font-weight: 600;">[New]</span>
+- Remove 1-Time Use Limit on Certain Command Runes (Trick, Groundhog, Spider Slay, Angry Dragon) (Suikoden II)
+- Remove Mandatory Self-Unbalance on Certain Command Runes (Swallow, Fire Breath, Mayfly, White Tiger, Blue Drop, Twin Ring, Gozu, Trick) (Suikoden II)
+- Bright Shield Rune Enhancement (Rank A affinity, Great Blessing Clay Guardian DEF buff, Shining Light recruit-count bonus damage, stacked Battle Oath Anger + Awakened) (Suikoden II) [Updated]
+- Save General Kiba &amp; L'Renouille War Unit (with Sign of Forgiveness glow, earlier dialogue, and 9-language epilogue lines) (Suikoden II) [Updated]
+- Squirrel Squad Ending Cards (Makumaku, Mikumiku, Mekumeku, Mokumoku in 9 languages) (Suikoden II) <span style="color: #fb923c; font-weight: 600;">[New]</span>
+- Independent Castle Bathhouse Upgrade (Suikoden II) <span style="color: #fb923c; font-weight: 600;">[New]</span>
+- Rope Climbing Minigame Enhancements (Hold R1 to roll 6, 1st Place Winner Takes All) (Suikoden II) <span style="color: #fb923c; font-weight: 600;">[New]</span>
+- Hai Yo's Kitchen All Seasonings (Suikoden II) <span style="color: #fb923c; font-weight: 600;">[New]</span>
+- Infinite Cook-Off Match Loop &amp; Cooldown Bypass / Menu Board "Today's Special" (Suikoden II) [Updated]
+- Live Cook-Off Score Helper &amp; Optimal Menu Recommendations (with "!" gamble dish markers) (Suikoden II) [Updated]
+- Clive's Pursuit Quest Replay Loop (Suikoden II)
+- Final Boss Gauntlet Replay with Per-Boss Toggles (Suikoden II)
+- Epilogue Leona &amp; Castle Minigames Restoration (Suikoden II)
+- Guardian Deity Repeatable Rewards &amp; Assembled 3D Statue Fix (Suikoden II)
+- Split Colored Intro &amp; Colored Flashbacks (Suikoden II) [Updated]
+- Boosted War Battles with Apple Formation Menu Sync (Suikoden II)
+- Restore Bamboo Fence at Mercenary Fortress
 
 <strong style="color: #f59e0b; font-size: 0.95rem;">Performance Features</strong>
 - Smart Texture Memory Caching (Keeps RAM usage low)
 - World-Only Resolution Scaling with Native UI (Scales world cameras while keeping UI, menus, and portraits crisp) [Updated]
 - Texture Manifest Cache (Only use when you are experiencing slow game boot up)
 - Native DDS Texture Compression (BC1 / BC3 / BC7 for lower VRAM and fast loading)
-- Event-Driven Modernization (Eliminated per-frame polling loops in favor of native Harmony hooks) [New]
+- Event-Driven Modernization (Eliminated per-frame polling loops in favor of native Harmony hooks) <span style="color: #fb923c; font-weight: 600;">[New]</span>
 
 <strong style="color: #eab308; font-size: 0.95rem;">Baked-In Enhancements</strong>
 - Automatic Text Placeholder Replacement (Protagonist &amp; HQ names auto-synced from save files)
@@ -529,32 +540,16 @@
         <div class="section-head-row">
           <div>
             <h2 style="color: var(--text-pure-white); font-size: 1.55rem; margin: 0 0 0.25rem;">Installation [Very Important!!!]</h2>
-            <p style="color: var(--text-secondary); margin: 0; font-size: 0.92rem;">Follow these 4 simple steps to ensure a flawless setup.</p>
+            <p style="color: var(--text-secondary); margin: 0; font-size: 0.92rem;">Follow these 3 simple steps to ensure a flawless setup.</p>
           </div>
-          <span class="tag tag-emerald">Easy 4-Step Process</span>
+          <span class="tag tag-emerald">Easy 3-Step Process</span>
         </div>
 
         <div style="display: flex; flex-direction: column; gap: 1rem; margin: 1.25rem 0;">
           <!-- Step 1 -->
-          <div style="background: rgba(239, 68, 68, 0.05); border: 1px solid rgba(239, 68, 68, 0.25); border-radius: 8px; padding: 1.25rem;">
-            <h4 style="color: #f87171; margin: 0 0 0.5rem; font-size: 1.05rem;">
-              Step 1: Remove Old Files (If you were using an old Special K version)
-            </h4>
-            <p style="color: var(--text-secondary); font-size: 0.9rem; margin: 0 0 0.75rem;">
-              Delete the following files and folders from your game directory:
-            </p>
-            <ul style="margin: 0; padding-left: 1.25rem; color: #fca5a5; font-family: ui-monospace, monospace; font-size: 0.85rem; line-height: 1.6; list-style: none;">
-              <li><svg width="10" height="10" viewBox="0 0 352 512" fill="currentColor" style="vertical-align: -1px; margin-right: 6px; color: #f87171;"><path d="M242.72 256l100.07-100.07c12.28-12.28 12.28-32.19 0-44.48l-22.24-22.24c-12.28-12.28-32.19-12.28-44.48 0L176 189.28 75.93 89.21c-12.28-12.28-32.19-12.28-44.48 0L9.21 111.45c-12.28 12.28-12.28 32.19 0 44.48L109.28 256 9.21 356.07c-12.28 12.28-12.28 32.19 0 44.48l22.24 22.24c12.28 12.28 32.2 12.28 44.48 0L176 322.72l100.07 100.07c12.28 12.28 32.2 12.28 44.48 0l22.24-22.24c12.28-12.28 12.28-32.19 0-44.48L242.72 256z"/></svg><code>BepInEx/plugins/PKextended.dll</code></li>
-              <li><svg width="10" height="10" viewBox="0 0 352 512" fill="currentColor" style="vertical-align: -1px; margin-right: 6px; color: #f87171;"><path d="M242.72 256l100.07-100.07c12.28-12.28 12.28-32.19 0-44.48l-22.24-22.24c-12.28-12.28-32.19-12.28-44.48 0L176 189.28 75.93 89.21c-12.28-12.28-32.19-12.28-44.48 0L9.21 111.45c-12.28 12.28-12.28 32.19 0 44.48L109.28 256 9.21 356.07c-12.28 12.28-12.28 32.19 0 44.48l22.24 22.24c12.28 12.28 32.2 12.28 44.48 0L176 322.72l100.07 100.07c12.28 12.28 32.2 12.28 44.48 0l22.24-22.24c12.28-12.28 12.28-32.19 0-44.48L242.72 256z"/></svg><code>BepInEx/config/faospark.pkextended.cfg</code></li>
-              <li><svg width="10" height="10" viewBox="0 0 352 512" fill="currentColor" style="vertical-align: -1px; margin-right: 6px; color: #f87171;"><path d="M242.72 256l100.07-100.07c12.28-12.28 12.28-32.19 0-44.48l-22.24-22.24c-12.28-12.28-32.19-12.28-44.48 0L176 189.28 75.93 89.21c-12.28-12.28-32.19-12.28-44.48 0L9.21 111.45c-12.28 12.28-12.28 32.19 0 44.48L109.28 256 9.21 356.07c-12.28 12.28-12.28 32.19 0 44.48l22.24 22.24c12.28 12.28 32.2 12.28 44.48 0L176 322.72l100.07 100.07c12.28 12.28 32.2 12.28 44.48 0l22.24-22.24c12.28-12.28 12.28-32.19 0-44.48L242.72 256z"/></svg><code>dxgi.dll</code> or <code>d3d11.dll</code> (whichever Special K injector file you used)</li>
-              <li><svg width="10" height="10" viewBox="0 0 352 512" fill="currentColor" style="vertical-align: -1px; margin-right: 6px; color: #f87171;"><path d="M242.72 256l100.07-100.07c12.28-12.28 12.28-32.19 0-44.48l-22.24-22.24c-12.28-12.28-32.19-12.28-44.48 0L176 189.28 75.93 89.21c-12.28-12.28-32.19-12.28-44.48 0L9.21 111.45c-12.28 12.28-12.28 32.19 0 44.48L109.28 256 9.21 356.07c-12.28 12.28-12.28 32.19 0 44.48l22.24 22.24c12.28 12.28 32.2 12.28 44.48 0L176 322.72l100.07 100.07c12.28 12.28 32.2 12.28 44.48 0l22.24-22.24c12.28-12.28 12.28-32.19 0-44.48L242.72 256z"/></svg>Entire <code>SK_Res/</code> folder (no longer needed—PKCore handles textures natively and differently)</li>
-            </ul>
-          </div>
-
-          <!-- Step 2 -->
           <div style="background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; padding: 1.25rem;">
             <h4 style="color: #fff; margin: 0 0 0.5rem; font-size: 1.05rem;">
-              Step 2: Ensure You Have BepInEx Installed
+              Step 1: Ensure You Have BepInEx Installed
             </h4>
             <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; margin: 0;">
               <em>(If you already have SuikodenFix installed, you may skip this step.)</em><br>
@@ -562,10 +557,10 @@
             </p>
           </div>
 
-          <!-- Step 3 -->
+          <!-- Step 2 -->
           <div style="background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; padding: 1.25rem;">
             <h4 style="color: #fff; margin: 0 0 0.5rem; font-size: 1.05rem;">
-              Step 3: Install Project Kyaro Suite
+              Step 2: Install Project Kyaro Suite
             </h4>
             <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; margin: 0;">
               Download <strong>Project Kyaro Suite</strong> from <a href="https://www.nexusmods.com/suikoden1and2hdremaster/mods/6" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan); text-decoration: underline;">Nexus Mods</a>.<br>
@@ -573,10 +568,10 @@
             </p>
           </div>
 
-          <!-- Step 4 -->
+          <!-- Step 3 -->
           <div style="background: rgba(52, 211, 153, 0.05); border: 1px solid rgba(52, 211, 153, 0.25); border-radius: 8px; padding: 1.25rem;">
             <h4 style="color: #34d399; margin: 0 0 0.5rem; font-size: 1.05rem;">
-              Step 4: Launch Game
+              Step 3: Launch Game
             </h4>
             <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; margin: 0 0 0.5rem;">
               Run <code>Suikoden I and II HD Remaster.exe</code>. PKCore will automatically:
@@ -619,18 +614,342 @@
 
         <ul style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.65; padding-left: 1.25rem; margin: 1rem 0;">
           <li style="margin-bottom: 0.75rem;">
-            <strong>Window Sets Selection Marker:</strong> A recently reported quirk when using Window Sets. The Yellow Select Marker can occasionally bug out as the game starts using random textures. The cause is still being investigated as it can also occur in the vanilla game without using the mod. <em>The easy fix is simply to save and reboot the game.</em>
-          </li>
-          <li style="margin-bottom: 0.75rem;">
             <strong>Neclord's Castle Zombie (Suikoden 1):</strong> A visual artifact that naturally resolves itself as you progress to the Neclord Castle mission. It occurs because the sprites for the zombie summoned by Neclord in town and the castle zombie share the same memory location. The town zombie is upscaled by default, causing a visual bleed because the zombie in the castle basement was originally hidden from view in vanilla (without the mod, you could talk to an invisible field entity).
-          </li>
-          <li style="margin-bottom: 0.75rem;">
-            <strong>Third Summon Sprite:</strong> Simply does not want to be replaced by the Unity engine hooks, so it has been left as is.
           </li>
           <li style="margin-bottom: 0.75rem;">
             <strong>Whack-A-Mole Sprites:</strong> Another sprite group that resisted scaling algorithms, so the default size asset was replaced cleanly instead.
           </li>
         </ul>
+      </section>
+
+      <hr class="rpg-divider">
+
+      <!-- SECTION: FREQUENTLY ASKED QUESTIONS (FAQ) -->
+      <section id="faq">
+        <style>
+          .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            margin-top: 1.25rem;
+          }
+          .faq-item {
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: border-color 0.2s ease, background 0.2s ease;
+          }
+          .faq-item:hover {
+            border-color: rgba(56, 189, 248, 0.35);
+          }
+          .faq-item[open] {
+            background: rgba(56, 189, 248, 0.04);
+            border-color: rgba(56, 189, 248, 0.45);
+          }
+          .faq-question {
+            list-style: none;
+            cursor: pointer;
+            padding: 0.95rem 1.15rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            color: var(--text-pure-white);
+            font-weight: 600;
+            font-size: 0.95rem;
+            line-height: 1.45;
+            user-select: none;
+          }
+          .faq-question::-webkit-details-marker {
+            display: none;
+          }
+          .faq-chevron {
+            flex-shrink: 0;
+            color: var(--accent-cyan);
+            transition: transform 0.2s ease;
+          }
+          .faq-item[open] .faq-chevron {
+            transform: rotate(180deg);
+          }
+          .faq-answer {
+            padding: 0 1.15rem 1.05rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.65;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding-top: 0.85rem;
+          }
+          .faq-answer p {
+            margin: 0;
+          }
+          .faq-answer p + p {
+            margin-top: 0.6rem;
+          }
+        </style>
+
+        <div class="section-head-row">
+          <div>
+            <h2 style="color: var(--text-pure-white); font-size: 1.55rem; margin: 0 0 0.25rem;">Frequently Asked Questions</h2>
+            <p style="color: var(--text-secondary); margin: 0; font-size: 0.92rem;">Quick answers to the most common questions about installing, configuring, and playing with Project Kyaro (PKCore).</p>
+          </div>
+          <span class="tag tag-cyan">25 Q&amp;As</span>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>1. Do I still need Special K to run Project Kyaro?</span>
+              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>No. Project Kyaro (PKCore) is now a standalone <strong>BepInEx 6 IL2CPP</strong> runtime plugin. All texture replacements, sprite smoothing, portraits, and QoL features work without Special K.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>2. Which game version is Project Kyaro compatible with?</span>
+              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>The current release targets <strong>Suikoden I &amp; II HD Remaster version 1.0.4</strong> on PC. If Konami updates the game in the future, check the Nexus Mods page or GitHub wiki for compatibility notes.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>3. How do I update from an older version of PKCore?</span>
+              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>Always <strong>delete your existing <code>PKCore</code> folder</strong> before installing the new update. Major releases add new configuration options and internal patch updates, so overwriting old files can leave stale assets or mismatched configs behind.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>4. Can I play with the original pixel-art sprites instead of smoothed sprites?</span>
+              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>Yes. Sprite smoothing is completely optional. You can switch between <strong>Smooth</strong> and <strong>Pixel</strong> mode live inside the game's Settings menu (or from Title Screen Settings 2) with no restart required.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>5. Are the optional character portraits required?</span>
+              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>No. The portrait framework is <strong>100% optional</strong>. You can toggle it off anytime in configuration, or swap in your own custom portrait assets without affecting the rest of the mod.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>6. Where do I change PKCore settings?</span>
+              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>You can adjust 35+ PKCore options live right inside the game's own <strong>Settings</strong> menu in 9 languages. For advanced tweaking, you can also edit the auto-generated config file at <code>BepInEx/config/faospark.pkcore.cfg</code>.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>7. How does Native New Game+ work in Suikoden I and II?</span>
+              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>When a cleared save is detected, a <strong>NEW GAME+</strong> option appears above NEW GAME on the Title Screen. You can pick which cleared save to import from. Story flags and recruitments always reset cleanly so the story plays normally.</p>
+              <p><strong>Suikoden I</strong> imports Potch, Rock's storage, levels, EXP, HP/MP, stats, weapon levels/runes, equipped runes, and gear (stripping Soul Eater). <strong>Suikoden II</strong> imports Potch, warehouse items, character progression, weapons/runes, kill counts, unlocked cooking recipes, and Suggestion Box progress (stripping Bright Shield and Black Sword).</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>8. Is Project Kyaro compatible with SuikodenFix?</span>
+              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>Yes! Project Kyaro is built specifically to work seamlessly alongside <strong>SuikodenFix by d3xMachina</strong>. Using both together gives you ultrawide display support, custom resolutions, and engine fixes alongside PKCore's visual and QoL upgrades.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>9. What are the Live Town Minimaps?</span>
+              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>They restore Konami's unfinished circular corner minimap for town exploration in both Suikoden I and II without altering the standard world map.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>10. Can I use my existing save files with Project Kyaro?</span>
+              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>Yes. Existing vanilla saves work right out of the box. As with any mod, it is always good practice to keep a backup of your saves before making major updates.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>11. Why does a zombie sprite look strange near Neclord's Castle in Suikoden I?</span>
+              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>The zombie summoned in town and the castle basement zombie share the same memory location. Because the town zombie is upscaled by default, a minor visual bleed appears on the basement entity until you progress through the Neclord's Castle mission, where it resolves itself naturally.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>12. Which pixel-art scaling algorithm does Project Kyaro use?</span>
+              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>Project Kyaro uses <strong>Rebout</strong> and <strong>Rebout Blend</strong> by <a href="https://openmodeldb.info/users/lyonhrt" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan); text-decoration: underline;">Lyonheart</a> to provide optional smoothed sprites that blend cleanly with the remaster's HD backgrounds.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>13. Can I mix Project Kyaro with your other Suikoden mods?</span>
+              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>Yes. Companion mods like <strong>S2 NPC Bath Patch</strong>, <strong>Rune Sage Plus</strong>, <strong>S1 Castle Storage Anywhere</strong>, <strong>Tenzan Pass Patch</strong>, <strong>True Matilda Glitch Restoration</strong>, and <strong>Early Recruitment Patch</strong> are designed to work alongside the Project Kyaro suite.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>14. Where can I verify that PKCore installed properly?</span>
+              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>Check your game root folder (next to <code>Suikoden I and II HD Remaster.exe</code>). You should see the <code>BepInEx</code> and <code>PKcore</code> folders along with <code>SuikodenHD.ttf</code>. After launching the game once, <code>BepInEx/config/faospark.pkcore.cfg</code> will be generated automatically.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>15. Where can I find full technical docs and the changelog file?</span>
+              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>Full documentation is available on the <a href="https://github.com/faospark/PKCore/wiki" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan); text-decoration: underline;">PKCore GitHub Wiki</a>. Locally, the suite also writes its change log to <code>{gameroot}\PKCore\Logs\ChangeLog.txt</code>.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>16. Why do I get error 0x80004005 when extracting the archive?</span>
+              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>Windows' built-in ZIP extractor cannot decompress certain files that are not stored using standard deflate compression. Use <strong>7-Zip</strong> to extract the archive cleanly and avoid this error.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>17. Does Project Kyaro work on Steam Deck?</span>
+              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>Yes. Add the following to your Steam launch options:</p>
+              <p><code>export WINEDLLOVERRIDES="winhttp=n,b"; %command%</code></p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>18. How do I fix the S2WarAbilities.json error ('0xEF' is an invalid start of a property name)?</span>
+              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>That error means the file contains a UTF-8 BOM, invisible characters, smart quotes, or a missing comma. Open <code>S2WarAbilities.json</code> in VS Code or Notepad++, retype the flagged line with standard ASCII <code>"</code> quotes and normal spaces (checking for missing commas), and save the file as <strong>UTF-8 (without BOM)</strong>.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>19. How do I customize Suikoden II War Battle stats, sub-unit bonuses, or turn the boost off?</span>
+              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>To turn off the war battle boost entirely, set <code>EnableWarAbilityMod = false</code> in <code>BepInEx\config\faospark.pkcore.cfg</code>.</p>
+              <p>To customize units in <code>PKCore\Config\S2WarAbilities.json</code>, use <code>attack</code> / <code>defense</code> for main war units and <code>bonusAttack</code> / <code>bonusDefense</code> for sub-units (characters who can act as both may include all four). See the <a href="https://github.com/faospark/PKCore/blob/main/Documentation/war_battle_modding.md" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan); text-decoration: underline;">War Battle Modding Guide</a> for known unit IDs.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>20. How do I disable smoothed sprites only for Suikoden II War Battles?</span>
+              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>Move the folder <code>PKCore\Textures\GSD2\WarBattle</code> into <code>PKCore\Textures\GSD2\PKS2\WarBattle</code> so it follows the sprite-mode toggle cleanly.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>21. Why do some smoothed sprites still appear after setting EnableProjectKyaroSprites = false?</span>
+              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>Also set <code>EnableTextureManifestCache = false</code> in <code>faospark.pkcore.cfg</code> and delete any XML file inside <code>\PKCore\Cache</code>. If you never plan to use the smoothed sprites at all, you can also clear the contents of the <code>\PKS1</code> and <code>\PKS2</code> folders.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>22. How do I replace a single character's portrait with a custom image?</span>
+              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>Name your image using the character's portrait ID (for example, <code>fp_gsd1_095</code> for Pahn in Suikoden I) and place it inside <code>PKCore\00-Mods\</code>. To revert portraits back to the remaster originals, simply remove the custom files from <code>PKCore\00-Mods\Portraits-Mod</code>.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>23. Why doesn't S2CharacterRangeOverrides work on every character I add?</span>
+              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>Range overrides do not apply to every character in Suikoden II. The feature reliably supports the default list (<code>Kasumi:M, Luc:M, Mazus:M, Viki:M, Gantetsu:M, Badeaux:M, Sierra:M</code>), while other characters may not respond to overrides.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>24. How do I add a specific rune (e.g., Black Sword on Riou) or edit save names?</span>
+              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>Use the web-based <a href="https://faospark.github.io/suisaveeditor/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan); text-decoration: underline;">Suikoden Save Editor</a> to edit runes, equipment, and hero/castle/army names safely.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>25. Why do I get a black screen with a MissingMethodException when EditSave = true?</span>
+              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>That error comes from an outdated <strong>Suikoden Fix</strong> installation rather than PKCore. Update Suikoden Fix to the latest version, or set <code>EditSave = false</code> in <code>BepInEx\config\d3xMachina.suikoden_fix.cfg</code>.</p>
+            </div>
+          </details>
+        </div>
       </section>
 
       <hr class="rpg-divider">
