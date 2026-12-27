@@ -1,6 +1,32 @@
 // Auto-generated reconstructed blog dataset from Google Takeout (LIVE posts only)
 window.BLOG_POSTS = [
   {
+    "id": "tag:denoffao.me,2026:post-suikoden-2-slot-84-bak2-erratum",
+    "slug": "2026-suikoden-2-slot-84-bak2-erratum",
+    "blogName": "Faospark Blog",
+    "status": "LIVE",
+    "title": "Erratum: Suikoden II Character Slot 84 (g2_name_h.BAK2)",
+    "published": "2026-12-27T03:30:00.000Z",
+    "updated": "2026-12-27T03:30:00.000Z",
+    "year": 2026,
+    "dateFormatted": "Dec 27, 2026",
+    "categories": [
+      "Suikoden 2",
+      "Reverse Engineering",
+      "Project Kyaro",
+      "HD Remaster",
+      "Tech Notes"
+    ],
+    "excerpt": "A quick correction on Suikoden II's empty character slot 84: earlier notes labeled it Bonaparte, but nothing in the game files actually connects the two. It looks more like a blank divider sitting between playable fighters and non-combatant castle staff.",
+    "thumbnail": "assets/blog/suikoden-2-slot-84-bak2-cover.jpg",
+    "imageCount": 1,
+    "commentCount": 0,
+    "comments": [],
+    "content": "<div class=\"blog-post-rich-content\">\n  <div class=\"hero-banner-container\" style=\"margin: 0 auto 1.5rem;\" onclick=\"openLightbox('assets/blog/suikoden-2-slot-84-bak2-cover.jpg', 'Millie and Bonaparte — Suikoden II Slot 84 (g2_name_h.BAK2) Erratum')\">\n    <img src=\"assets/blog/suikoden-2-slot-84-bak2-cover.jpg\" alt=\"Millie and Bonaparte — Suikoden II Character Slot 84 Erratum\" class=\"hero-banner-img\" width=\"1024\" height=\"683\" decoding=\"async\">\n  </div>\n  <div style=\"background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(251, 191, 36, 0.35); border-left: 4px solid #fbbf24; border-radius: 8px; padding: 1.25rem 1.5rem; margin: 0 0 1.5rem;\">\n    <h2 style=\"color: #fbbf24; font-size: 1.25rem; margin: 0 0 0.65rem 0;\">Quick Correction: Is Character Slot 84 Really Bonaparte?</h2>\n    <p style=\"color: var(--text-off-white); line-height: 1.65; font-size: 0.96rem; margin: 0;\">\n      In earlier research notes, we labeled <em>Suikoden II</em>'s empty character slot <strong>84</strong> as <strong>Bonaparte</strong> (Millie's giant pet). After double-checking the actual <strong>HD Remaster</strong> files, it turns out that label came from a misreading of an outside community spreadsheet (<code>gamedata.json</code>) &mdash; not from anything inside the game itself.\n    </p>\n  </div>\n\n  <section style=\"margin-bottom: 1.75rem;\">\n    <div style=\"display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.85rem;\">\n      <h2 style=\"color: var(--text-pure-white); font-size: 1.3rem; margin: 0;\">What the Game Files Actually Show</h2>\n      <span class=\"tag tag-cyan\">Verified Internal Data</span>\n    </div>\n    <p style=\"color: var(--text-secondary); line-height: 1.65; font-size: 0.95rem; margin: 0 0 0.85rem;\">\n      When you look directly at how the game organizes its roster, slot 84 is completely empty and unconnected to Bonaparte:\n    </p>\n    <ul style=\"color: var(--text-secondary); line-height: 1.7; font-size: 0.95rem; padding-left: 1.25rem; margin: 0 0 1rem; list-style: disc;\">\n      <li><strong>It sits right at the roster dividing line:</strong> In the character list (<code>g2_name_h.cs</code>), slot <code>84</code> is simply named <code>BAK2</code>. It sits right between <strong>Millie without Bonaparte</strong> (slot <code>83</code>, the very last playable fighter) and <strong>Apple</strong> (slot <code>85</code>, the first non-combatant castle staff member).</li>\n      <li><strong>Its name is blanked out:</strong> The matching name entry (text ID <code>85</code>) is just a placeholder square (<code>■</code>) in Japanese and completely blank in English.</li>\n      <li><strong>It has no save or combat data:</strong> In save files, slot <code>84</code> is filled with zeros, with no weapon, stats, or battle-party entry attached to it.</li>\n      <li><strong>Bonaparte's real name lives elsewhere:</strong> The name <em>Bonaparte</em> (<code>ボナパルト</code>) is stored separately at text ID <code>916</code>, and nothing in the game's code or scripts points it back to slot <code>84</code>.</li>\n    </ul>\n  </section>\n\n  <hr class=\"rpg-divider\">\n\n  <section style=\"margin-bottom: 1rem;\">\n    <h2 style=\"color: var(--text-pure-white); font-size: 1.3rem; margin: 0 0 0.75rem;\">What Slot 84 Likely Is</h2>\n    <p style=\"color: var(--text-secondary); line-height: 1.65; font-size: 0.95rem; margin: 0 0 0.85rem;\">\n      Unless we ever find proof inside the game that <code>BAK2</code> was a nickname for Bonaparte, it's safest to treat slot <code>84</code> for what it appears to be: a leftover blank divider separating the <strong>83 playable fighters</strong> from the <strong>non-combatant castle residents</strong> who follow them.\n    </p>\n    <p style=\"color: var(--text-secondary); line-height: 1.65; font-size: 0.95rem; margin: 0;\">\n      This erratum is also a correction to earlier notes published on the wiki and a few of our own pages. Because every character in the game's internal list is tagged with short initials (like <code>BAK2</code>), it's easy to see how static analysis and community tables mistook the unlinked code name for Bonaparte.\n    </p>\n  </section>\n</div>",
+    "wordCount": 240,
+    "readingTime": "2 min read"
+  },
+  {
     "id": "tag:denoffao.me,2026:post-suikoden-2-cut-bathhouse-npcs-whitepaper",
     "slug": "2026-suikoden-2-cut-bathhouse-npcs-reverse-engineering",
     "blogName": "Faospark Blog",
